@@ -1,0 +1,218 @@
+package com.example.reisecountdown
+
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+
+/**
+ * Einstellungsbildschirm: Reisen anlegen/bearbeiten/löschen (Name,
+ * Abflugdatum/-uhrzeit) und Hintergrundbild aus der Galerie wählen.
+ * Das Widget zeigt automatisch die nächste anstehende Reise.
+ */
+class MainActivity : ComponentActivity() {
+
+    private lateinit var inputName: EditText
+    private lateinit var textDateTime: TextView
+    private lateinit var previewImage: ImageView
+    private lateinit var textStatus: TextView
+    private lateinit var btnSave: Button
+    private lateinit var listContainer: LinearLayout
+    private lateinit var tripsEmpty: TextView
+
+    private var departureMillis: Long = 0L
+    private var editingTripId: Long? = null
+
+    private val dateTimeFormat = SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale.GERMANY)
+
+    private val pickImage =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri != null) {
+                saveBackgroundImage(uri)
+            }
+        }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        inputName = findViewById(R.id.input_name)
+        textDateTime = findViewById(R.id.text_datetime)
+        previewImage = findViewById(R.id.preview_image)
+        textStatus = findViewById(R.id.text_status)
+        btnSave = findViewById(R.id.btn_save)
+        listContainer = findViewById(R.id.list_container)
+        tripsEmpty = findViewById(R.id.trips_empty)
+
+        val btnPickDateTime: Button = findViewById(R.id.btn_pick_datetime)
+        val btnPickImage: Button = findViewById(R.id.btn_pick_image)
+
+        updateDateTimeText()
+        loadPreview()
+        renderTripList()
+
+        btnPickDateTime.setOnClickListener { showDatePicker() }
+        btnPickImage.setOnClickListener { pickImage.launch("image/*") }
+        btnSave.setOnClickListener { saveTrip() }
+    }
+
+    private fun showDatePicker() {
+        val cal = Calendar.getInstance()
+        if (departureMillis > 0L) cal.timeInMillis = departureMillis
+        DatePickerDialog(
+            this,
+            { _, year, month, dayOfMonth ->
+                val timeCal = Calendar.getInstance()
+                if (departureMillis > 0L) timeCal.timeInMillis = departureMillis
+                TimePickerDialog(
+                    this,
+                    { _, hour, minute ->
+                        val result = Calendar.getInstance()
+                        result.set(year, month, dayOfMonth, hour, minute, 0)
+                        result.set(Calendar.MILLISECOND, 0)
+                        departureMillis = result.timeInMillis
+                        updateDateTimeText()
+                    },
+                    timeCal.get(Calendar.HOUR_OF_DAY),
+                    timeCal.get(Calendar.MINUTE),
+                    true
+                ).show()
+            },
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH),
+            cal.get(Calendar.DAY_OF_MONTH)
+        ).show()
+    }
+
+    private fun updateDateTimeText() {
+        textDateTime.text =
+            if (departureMillis > 0L) dateTimeFormat.format(departureMillis)
+            else getString(R.string.no_datetime)
+    }
+
+    private fun saveBackgroundImage(uri: Uri) {
+        textStatus.text = getString(R.string.image_saving)
+        Thread {
+            try {
+                val maxSize = 1280
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                contentResolver.openInputStream(uri)?.use {
+                    BitmapFactory.decodeStream(it, null, bounds)
+                }
+                var sample = 1
+                while (bounds.outWidth / sample > maxSize || bounds.outHeight / sample > maxSize) {
+                    sample *= 2
+                }
+                val options = BitmapFactory.Options().apply { inSampleSize = sample }
+                val bitmap = contentResolver.openInputStream(uri)?.use {
+                    BitmapFactory.decodeStream(it, null, options)
+                } ?: throw IllegalStateException("decode failed")
+
+                openFileOutput(TripStorage.BG_FILE_NAME, MODE_PRIVATE).use { out ->
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out)
+                }
+                TripStorage.setHasImage(this, true)
+                runOnUiThread {
+                    loadPreview()
+                    textStatus.text = getString(R.string.image_saved)
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    textStatus.text = getString(R.string.image_error, e.message ?: "")
+                }
+            }
+        }.start()
+    }
+
+    private fun loadPreview() {
+        val file = TripStorage.backgroundFile(this)
+        if (TripStorage.hasImage(this) && file.exists()) {
+            previewImage.setImageBitmap(BitmapFactory.decodeFile(file.absolutePath))
+            previewImage.visibility = View.VISIBLE
+        } else {
+            previewImage.visibility = View.GONE
+        }
+    }
+
+    private fun saveTrip() {
+        if (departureMillis <= 0L) {
+            textStatus.text = getString(R.string.error_no_datetime)
+            return
+        }
+        val name = inputName.text.toString().trim()
+        val id = editingTripId ?: System.currentTimeMillis()
+        TripStorage.addOrUpdateTrip(this, Trip(id, name, departureMillis))
+        afterChange(getString(R.string.saved))
+        resetForm()
+    }
+
+    private fun startEdit(trip: Trip) {
+        editingTripId = trip.id
+        inputName.setText(trip.name)
+        departureMillis = trip.departureMillis
+        updateDateTimeText()
+        btnSave.text = getString(R.string.btn_update)
+        textStatus.text = ""
+    }
+
+    private fun resetForm() {
+        editingTripId = null
+        inputName.setText("")
+        departureMillis = 0L
+        updateDateTimeText()
+        btnSave.text = getString(R.string.btn_save)
+    }
+
+    private fun afterChange(status: String) {
+        WidgetScheduler.updateWidgetsAndSchedule(this)
+        renderTripList()
+        textStatus.text = status
+    }
+
+    private fun renderTripList() {
+        val trips = TripStorage.getTrips(this).sortedBy { it.departureMillis }
+        listContainer.removeAllViews()
+        tripsEmpty.visibility = if (trips.isEmpty()) View.VISIBLE else View.GONE
+        for (trip in trips) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, 16, 0, 16)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { startEdit(trip) }
+            }
+            val label = TextView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                text = "${trip.name.ifBlank { getString(R.string.default_trip) }}\n" +
+                    dateTimeFormat.format(trip.departureMillis)
+                textSize = 16f
+            }
+            val delete = Button(this).apply {
+                text = getString(R.string.btn_delete)
+                setOnClickListener {
+                    TripStorage.deleteTrip(this@MainActivity, trip.id)
+                    if (editingTripId == trip.id) resetForm()
+                    afterChange(getString(R.string.trip_deleted))
+                }
+            }
+            row.addView(label)
+            row.addView(delete)
+            listContainer.addView(row)
+        }
+    }
+}

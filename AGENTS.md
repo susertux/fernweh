@@ -1,0 +1,80 @@
+# AGENTS.md — Fernweh (Reise-Countdown-Widget)
+
+Anweisungen für Agents, die an diesem Projekt arbeiten.
+
+## Projekt
+
+Android-App „Fernweh": Home-Screen-Widget mit Countdown bis zur nächsten Reise
+(Tage + HH:MM) und Hintergrundbild des Reiseziels. UI auf Deutsch. Single-Module-
+Gradle-Projekt, Kotlin, AGP 9.5.3 (Kotlin ist seit AGP 9 built-in — das Plugin
+`org.jetbrains.kotlin.android` **nicht** wieder hinzufügen, der Build schlägt sonst
+fehl).
+
+## Wichtige Build-/Test-Kommandos
+
+```powershell
+# Projektroot ist dieses Verzeichnis (Fernweh/)
+.\gradlew.bat :app:assembleDebug                 # baut app/build/outputs/apk/debug/app-debug.apk
+.\gradlew.bat :app:assembleRelease               # signiertes Release-APK zum Teilen (Keystore nötig, s. u.)
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK direkt weitergeben).
+
+- Release-Signing liest `keystore.properties` (gitignored!) + `keystore/*.jks`
+  (gitignored). Für eigene Releases eigenes Keystore via keytool anlegen und die
+  Properties anpassen. Ohne keystore.properties schlägt `assembleRelease` fehl.
+- Version zentral in `app/build.gradle.kts` (`versionCode`/`versionName`) pflegen.
+
+- JDK 17+ nötig (21 vorhanden). Android SDK via `local.properties` (`sdk.dir`),
+  Platform `android-37.2` + Build-Tools `37.0.0` müssen installiert sein.
+- Version-Pins nicht „einfach so" ändern: AGP in `build.gradle.kts` (9.5.3),
+  `compileSdk = 37` + `compileSdkMinor = 2` + `buildToolsVersion = "37.0.0"` in
+  `app/build.gradle.kts`.
+- Es gibt noch keine Unit-Tests. Änderungen am Widget-Verhalten am besten manuell
+  auf dem Emulator prüfen (AVD `Pixel8Pro`, siehe README).
+
+## Konventionen & Stolperfallen
+
+- **applicationId / Package nicht ändern**: `com.example.reisecountdown` ist bewusst
+  stabil — sonst verliert ein bereits platziertes Widget die Provider-Bindung.
+- **Widget-Rendering nur mit RemoteViews-kompatiblen Views** (FrameLayout,
+  LinearLayout, TextView, ImageView — keine Custom Views, kein RecyclerView).
+- **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
+  (SharedPreferences-XML, NICHT rohes JSON in die Datei schreiben!). Das Widget
+  zeigt `getNextTrip()` = kleinste Abflugzeit in der Zukunft (sonst zuletzt
+  vergangene für „Los geht's!").
+- **Widget-Bitmap klein halten**: max. 560 px (Binder-Limit), siehe
+  `CountdownWidgetProvider.decodeScaled`. Das gespeicherte Foto wird auf 1280 px
+  skaliert (`MainActivity`).
+- **Countdown-Anzeige minutengenau** („Noch X Tage · HH:MM"), Update-Intervall
+  30 s in `WidgetScheduler.INTERVAL_MILLIS`.
+- UI-Texte liegen zentral in `app/src/main/res/values/strings.xml` (Deutsch,
+  Plurals für „Tag/Tage" via `<plurals name="days">`).
+- `local.properties` ist maschinen-spezifisch → nicht committen (siehe .gitignore).
+
+## Dateien im Überblick
+
+| Datei | Zweck |
+|---|---|
+| `.../CountdownWidgetProvider.kt` | AppWidgetProvider: RemoteViews befüllen, Countdown berechnen |
+| `.../WidgetScheduler.kt` | AlarmManager-Kette (30 s), BOOT_COMPLETED-Handling |
+| `.../TripStorage.kt` | Reiseliste (JSON in SharedPreferences, `getNextTrip()`) + Bild-Datei |
+| `.../MainActivity.kt` | Reiseliste (anlegen/bearbeiten/löschen) + Bild-Auswahl |
+| `app/src/main/res/layout/widget_countdown.xml` | Widget-Layout (ImageView-Hintergrund + Scrim + Texte) |
+| `app/src/main/res/xml/widget_info.xml` | AppWidget-Provider-Metadaten |
+| `app/src/main/AndroidManifest.xml` | Permissions, Activity, Receiver |
+
+## Emulator-Workflow (bekannt funktionierend)
+
+```powershell
+& "$env:USERPROFILE\.gradle\wrapper\dists\gradle-9.9.3-bin\*\gradle-9.9.3\bin\gradle.bat" --stop  # Daemon stoppen vor Verzeichnis-Moves
+emulator -list-avds                       # u. a. Pixel8Pro, ReisePixel
+emulator -avd Pixel8Pro -no-boot-anim -gpu swiftshader_indirect
+adb wait-for-device
+# Widget per UI: Homescreen long-press → Widgets → Suche „Fernweh“ → Vorschau ziehen
+# Debug-Daten (Demo-Reise) via: adb shell run-as com.example.reisecountdown ...
+```
+
+Hinweis: `adb shell run-as <pkg> sh -c '...'` läuft mit cwd `/` — immer absolute
+Pfade unter `/data/user/0/com.example.reisecountdown/` verwenden.
