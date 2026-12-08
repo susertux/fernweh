@@ -1,0 +1,9 @@
+# Reproduzierbare Builds: Textdateien immer mit LF auschecken (egal welches OS),
+# sonst können CRLF-Zeilenenden in kompilierte Ressourcen einfließen.
+* text eol=lf
+*.png binary
+*.jpg binary
+*.jar binary
+*.jks binary
+*.apk binary
+*.aab binary

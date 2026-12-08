@@ -54,6 +54,27 @@ aktiv. Aktuelle Version: **1.1 (versionCode 2)**.
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
+### Reproduzierbare Builds
+
+**Stand: App-Inhalt ist reproduzierbar, die APK-Datei als Ganzes nicht bit-identical.**
+
+Verifiziert (Commit `88992f9`, lokaler Build Windows/JDK 21 vs. CI Ubuntu/JDK 17):
+- Alle ZIP-Einträge der APK (classes.dex, Ressourcen, Manifest, sogar
+  `META-INF/version-control-info.textproto` mit der Commit-SHA) sind **bit-identical**
+- AGP setzt feste ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
+- Nur der **APK-Signing-Block** (V2-Signatur) unterscheidet sich byte-weise —
+  das Zertifikat ist identisch (gleicher Keystore)
+
+Voraussetzungen für reproduzierbare Inhalte:
+- Build immer aus einem **Git-Checkout des getagten Commits** (sonst steht in
+  `version-control-info.textproto` statt der SHA `NO_SUPPORTED_VCS_FOUND`)
+- Gepinnte Toolchain: Gradle 9.9.3 (Wrapper), AGP 9.5.3, feste Dependency-Versionen,
+  `compileSdk 37.2` / `buildTools 37.0.0` — alles im Repo gepinnt
+- `.gitattributes` erzwingt LF-Zeilenenden auf allen OS
+
+Prüfung: `app-release.apk` lokal bauen und pro Eintrag hashen, mit dem Release-Asset
+vergleichen (ZIP-Einträge vergleichen, nicht die Gesamtdatei — Signing-Block variiert).
+
 ### Emulator (Beispiel Pixel 8 Pro)
 
 ```powershell
