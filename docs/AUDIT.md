@@ -1,0 +1,89 @@
+# Security- & Code-Audit — Fernweh v1.2
+
+Datum: 2026-12-08 · Scope: kompletter App-Code (`app/src/main`), Manifest, Gradle-Config, CI-Workflow, Secret-Handling.
+
+**Gesamteindruck:** Kein High/Critical-Finding. Die App hat **keinerlei Netzwerkzugriff**, keine Deep Links, keine WebViews — die Angriffsfläche ist minimal. Daten liegen ausschließlich im privaten App-Speicher. Die Befunde unten sind überwiegend Medium/Low (Berechtigungen, DoS-Vektor, Performance).
+
+---
+
+## 1. Security-Audit
+
+### 1.1 Berechtigungen (Manifest)
+
+| Permission | Bewertung |
+|---|---|
+| `SCHEDULE_EXACT_ALARM` | OK — wird für die 30-s-Widget-Updates gebraucht; `canScheduleExactAlarms()`-Fallback vorhanden. Hinweis: Play-Store-Policy-sensitiv, für Sideload unkritisch. |
+| `USE_EXACT_ALARM` | **Überflüssig** — reserviert für Wecker-Apps, wird vom Code nie allein vorausgesetzt. **Empfehlung: entfernen** (reduziert Berechtigungsfläche). |
+| `RECEIVE_BOOT_COMPLETED` | OK — startet die Alarm-Kette nach Neustart. |
+
+### 1.2 Exported Components
+
+- `MainActivity` exported=true — korrekt (Launcher), parst keine Extras. OK.
+- `CountdownWidgetProvider` exported=true — systembedingt nötig (`APPWIDGET_UPDATE`).
+  **Medium:** Die eigene Action `...ACTION_TICK` steht zusätzlich im Intent-Filter → **jede App kann diesen Broadcast senden** und damit Widget-Render + Alarm-Reschedule auslösen (Battery-DoS-Vektor, keine Daten preisgegeben).
+  **Empfehlung:** Custom Action aus dem Manifest-Filter entfernen (explicite Broadcasts per PendingIntent brauchen keinen Filter-Eintrag) und/oder Receiver mit einer `signature`-Permission schützen:
+  `<permission android:name="dev...SIG" android:protectionLevel="signature"/>` + `android:permission` am Receiver.
+
+### 1.3 PendingIntents
+
+Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet eigene Activity ohne Extras. OK.
+
+### 1.4 Datenspeicherung
+
+- SharedPreferences + Bilder im internen Speicher (`MODE_PRIVATE`), Dateinamen aus `Long`-ID (kein Path-Traversal möglich). OK.
+- `allowBackup=true`: Backups enthalten Reisen + Foto — beabsichtigt, OK (Notiz: Debug-APKs sind debuggable → Daten via adb auslesbar; nie Debug auf Geräten mit echten Daten installieren).
+- `org.json`-Parsing nur eigener, privater Prefs — vertrauenswürdige Quelle. OK.
+
+### 1.5 Bildverarbeitung
+
+- Decode mit `inJustDecodeBounds` + `inSampleSize` gegen 1280 px (App) bzw. 560 px (Widget) — OOM durch Dimensionen begrenzt. OK.
+- **Low:** Decode im Widget-Provider läuft auf dem Main-Thread (BroadcastReceiver) alle 30 s → potenzieller Jank. Empfehlung: Off-Thread dekodieren.
+
+### 1.6 Netzwerk / externe Eingaben
+
+- Kein `INTERNET`-Permission, keine HTTP-Calls, keine Deep Links, keine ContentProvider, kein WebView. Foto kommt über System Photo Picker (keine Storage-Permission nötig). **Bestens.**
+
+### 1.7 Secrets / Supply Chain
+
+- `keystore.properties`, `keystore/`, `local.properties` sind gitignored und nicht im Repo (`git ls-files` verifiziert). CI-Secrets enthalten den Keystore — privates Repo, OK.
+- **Low:** Keystore-Passwort ist schwach (`fernweh123`) — für Sideload akzeptabel, vor jeglicher breiterer Verteilung ändern.
+- CI-Workflow: `permissions: contents: write` only, Secrets werden nicht geloggt. OK.
+
+### 1.8 Alarm/Battery
+
+- `setExactAndAllowWhileIdle(RTC_WAKEUP)` alle 30 s weckt das Gerät 2×/min — dokumentierter Trade-off.
+- **Medium:** `WidgetScheduler.updateWidgetsAndSchedule()` wird beim Speichern auch **ohne platziertes Widget** aufgerufen → Alarm-Kette läuft leer mit. Empfehlung: erst schedulen, wenn `getAppWidgetIds()` nicht leer ist.
+
+---
+
+## 2. Code-Audit
+
+### 2.1 Bugs / Drift
+
+- **Low:** `MainActivity.saveTrip()` — bei `editingTripId == null` wird die Meldung `error_no_datetime` („Bitte zuerst ein Abflugdatum wählen“) gezeigt — falscher Text für diesen Fall.
+- **Low:** KDoc von `CountdownWidgetProvider` nennt noch „HH:MM:SS“ — Sekunden wurden in v1.1 entfernt. Doku-Drift.
+- **Low:** Race in `MainActivity`: `pickImage`-Callback nutzt `editingTripId!!` — wechselt der Nutzer während des Pickers die bearbeitete Reise, landet das Bild evtl. in der falschen Datei. Fix: ID beim Launchen in lokale `val` capturen.
+
+### 2.2 Performance / Robustheit
+
+- **Low:** Bitmap-Dekodierung im Provider auf dem Main-Thread (siehe 1.5).
+- **Low:** Widget-Bitmap max. 560 px → bis ~1 MB ARGB — nahe am 1-MB-Binder-Limit pro Transaktion. Bei mehreren Widget-Instanzen jeweils eigene Transaktion (OK), evtl. auf 480 px senken.
+- **Info:** `TripStorage.getTrips()` parst JSON bei jedem Aufruf (alle 30 s + UI) — bei wenigen Reisen unkritisch; Caching optional.
+- **Info:** Force-Stop beendet die Alarm-Kette bis zum nächsten Boot/Widget-Event — akzeptiertes Verhalten.
+
+### 2.3 Code-Qualität
+
+- **Low:** Hartkodierte Farben in Layouts (`#666666`, `#E6FFFFFF`) → nach `colors.xml` auslagern.
+- **Info:** Keine Unit-Tests (Countdown-Logik, TripStorage-Migration) — steht auf der Roadmap.
+- Positiv: PendingIntent-Immutability durchgängig, Release minify mit Keep-Regeln für Provider/Trip, Manifest-Komponenten korrekt deklariert (`exported` überall gesetzt), SPDX-Header überall, `.gitattributes` gegen CRLF-Drift.
+
+---
+
+## 3. Empfohlene Maßnahmen (Priorität)
+
+1. `USE_EXACT_ALARM` aus dem Manifest entfernen.
+2. `ACTION_TICK` aus dem Receiver-Intent-Filter nehmen + `signature`-Permission am Receiver (DoS-Vektor schließen).
+3. Alarm nur schedulen, wenn Widget-Instanzen existieren.
+4. Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` evtl. 480 px.
+5. Kleinfixes: falsche Fehlermeldung in `saveTrip`, KDoc-Drift, Image-Picker-ID capturen, Farben nach `colors.xml`.
+6. Keystore-Passwort stärken (vor breiterer Verteilung).
