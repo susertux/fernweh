@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 package com.example.reisecountdown
 
 import android.app.PendingIntent

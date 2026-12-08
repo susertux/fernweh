@@ -3,6 +3,14 @@
 Android-App mit Home-Screen-Widget, das den Countdown bis zur nächsten Reise anzeigt —
 inklusive Hintergrundbild des Reiseziels.
 
+## Lizenz
+
+**[PolyForm Noncommercial License 1.0.0](LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`) —
+freie Nutzung, Veränderung und Weitergabe für **nicht-kommerzielle Zwecke**
+(Private, Hobby, Forschung, Bildung, NGOs, Behörden). **Kommerzielle Nutzung ist
+nicht erlaubt.** Hinweis: Damit ist das Projekt „source-available", nicht
+OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
+
 ## Funktionen
 
 - **Mehrere Reisen verwalten**: Reiseliste in der App (anlegen, bearbeiten, löschen).
