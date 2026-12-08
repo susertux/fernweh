@@ -54,26 +54,43 @@ aktiv. Aktuelle Version: **1.1 (versionCode 2)**.
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
-### Reproduzierbare Builds
+### Reproducible Build
 
-**Stand: App-Inhalt ist reproduzierbar, die APK-Datei als Ganzes nicht bit-identical.**
+**Fernweh ist ein reproduzierbares Build-Projekt:** Gleicher getagter Commit +
+gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
 
-Verifiziert (Commit `88992f9`, lokaler Build Windows/JDK 21 vs. CI Ubuntu/JDK 17):
-- Alle ZIP-Einträge der APK (classes.dex, Ressourcen, Manifest, sogar
-  `META-INF/version-control-info.textproto` mit der Commit-SHA) sind **bit-identical**
-- AGP setzt feste ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
-- Nur der **APK-Signing-Block** (V2-Signatur) unterscheidet sich byte-weise —
-  das Zertifikat ist identisch (gleicher Keystore)
+**Was gepinnt ist (alles im Repo):**
+- Gradle 9.9.3 über `gradle/wrapper/gradle-wrapper.properties`
+- AGP 9.5.3 in `build.gradle.kts` (Kotlin-Version folgt daraus)
+- Dependencies mit exakten Versionen in `app/build.gradle.kts`
+- `compileSdk 37` + `compileSdkMinor 2`, `buildToolsVersion 37.0.0`
+- `.gitattributes` erzwingt LF-Zeilenenden auf allen OS (kein CRLF-Drift)
+- AGP pinnt ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
 
-Voraussetzungen für reproduzierbare Inhalte:
-- Build immer aus einem **Git-Checkout des getagten Commits** (sonst steht in
-  `version-control-info.textproto` statt der SHA `NO_SUPPORTED_VCS_FOUND`)
-- Gepinnte Toolchain: Gradle 9.9.3 (Wrapper), AGP 9.5.3, feste Dependency-Versionen,
-  `compileSdk 37.2` / `buildTools 37.0.0` — alles im Repo gepinnt
-- `.gitattributes` erzwingt LF-Zeilenenden auf allen OS
+**Verifiziert** (Commit `88992f9`: lokaler Build Windows/JDK 21 vs. GitHub-CI
+Ubuntu/JDK 17): alle ZIP-Einträge der Release-APK — classes.dex, Ressourcen,
+Manifest, `META-INF/version-control-info.textproto` mit der Commit-SHA — sind
+**bit-identical**. Einzige Ausnahme: der APK-Signing-Block (V2-Signatur) variiert
+byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind Updates
+per Obtainium uneingeschränkt möglich.
 
-Prüfung: `app-release.apk` lokal bauen und pro Eintrag hashen, mit dem Release-Asset
-vergleichen (ZIP-Einträge vergleichen, nicht die Gesamtdatei — Signing-Block variiert).
+**Voraussetzung:** immer aus einem Git-Checkout des getagten Commits bauen
+(ohne Git-Kontext steht in `version-control-info.textproto` statt der SHA
+`NO_SUPPORTED_VCS_FOUND` — das ist der einzige Inhalts-Unterschied, den ein
+Source-Export ohne .git produziert).
+
+**Reproduzierbarkeit selbst prüfen:**
+
+```powershell
+# Release-Asset von GitHub holen und mit lokalem Build vergleichen
+.\gradlew.bat :app:assembleRelease
+gh release download v1.1 --dir /tmp/ci --repo susertux/fernweh
+pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp/ci/app-release.apk
+# -> "inhalte bit-identical -> REPRODUZIERBAR" (Exit-Code 0)
+```
+
+`scripts/compare_apks.ps1` vergleicht zwei APKs pro ZIP-Eintrag (Name + SHA-256);
+der Signing-Block ist kein ZIP-Eintrag und wird bewusst ausgenommen.
 
 ### Emulator (Beispiel Pixel 8 Pro)
 

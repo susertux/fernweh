@@ -52,6 +52,10 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - UI-Texte liegen zentral in `app/src/main/res/values/strings.xml` (Deutsch,
   Plurals für „Tag/Tage" via `<plurals name="days">`).
 - `local.properties` ist maschinen-spezifisch → nicht committen (siehe .gitignore).
+- **Reproducible Build**: gleicher Tag-Commit + gepinnte Toolchain => bit-identische
+  APK-Inhalte (verifiziert). Details + Prüf-Skript: README-Abschnitt
+  „Reproducible Build" und `scripts/compare_apks.ps1`. Beim Bauen aus dem Git-Checkout
+  des Tags bleiben; `.gitattributes` (eol=lf) nicht anfassen.
 
 ## Dateien im Überblick
 
