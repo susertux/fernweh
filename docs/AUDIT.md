@@ -86,4 +86,4 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 3. ~~Alarm nur schedulen, wenn Widget-Instanzen existieren~~ **erledigt** — `updateWidgetsAndSchedule` und der TICK-Handler prüfen `getAppWidgetIds().isNotEmpty()`.
 4. ~~Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` 480 px~~ **erledigt** — Rendering auf Single-Thread-Executor, Bitmap max. 480 px.
 5. ~~Kleinfixes~~ **erledigt** — korrekte Fehlermeldung in `saveTrip` (`error_no_form`), KDoc-Drift behoben, Image-Picker-Trip-ID wird beim Öffnen capturt (`pendingImageTripId`), Farben nach `colors.xml` ausgelagert.
-6. Keystore-Passwort stärken (vor breiterer Verteilung) — **offen**, bewusst (Sideload-only).
+6. Keystore-Passwort stärken — **offen, bewusst zurückgestellt** (aktuell nur Sideload/Obtainium aus privatem Repo). **Vor jeglicher breiterer Verteilung** (anderes Gerät, öffentliches Teilen) muss das Passwort in `keystore.properties` geändert und ein neues Keystore erzeugt werden — sonst ist das Repo-Secret/Keystore kompromittierbar. Siehe README „Roadmap".
