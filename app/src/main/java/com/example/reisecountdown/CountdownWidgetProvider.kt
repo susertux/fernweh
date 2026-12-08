@@ -13,10 +13,11 @@ import android.widget.RemoteViews
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /**
- * Home-Screen-Widget: zeigt Reiseziel, Countdown (Tage + HH:MM:SS) und
+ * Home-Screen-Widget: zeigt Reiseziel, Countdown (Tage + HH:MM) und
  * Abflugzeitpunkt an, mit dem gewählten Foto als Hintergrund.
  */
 class CountdownWidgetProvider : AppWidgetProvider() {
@@ -45,7 +46,9 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                     ComponentName(context, CountdownWidgetProvider::class.java)
                 )
                 updateWidgets(context, ids)
-                WidgetScheduler.scheduleNext(context)
+                if (ids.isNotEmpty()) {
+                    WidgetScheduler.scheduleNext(context)
+                }
             }
             Intent.ACTION_BOOT_COMPLETED -> WidgetScheduler.scheduleNext(context)
             else -> super.onReceive(context, intent)
@@ -56,15 +59,21 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         const val ACTION_TICK = "com.example.reisecountdown.ACTION_TICK"
 
         // Maximale Kantenlänge des Widget-Bitmaps (Binder-Transaktionslimit).
-        private const val MAX_WIDGET_IMAGE = 560
+        private const val MAX_WIDGET_IMAGE = 480
+
+        // Dekodieren/Rendern nicht auf dem Main-Thread (Receiver läuft dort).
+        private val ioExecutor = Executors.newSingleThreadExecutor()
 
         fun updateWidgets(context: Context, appWidgetIds: IntArray?) {
-            val manager = AppWidgetManager.getInstance(context)
+            val appContext = context.applicationContext
+            val manager = AppWidgetManager.getInstance(appContext)
             val ids = appWidgetIds ?: manager.getAppWidgetIds(
-                ComponentName(context, CountdownWidgetProvider::class.java)
+                ComponentName(appContext, CountdownWidgetProvider::class.java)
             )
-            for (id in ids) {
-                updateWidget(context, manager, id)
+            ioExecutor.execute {
+                for (id in ids) {
+                    updateWidget(appContext, manager, id)
+                }
             }
         }
 

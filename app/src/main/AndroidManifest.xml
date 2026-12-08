@@ -4,6 +4,13 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Nur Apps mit derselben Signatur (also diese App selbst) dürfen den
+         internen Tick-Broadcast senden; System-Broadcasts (APPWIDGET_UPDATE,
+         BOOT_COMPLETED) bleiben davon unberührt. -->
+    <permission
+        android:name="com.example.reisecountdown.permission.TICK"
+        android:protectionLevel="signature" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -22,11 +29,11 @@
 
         <receiver
             android:name=".CountdownWidgetProvider"
-            android:exported="true">
+            android:exported="true"
+            android:permission="com.example.reisecountdown.permission.TICK">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="com.example.reisecountdown.ACTION_TICK" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

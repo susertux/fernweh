@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="#E6FFFFFF"
+            android:textColor="@color/widget_date_text"
             android:textSize="12sp" />
     </LinearLayout>
 </FrameLayout>

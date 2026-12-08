@@ -39,13 +39,17 @@ class MainActivity : ComponentActivity() {
 
     private var departureMillis: Long = 0L
     private var editingTripId: Long? = null
+    private var pendingImageTripId: Long? = null
 
     private val dateTimeFormat = SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale.GERMANY)
 
     private val pickImage =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-            if (uri != null && editingTripId != null) {
-                saveBackgroundImage(uri, editingTripId!!)
+            // ID beim Öffnen des Pickers capturen, nicht beim Rückgabewert lesen
+            val id = pendingImageTripId
+            pendingImageTripId = null
+            if (uri != null && id != null) {
+                saveBackgroundImage(uri, id)
             }
         }
 
@@ -72,7 +76,10 @@ class MainActivity : ComponentActivity() {
 
         btnNewTrip.setOnClickListener { startNewTrip() }
         btnPickDateTime.setOnClickListener { showDatePicker() }
-        btnPickImage.setOnClickListener { pickImage.launch("image/*") }
+        btnPickImage.setOnClickListener {
+            pendingImageTripId = editingTripId
+            pickImage.launch("image/*")
+        }
         btnSave.setOnClickListener { saveTrip() }
         btnCancel.setOnClickListener { hideForm() }
     }
@@ -194,7 +201,7 @@ class MainActivity : ComponentActivity() {
     private fun saveTrip() {
         val id = editingTripId
         if (id == null) {
-            textStatus.text = getString(R.string.error_no_datetime)
+            textStatus.text = getString(R.string.error_no_form)
             return
         }
         if (departureMillis <= 0L) {

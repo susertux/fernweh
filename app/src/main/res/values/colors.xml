@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#1E3C72</color>
+    <color name="text_secondary">#666666</color>
+    <color name="widget_date_text">#E6FFFFFF</color>
 </resources>

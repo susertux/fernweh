@@ -3,6 +3,8 @@ package com.example.reisecountdown
 
 import android.app.AlarmManager
 import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -17,8 +19,14 @@ object WidgetScheduler {
     private const val REQUEST_CODE = 4242
 
     fun updateWidgetsAndSchedule(context: Context) {
-        CountdownWidgetProvider.updateWidgets(context, null)
-        scheduleNext(context)
+        val appContext = context.applicationContext
+        val ids = AppWidgetManager.getInstance(appContext)
+            .getAppWidgetIds(ComponentName(appContext, CountdownWidgetProvider::class.java))
+        CountdownWidgetProvider.updateWidgets(appContext, ids)
+        // Alarm-Kette nur laufen lassen, wenn auch wirklich ein Widget existiert.
+        if (ids.isNotEmpty()) {
+            scheduleNext(appContext)
+        }
     }
 
     fun scheduleNext(context: Context) {

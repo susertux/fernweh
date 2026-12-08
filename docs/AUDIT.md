@@ -79,11 +79,11 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 
 ---
 
-## 3. Empfohlene Maßnahmen (Priorität)
+## 3. Empfohlene Maßnahmen (Priorität) — Stand: umgesetzt
 
-1. ~~`USE_EXACT_ALARM` aus dem Manifest entfernen~~ **erledigt** (Commit nach v1.2; nur noch `SCHEDULE_EXACT_ALARM` + `RECEIVE_BOOT_COMPLETED`).
-2. `ACTION_TICK` aus dem Receiver-Intent-Filter nehmen + `signature`-Permission am Receiver (DoS-Vektor schließen).
-3. Alarm nur schedulen, wenn Widget-Instanzen existieren.
-4. Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` evtl. 480 px.
-5. Kleinfixes: falsche Fehlermeldung in `saveTrip`, KDoc-Drift, Image-Picker-ID capturen, Farben nach `colors.xml`.
-6. Keystore-Passwort stärken (vor breiterer Verteilung).
+1. ~~`USE_EXACT_ALARM` aus dem Manifest entfernen~~ **erledigt** (nur noch `SCHEDULE_EXACT_ALARM` + `RECEIVE_BOOT_COMPLETED`).
+2. ~~`ACTION_TICK` aus dem Receiver-Intent-Filter nehmen + `signature`-Permission am Receiver~~ **erledigt** — `com.example.reisecountdown.permission.TICK` (protectionLevel=signature) schützt den Receiver; System-Broadcasts (APPWIDGET_UPDATE, BOOT_COMPLETED) bleiben möglich, Fremde-Apps-Broadcasts werden verworfen.
+3. ~~Alarm nur schedulen, wenn Widget-Instanzen existieren~~ **erledigt** — `updateWidgetsAndSchedule` und der TICK-Handler prüfen `getAppWidgetIds().isNotEmpty()`.
+4. ~~Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` 480 px~~ **erledigt** — Rendering auf Single-Thread-Executor, Bitmap max. 480 px.
+5. ~~Kleinfixes~~ **erledigt** — korrekte Fehlermeldung in `saveTrip` (`error_no_form`), KDoc-Drift behoben, Image-Picker-Trip-ID wird beim Öffnen capturt (`pendingImageTripId`), Farben nach `colors.xml` ausgelagert.
+6. Keystore-Passwort stärken (vor breiterer Verteilung) — **offen**, bewusst (Sideload-only).
