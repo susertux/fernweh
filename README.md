@@ -13,12 +13,15 @@ OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
 
 ## Funktionen
 
-- **Mehrere Reisen verwalten**: Reiseliste in der App (anlegen, bearbeiten, löschen).
+- **Mehrere Reisen verwalten**: Reiseliste in der App; über den Button
+  **„+ Neue Reise"** klappt das Formular zum Anlegen auf (Bearbeiten durch
+  Antippen einer Reise, „Abbrechen" ohne Speichern).
   Das Widget wählt automatisch die **nächste anstehende Reise**.
 - **Home-Screen-Widget** (4x2 Zellen, skalierbar): zeigt Reiseziel, Countdown
   („Noch X Tage · HH:MM") und Abflugzeitpunkt ("Abflug: dd.MM.yyyy, HH:mm").
-- **Hintergrundbild**: Foto des Reiseziels aus der Galerie als Widget-Hintergrund
-  (mit dunklem Scrim für lesbaren Text). Ohne Bild: blauer Verlauf.
+- **Pro Reise eigenes Hintergrundbild**: Foto pro Reise aus der Galerie als
+  Widget-Hintergrund der jeweiligen Reise (mit dunklem Scrim für lesbaren Text).
+  Ohne Bild: blauer Verlauf.
 - **Einstellungs-App**: Reiseziel-Name, Abflugdatum/-uhrzeit (DatePicker + TimePicker),
   Hintergrundbild wählen, speichern. Tippen auf das Widget öffnet die App.
 - **Live-Update**: alle 30 s über eine kettengesetzte `AlarmManager`-Alarmkette
@@ -58,7 +61,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
-aktiv. Aktuelle Version: **1.1 (versionCode 2)**.
+aktiv. Aktuelle Version: **1.2 (versionCode 3)**.
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
@@ -162,8 +165,6 @@ Fernweh/
 
 ## Bekannte Einschränkungen
 
-- Das **Hintergrundbild ist global** (gilt für die jeweils nächste Reise) —
-  pro-Reise-Bilder sind als Erweiterung vorgesehen.
 - Das Widget aktualisiert alle 30 s — die Minutenanzeige kann daher bis zu 30 s
   „nachhängen".
 - Exakte Alarme benötigen `SCHEDULE_EXACT_ALARM` (beim Sideloading automatisch

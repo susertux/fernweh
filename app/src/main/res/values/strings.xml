@@ -4,10 +4,12 @@
 
     <string name="setup_title">Neue Reise anlegen</string>
     <string name="hint_trip_name">Reiseziel (z. B. „Mallorca 2027“)</string>
+    <string name="btn_new_trip">+ Neue Reise</string>
     <string name="btn_pick_datetime">Abflugdatum &amp; -uhrzeit wählen</string>
     <string name="btn_pick_image">Hintergrundbild wählen</string>
     <string name="btn_save">Speichern</string>
     <string name="btn_update">Aktualisieren</string>
+    <string name="btn_cancel">Abbrechen</string>
     <string name="btn_delete">Löschen</string>
     <string name="trips_title">Meine Reisen</string>
     <string name="trip_deleted">Reise gelöscht</string>

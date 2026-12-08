@@ -6,25 +6,30 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-/** Eine Reise: eindeutige ID, Name und Abflugzeitpunkt (Millisekunden). */
-data class Trip(val id: Long, val name: String, val departureMillis: Long)
+/** Eine Reise: ID, Name, Abflugzeitpunkt (Millisekunden), ob ein eigenes Bild gesetzt ist. */
+data class Trip(val id: Long, val name: String, val departureMillis: Long, val hasImage: Boolean = false)
 
 /**
- * Persistiert die Reiseliste als JSON in SharedPreferences und das
- * Hintergrundbild im internen Speicher. Migriert automatisch das alte
- * Einzel-Reise-Format (Keys trip_name/departure_millis).
+ * Persistiert die Reiseliste als JSON in SharedPreferences. Jedes Reise hat
+ * optional ein eigenes Hintergrundbild als JPEG im internen Speicher
+ * (`files/trip_bg_<id>.jpg`). Migriert das alte Einzel-Reise-Format inkl.
+ * globalem Bild automatisch.
  */
 object TripStorage {
     private const val PREFS_NAME = "reise_countdown"
     private const val KEY_TRIPS = "trips_json"
-    private const val KEY_HAS_IMAGE = "has_image"
+    // Legacy-Keys (Einzel-Reise-Format vor v1.2)
     private const val KEY_TRIP_NAME = "trip_name"
     private const val KEY_DEPARTURE = "departure_millis"
-
-    const val BG_FILE_NAME = "trip_bg.jpg"
+    private const val KEY_HAS_IMAGE = "has_image"
+    private const val LEGACY_BG_FILE = "trip_bg.jpg"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    /** Hintergrundbild einer bestimmten Reise. */
+    fun backgroundFile(context: Context, tripId: Long): File =
+        File(context.filesDir, "trip_bg_$tripId.jpg")
 
     fun getTrips(context: Context): List<Trip> {
         val p = prefs(context)
@@ -33,17 +38,27 @@ object TripStorage {
             val arr = JSONArray(json)
             return (0 until arr.length()).map { i ->
                 val o = arr.getJSONObject(i)
-                Trip(o.getLong("id"), o.getString("name"), o.getLong("departure_millis"))
+                Trip(
+                    o.getLong("id"),
+                    o.getString("name"),
+                    o.getLong("departure_millis"),
+                    o.optBoolean("has_image", false)
+                )
             }
         }
-        // Migration: alte Einzel-Reise übernehmen
+        // Migration: alte Einzel-Reise + globales Hintergrundbild uebernehmen
         val oldDep = p.getLong(KEY_DEPARTURE, 0L)
         if (oldDep > 0L) {
-            val migrated = listOf(
-                Trip(System.currentTimeMillis(), p.getString(KEY_TRIP_NAME, "") ?: "", oldDep)
-            )
+            val id = System.currentTimeMillis()
+            val legacyBg = File(context.filesDir, LEGACY_BG_FILE)
+            val hasImg = p.getBoolean(KEY_HAS_IMAGE, false) && legacyBg.exists()
+            if (hasImg) {
+                legacyBg.copyTo(backgroundFile(context, id), overwrite = true)
+                legacyBg.delete()
+            }
+            val migrated = listOf(Trip(id, p.getString(KEY_TRIP_NAME, "") ?: "", oldDep, hasImg))
             saveTrips(context, migrated)
-            p.edit().remove(KEY_TRIP_NAME).remove(KEY_DEPARTURE).apply()
+            p.edit().remove(KEY_TRIP_NAME).remove(KEY_DEPARTURE).remove(KEY_HAS_IMAGE).apply()
             return migrated
         }
         return emptyList()
@@ -57,6 +72,7 @@ object TripStorage {
                     .put("id", t.id)
                     .put("name", t.name)
                     .put("departure_millis", t.departureMillis)
+                    .put("has_image", t.hasImage)
             )
         }
         prefs(context).edit().putString(KEY_TRIPS, arr.toString()).apply()
@@ -71,6 +87,7 @@ object TripStorage {
 
     fun deleteTrip(context: Context, id: Long) {
         saveTrips(context, getTrips(context).filterNot { it.id == id })
+        backgroundFile(context, id).delete()
     }
 
     /**
@@ -83,13 +100,4 @@ object TripStorage {
         return trips.filter { it.departureMillis > now }.minByOrNull { it.departureMillis }
             ?: trips.maxByOrNull { it.departureMillis }
     }
-
-    fun setHasImage(context: Context, has: Boolean) {
-        prefs(context).edit().putBoolean(KEY_HAS_IMAGE, has).apply()
-    }
-
-    fun hasImage(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_HAS_IMAGE, false)
-
-    fun backgroundFile(context: Context): File = File(context.filesDir, BG_FILE_NAME)
 }

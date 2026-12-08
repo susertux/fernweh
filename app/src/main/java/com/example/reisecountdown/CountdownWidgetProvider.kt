@@ -109,8 +109,8 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                 )
             }
 
-            val imageFile = TripStorage.backgroundFile(context)
-            val bitmap = if (TripStorage.hasImage(context) && imageFile.exists()) {
+            val imageFile = trip?.takeIf { it.hasImage }?.let { TripStorage.backgroundFile(context, it.id) }
+            val bitmap = if (imageFile != null && imageFile.exists()) {
                 decodeScaled(imageFile, MAX_WIDGET_IMAGE)
             } else {
                 null

@@ -51,6 +51,9 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   30 s in `WidgetScheduler.INTERVAL_MILLIS`.
 - UI-Texte liegen zentral in `app/src/main/res/values/strings.xml` (Deutsch,
   Plurals für „Tag/Tage" via `<plurals name="days">`).
+- Theme ist `Theme.Material.Light.NoActionBar` — das Layout hat eigenes Titel-TextView;
+  ActionBar NICHT wieder aktivieren (überlagert sonst den „+ Neue Reise"-Button).
+- Pro-Reise-Bild: Datei `files/trip_bg_<tripId>.jpg`, Flag `has_image` im Trip-JSON.
 - `local.properties` ist maschinen-spezifisch → nicht committen (siehe .gitignore).
 - **Reproducible Build**: gleicher Tag-Commit + gepinnte Toolchain => bit-identische
   APK-Inhalte (verifiziert). Details + Prüf-Skript: README-Abschnitt

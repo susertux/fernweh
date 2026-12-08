@@ -21,12 +21,14 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Einstellungsbildschirm: Reisen anlegen/bearbeiten/löschen (Name,
- * Abflugdatum/-uhrzeit) und Hintergrundbild aus der Galerie wählen.
- * Das Widget zeigt automatisch die nächste anstehende Reise.
+ * Reise-Übersicht: Liste aller Reisen plus aufklappbares Formular zum
+ * Anlegen/Bearbeiten (Name, Abflugdatum/-uhrzeit, eigenes Hintergrundbild
+ * pro Reise). Das Widget zeigt automatisch die nächste anstehende Reise.
  */
 class MainActivity : ComponentActivity() {
 
+    private lateinit var btnNewTrip: Button
+    private lateinit var formContainer: LinearLayout
     private lateinit var inputName: EditText
     private lateinit var textDateTime: TextView
     private lateinit var previewImage: ImageView
@@ -42,8 +44,8 @@ class MainActivity : ComponentActivity() {
 
     private val pickImage =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-            if (uri != null) {
-                saveBackgroundImage(uri)
+            if (uri != null && editingTripId != null) {
+                saveBackgroundImage(uri, editingTripId!!)
             }
         }
 
@@ -51,6 +53,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        btnNewTrip = findViewById(R.id.btn_new_trip)
+        formContainer = findViewById(R.id.form_container)
         inputName = findViewById(R.id.input_name)
         textDateTime = findViewById(R.id.text_datetime)
         previewImage = findViewById(R.id.preview_image)
@@ -61,14 +65,51 @@ class MainActivity : ComponentActivity() {
 
         val btnPickDateTime: Button = findViewById(R.id.btn_pick_datetime)
         val btnPickImage: Button = findViewById(R.id.btn_pick_image)
+        val btnCancel: Button = findViewById(R.id.btn_cancel)
 
         updateDateTimeText()
-        loadPreview()
         renderTripList()
 
+        btnNewTrip.setOnClickListener { startNewTrip() }
         btnPickDateTime.setOnClickListener { showDatePicker() }
         btnPickImage.setOnClickListener { pickImage.launch("image/*") }
         btnSave.setOnClickListener { saveTrip() }
+        btnCancel.setOnClickListener { hideForm() }
+    }
+
+    private fun startNewTrip() {
+        editingTripId = System.currentTimeMillis()
+        inputName.setText("")
+        departureMillis = 0L
+        updateDateTimeText()
+        btnSave.text = getString(R.string.btn_save)
+        showForm()
+    }
+
+    private fun startEdit(trip: Trip) {
+        editingTripId = trip.id
+        inputName.setText(trip.name)
+        departureMillis = trip.departureMillis
+        updateDateTimeText()
+        btnSave.text = getString(R.string.btn_update)
+        textStatus.text = ""
+        showForm()
+    }
+
+    private fun showForm() {
+        formContainer.visibility = View.VISIBLE
+        btnNewTrip.visibility = View.GONE
+        loadPreview()
+    }
+
+    private fun hideForm() {
+        formContainer.visibility = View.GONE
+        btnNewTrip.visibility = View.VISIBLE
+        editingTripId = null
+        inputName.setText("")
+        departureMillis = 0L
+        updateDateTimeText()
+        previewImage.visibility = View.GONE
     }
 
     private fun showDatePicker() {
@@ -105,7 +146,7 @@ class MainActivity : ComponentActivity() {
             else getString(R.string.no_datetime)
     }
 
-    private fun saveBackgroundImage(uri: Uri) {
+    private fun saveBackgroundImage(uri: Uri, tripId: Long) {
         textStatus.text = getString(R.string.image_saving)
         Thread {
             try {
@@ -123,10 +164,10 @@ class MainActivity : ComponentActivity() {
                     BitmapFactory.decodeStream(it, null, options)
                 } ?: throw IllegalStateException("decode failed")
 
-                openFileOutput(TripStorage.BG_FILE_NAME, MODE_PRIVATE).use { out ->
+                val target = TripStorage.backgroundFile(this, tripId)
+                target.outputStream().use { out ->
                     bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out)
                 }
-                TripStorage.setHasImage(this, true)
                 runOnUiThread {
                     loadPreview()
                     textStatus.text = getString(R.string.image_saved)
@@ -140,8 +181,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun loadPreview() {
-        val file = TripStorage.backgroundFile(this)
-        if (TripStorage.hasImage(this) && file.exists()) {
+        val id = editingTripId
+        val file = id?.let { TripStorage.backgroundFile(this, it) }
+        if (file != null && file.exists()) {
             previewImage.setImageBitmap(BitmapFactory.decodeFile(file.absolutePath))
             previewImage.visibility = View.VISIBLE
         } else {
@@ -150,32 +192,20 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun saveTrip() {
+        val id = editingTripId
+        if (id == null) {
+            textStatus.text = getString(R.string.error_no_datetime)
+            return
+        }
         if (departureMillis <= 0L) {
             textStatus.text = getString(R.string.error_no_datetime)
             return
         }
         val name = inputName.text.toString().trim()
-        val id = editingTripId ?: System.currentTimeMillis()
-        TripStorage.addOrUpdateTrip(this, Trip(id, name, departureMillis))
+        val hasImage = TripStorage.backgroundFile(this, id).exists()
+        TripStorage.addOrUpdateTrip(this, Trip(id, name, departureMillis, hasImage))
         afterChange(getString(R.string.saved))
-        resetForm()
-    }
-
-    private fun startEdit(trip: Trip) {
-        editingTripId = trip.id
-        inputName.setText(trip.name)
-        departureMillis = trip.departureMillis
-        updateDateTimeText()
-        btnSave.text = getString(R.string.btn_update)
-        textStatus.text = ""
-    }
-
-    private fun resetForm() {
-        editingTripId = null
-        inputName.setText("")
-        departureMillis = 0L
-        updateDateTimeText()
-        btnSave.text = getString(R.string.btn_save)
+        hideForm()
     }
 
     private fun afterChange(status: String) {
@@ -207,7 +237,7 @@ class MainActivity : ComponentActivity() {
                 text = getString(R.string.btn_delete)
                 setOnClickListener {
                     TripStorage.deleteTrip(this@MainActivity, trip.id)
-                    if (editingTripId == trip.id) resetForm()
+                    if (editingTripId == trip.id) hideForm()
                     afterChange(getString(R.string.trip_deleted))
                 }
             }
