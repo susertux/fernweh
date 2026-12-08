@@ -174,7 +174,7 @@ Fernweh/
 - Benachrichtigung am Abflugtag bzw. X Tage vorher (NotificationChannel)
 - Widget-Größen-Varianten (klein: nur Tage; groß: mit Bild) via `onAppWidgetOptionsChanged`
 - Unit-Tests für Countdown-Logik und TripStorage (JUnit)
-- **Keystore-Passwort stärken** (aktuell `fernweh123` in `keystore.properties`): vor
+- **Keystore-Passwort stärken** (aktueller Wert steht in `keystore.properties`): vor
   breiterer Verteilung neues Keystore + neues Passwort erzeugen (Audit Punkt 6,
   `docs/AUDIT.md`). Ohne Keystore sind keine Updates möglich — Keystore extern sichern!
 
