@@ -81,7 +81,7 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 
 ## 3. Empfohlene Maßnahmen (Priorität)
 
-1. `USE_EXACT_ALARM` aus dem Manifest entfernen.
+1. ~~`USE_EXACT_ALARM` aus dem Manifest entfernen~~ **erledigt** (Commit nach v1.2; nur noch `SCHEDULE_EXACT_ALARM` + `RECEIVE_BOOT_COMPLETED`).
 2. `ACTION_TICK` aus dem Receiver-Intent-Filter nehmen + `signature`-Permission am Receiver (DoS-Vektor schließen).
 3. Alarm nur schedulen, wenn Widget-Instanzen existieren.
 4. Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` evtl. 480 px.
