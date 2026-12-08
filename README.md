@@ -61,7 +61,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
-aktiv. Aktuelle Version: **1.2 (versionCode 3)**.
+aktiv. Aktuelle Version: **1.2 (versionCode 3)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
@@ -162,6 +162,18 @@ Fernweh/
 │           ├── mipmap-anydpi-v26/ic_launcher.xml
 │           └── values/strings.xml, colors.xml
 ```
+
+## Roadmap / Offene Punkte
+
+- **applicationId umstellen** auf `dev.susertux.fernweh` (geplant): Achtung —
+  neue Paket-ID = neue App-Identität. Vorgehen: alte Installation **deinstallieren**
+  (Widget + gespeicherte Reisen gehen verloren), in Obtainium den Eintrag neu anlegen,
+  `namespace`/`applicationId` in `app/build.gradle.kts` ändern, Paketordner + `package`-Zeilen
+  verschieben, `ACTION_TICK`-String + ProGuard-Keep-Regeln anpassen, dann als v1.3 taggen.
+  Bis dahin: `com.example.reisecountdown` beibehalten (bereits installiert, Updates laufen).
+- Benachrichtigung am Abflugtag bzw. X Tage vorher (NotificationChannel)
+- Widget-Größen-Varianten (klein: nur Tage; groß: mit Bild) via `onAppWidgetOptionsChanged`
+- Unit-Tests für Countdown-Logik und TripStorage (JUnit)
 
 ## Bekannte Einschränkungen
 

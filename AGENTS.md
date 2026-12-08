@@ -36,8 +36,10 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 
 ## Konventionen & Stolperfallen
 
-- **applicationId / Package nicht ändern**: `com.example.reisecountdown` ist bewusst
-  stabil — sonst verliert ein bereits platziertes Widget die Provider-Bindung.
+- **applicationId**: aktuell `com.example.reisecountdown` (bereits installiert, Updates
+  laufen). Geplante Umstellung auf `dev.susertux.fernweh` siehe README „Roadmap" —
+  erst umstellen, wenn bewusst neu installiert wird (neue Identität, alte Installation
+  deinstallieren, Widget-/Reise-Daten gehen verloren).
 - **Widget-Rendering nur mit RemoteViews-kompatiblen Views** (FrameLayout,
   LinearLayout, TextView, ImageView — keine Custom Views, kein RecyclerView).
 - **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
