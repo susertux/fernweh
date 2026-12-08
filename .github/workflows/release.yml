@@ -29,14 +29,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android-sdk@v3
-        with:
-          accept-android-sdk-licenses: true
-          cmdline-tools-version: latest
-          # AGP lädt fehlende Komponenten bei akzeptierten Lizenzen selbst nach
-          packages: |
-            platforms;android-37.2
-            build-tools;37.0.0
+      # GitHub-Runner (ubuntu-latest) bringen ein Android SDK mit ($ANDROID_HOME).
+      # Lizenzen akzeptieren, fehlende Komponenten (platform android-37.2,
+      # build-tools 37.0.0) lädt AGP dann automatisch herunter.
+      - name: Android-SDK-Lizenzen akzeptieren
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
 
       - name: Keystore aus Secret dekodieren
         env:
