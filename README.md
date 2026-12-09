@@ -55,7 +55,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
-aktiv. Aktuelle Version: **1.2 (versionCode 3)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
+aktiv. Aktuelle Version: **1.3 (versionCode 4)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
@@ -128,10 +128,20 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
   Permission `SCHEDULE_EXACT_ALARM`, Fallback über
   `canScheduleExactAlarms()`; Neustart der Kette über `BOOT_COMPLETED`
 - **Daten**: Reiseliste als JSON in SharedPreferences (`trips_json` in
-  `reise_countdown.xml`, Modell: `Trip(id, name, departureMillis)`); Migration des
+  `reise_countdown.xml`, Modell: `Trip(id, name, departureMillis, hasImage,
+  notifyDaysBefore)`); Migration des
   alten Einzel-Reise-Formats automatisch; Bild je Reise als JPEG (max. 1280 px) im
   internen Speicher (`files/trip_bg_<id>.jpg`); Widget-Bitmap wird auf max. 480 px
   skaliert (Binder-Transaktionslimit)
+- **Erinnerung**: `TripNotifications` + `TripNotificationReceiver` — je Reise
+  konfigurierbar (aus / am Abflugtag / 1–3 Tage / 1 Woche vorher, Spinner im
+  Formular); exakter Alarm beim frühesten fälligen Trigger, neu aufgesetzt nach
+  Änderungen, Neustart (`BOOT_COMPLETED`) und beim Posten; `POST_NOTIFICATIONS`
+  wird ab Android 13 zur Laufzeit erfragt
+- **Widget-Varianten**: `onAppWidgetOptionsChanged` — minWidth < 200 dp zeigt nur
+  den Tages-Countdown (ohne Name/Datum/Bild), größere Widgets das volle Layout
+- **Tests**: JUnit (`:app:testDebugUnitTest`) für Countdown-Zerlegung
+  (`Countdown`), Reiseliste-Auswahl und JSON-(De)Serialisierung (`TripStorage`)
 - **UI-Sprache**: Deutsch (`res/values/strings.xml`)
 
 ## Projektstruktur
@@ -163,14 +173,14 @@ Fernweh/
   neue Paket-ID = neue App-Identität. Vorgehen: alte Installation **deinstallieren**
   (Widget + gespeicherte Reisen gehen verloren), in Obtainium den Eintrag neu anlegen,
   `namespace`/`applicationId` in `app/build.gradle.kts` ändern, Paketordner + `package`-Zeilen
-  verschieben, `ACTION_TICK`-String + ProGuard-Keep-Regeln anpassen, dann als v1.3 taggen.
+  verschieben, `ACTION_TICK`-String + ProGuard-Keep-Regeln anpassen, dann als v1.4 taggen.
   Bis dahin: `com.example.reisecountdown` beibehalten (bereits installiert, Updates laufen).
-- Benachrichtigung am Abflugtag bzw. X Tage vorher (NotificationChannel)
-- Widget-Größen-Varianten (klein: nur Tage; groß: mit Bild) via `onAppWidgetOptionsChanged`
-- Unit-Tests für Countdown-Logik und TripStorage (JUnit)
 - **Keystore-Passwort stärken** (aktueller Wert steht in `keystore.properties`): vor
   breiterer Verteilung neues Keystore + neues Passwort erzeugen (Audit Punkt 6,
   `docs/AUDIT.md`). Ohne Keystore sind keine Updates möglich — Keystore extern sichern!
+
+Erledigt in v1.3: Abflug-Erinnerung (NotificationChannel, je Reise konfigurierbar),
+Widget-Größen-Varianten (`onAppWidgetOptionsChanged`), Unit-Tests (Countdown + TripStorage).
 
 ## Bekannte Einschränkungen
 
@@ -190,4 +200,4 @@ OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
 ---
 
 *Dokumentation zuletzt aktualisiert: 2026-12-09*
-*Letzte Änderungen: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
+*Letzte Änderungen: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*

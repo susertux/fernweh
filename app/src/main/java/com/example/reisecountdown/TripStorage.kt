@@ -7,7 +7,18 @@ import org.json.JSONObject
 import java.io.File
 
 /** Eine Reise: ID, Name, Abflugzeitpunkt (Millisekunden), ob ein eigenes Bild gesetzt ist. */
-data class Trip(val id: Long, val name: String, val departureMillis: Long, val hasImage: Boolean = false)
+data class Trip(
+    val id: Long,
+    val name: String,
+    val departureMillis: Long,
+    val hasImage: Boolean = false,
+    /** Erinnerung: Tage vor Abflug ([NOTIFY_OFF] = aus, 0 = am Abflugtag). */
+    val notifyDaysBefore: Int = Trip.NOTIFY_OFF
+) {
+    companion object {
+        const val NOTIFY_OFF = -1
+    }
+}
 
 /**
  * Persistiert die Reiseliste als JSON in SharedPreferences. Jedes Reise hat
@@ -35,16 +46,7 @@ object TripStorage {
         val p = prefs(context)
         val json = p.getString(KEY_TRIPS, null)
         if (json != null) {
-            val arr = JSONArray(json)
-            return (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
-                Trip(
-                    o.getLong("id"),
-                    o.getString("name"),
-                    o.getLong("departure_millis"),
-                    o.optBoolean("has_image", false)
-                )
-            }
+            return fromJson(json)
         }
         // Migration: alte Einzel-Reise + globales Hintergrundbild uebernehmen
         val oldDep = p.getLong(KEY_DEPARTURE, 0L)
@@ -65,6 +67,11 @@ object TripStorage {
     }
 
     fun saveTrips(context: Context, trips: List<Trip>) {
+        prefs(context).edit().putString(KEY_TRIPS, toJson(trips)).apply()
+    }
+
+    /** Serialisiert die Reiseliste (reine Logik, testbar ohne Android-Laufzeit). */
+    internal fun toJson(trips: List<Trip>): String {
         val arr = JSONArray()
         for (t in trips) {
             arr.put(
@@ -73,9 +80,25 @@ object TripStorage {
                     .put("name", t.name)
                     .put("departure_millis", t.departureMillis)
                     .put("has_image", t.hasImage)
+                    .put("notify_days_before", t.notifyDaysBefore)
             )
         }
-        prefs(context).edit().putString(KEY_TRIPS, arr.toString()).apply()
+        return arr.toString()
+    }
+
+    /** Deserialisiert die Reiseliste (reine Logik, testbar ohne Android-Laufzeit). */
+    internal fun fromJson(json: String): List<Trip> {
+        val arr = JSONArray(json)
+        return (0 until arr.length()).map { i ->
+            val o = arr.getJSONObject(i)
+            Trip(
+                o.getLong("id"),
+                o.getString("name"),
+                o.getLong("departure_millis"),
+                o.optBoolean("has_image", false),
+                o.optInt("notify_days_before", Trip.NOTIFY_OFF)
+            )
+        }
     }
 
     fun addOrUpdateTrip(context: Context, trip: Trip) {
@@ -94,9 +117,10 @@ object TripStorage {
      * Nächste anstehende Reise (kleinster Abflug in der Zukunft). Falls keine
      * mehr ansteht, die zuletzt vergangene (für den „Los geht's!“-Zustand).
      */
-    fun getNextTrip(context: Context): Trip? {
-        val now = System.currentTimeMillis()
-        val trips = getTrips(context)
+    fun getNextTrip(context: Context): Trip? = pickNextTrip(getTrips(context), System.currentTimeMillis())
+
+    /** Auswahl der nächsten Reise (reine Logik, testbar ohne Android-Laufzeit). */
+    internal fun pickNextTrip(trips: List<Trip>, now: Long): Trip? {
         return trips.filter { it.departureMillis > now }.minByOrNull { it.departureMillis }
             ?: trips.maxByOrNull { it.departureMillis }
     }

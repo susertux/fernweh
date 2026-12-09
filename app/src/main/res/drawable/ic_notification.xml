@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Flugzeug (Material Icons "flight") -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M21.5,15.5v-2l-8,-5V3.38c0,-0.83 -0.67,-1.5 -1.5,-1.5S10.5,2.55 10.5,3.38v8.12l-8,5v2l8,-2.5v5.5l-2,1.5V21l3.5,-1l3.5,1v-1.5l-2,-1.5v-5.5L21.5,15.5z" />
+</vector>

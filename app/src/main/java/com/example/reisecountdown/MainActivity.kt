@@ -3,16 +3,20 @@ package com.example.reisecountdown
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,6 +45,14 @@ class MainActivity : ComponentActivity() {
     private var editingTripId: Long? = null
     private var pendingImageTripId: Long? = null
 
+    private lateinit var spinnerNotify: Spinner
+    private val notifyDaysValues by lazy {
+        resources.getIntArray(R.array.notify_days_values)
+    }
+
+    private val requestNotificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     private val dateTimeFormat = SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale.GERMANY)
 
     private val pickImage =
@@ -66,6 +78,13 @@ class MainActivity : ComponentActivity() {
         btnSave = findViewById(R.id.btn_save)
         listContainer = findViewById(R.id.list_container)
         tripsEmpty = findViewById(R.id.trips_empty)
+        spinnerNotify = findViewById(R.id.spinner_notify)
+
+        spinnerNotify.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            resources.getStringArray(R.array.notify_options)
+        ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
         val btnPickDateTime: Button = findViewById(R.id.btn_pick_datetime)
         val btnPickImage: Button = findViewById(R.id.btn_pick_image)
@@ -82,6 +101,18 @@ class MainActivity : ComponentActivity() {
         }
         btnSave.setOnClickListener { saveTrip() }
         btnCancel.setOnClickListener { hideForm() }
+
+        requestNotificationPermissionIfNeeded()
+    }
+
+    /** POST_NOTIFICATIONS braucht ab Android 13 eine Laufzeit-Freigabe. */
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestNotificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     private fun startNewTrip() {
@@ -89,6 +120,7 @@ class MainActivity : ComponentActivity() {
         inputName.setText("")
         departureMillis = 0L
         updateDateTimeText()
+        setNotifySelection(Trip.NOTIFY_OFF)
         btnSave.text = getString(R.string.btn_save)
         showForm()
     }
@@ -98,10 +130,19 @@ class MainActivity : ComponentActivity() {
         inputName.setText(trip.name)
         departureMillis = trip.departureMillis
         updateDateTimeText()
+        setNotifySelection(trip.notifyDaysBefore)
         btnSave.text = getString(R.string.btn_update)
         textStatus.text = ""
         showForm()
     }
+
+    private fun setNotifySelection(daysBefore: Int) {
+        val idx = notifyDaysValues.indexOf(daysBefore)
+        spinnerNotify.setSelection(if (idx >= 0) idx else notifyDaysValues.indexOf(Trip.NOTIFY_OFF))
+    }
+
+    private fun selectedNotifyDays(): Int =
+        notifyDaysValues.getOrElse(spinnerNotify.selectedItemPosition) { Trip.NOTIFY_OFF }
 
     private fun showForm() {
         formContainer.visibility = View.VISIBLE
@@ -210,13 +251,14 @@ class MainActivity : ComponentActivity() {
         }
         val name = inputName.text.toString().trim()
         val hasImage = TripStorage.backgroundFile(this, id).exists()
-        TripStorage.addOrUpdateTrip(this, Trip(id, name, departureMillis, hasImage))
+        TripStorage.addOrUpdateTrip(this, Trip(id, name, departureMillis, hasImage, selectedNotifyDays()))
         afterChange(getString(R.string.saved))
         hideForm()
     }
 
     private fun afterChange(status: String) {
         WidgetScheduler.updateWidgetsAndSchedule(this)
+        TripNotifications.reschedule(this)
         renderTripList()
         textStatus.text = status
     }

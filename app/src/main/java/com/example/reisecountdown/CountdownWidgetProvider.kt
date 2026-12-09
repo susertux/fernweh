@@ -9,12 +9,13 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
 
 /**
  * Home-Screen-Widget: zeigt Reiseziel, Countdown (Tage + HH:MM) und
@@ -28,6 +29,16 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray
     ) {
         updateWidgets(context, appWidgetIds)
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle
+    ) {
+        // Groessen-Aenderung: Widget sofort in passender Variante neu rendern.
+        updateWidgets(context, intArrayOf(appWidgetId))
     }
 
     override fun onEnabled(context: Context) {
@@ -50,7 +61,10 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                     WidgetScheduler.scheduleNext(context)
                 }
             }
-            Intent.ACTION_BOOT_COMPLETED -> WidgetScheduler.scheduleNext(context)
+            Intent.ACTION_BOOT_COMPLETED -> {
+                WidgetScheduler.scheduleNext(context)
+                TripNotifications.reschedule(context)
+            }
             else -> super.onReceive(context, intent)
         }
     }
@@ -63,6 +77,21 @@ class CountdownWidgetProvider : AppWidgetProvider() {
 
         // Dekodieren/Rendern nicht auf dem Main-Thread (Receiver läuft dort).
         private val ioExecutor = Executors.newSingleThreadExecutor()
+
+        // Kleine Widgets (minWidth unterhalb dieser dp) zeigen nur den Tages-Countdown.
+        private const val COMPACT_MAX_WIDTH_DP = 200
+
+        private fun isCompact(options: Bundle?): Boolean {
+            val minWidthDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: 0
+            return minWidthDp in 1..COMPACT_MAX_WIDTH_DP
+        }
+
+        private fun applyCompactVisibility(views: RemoteViews, compact: Boolean) {
+            val nameAndDate = if (compact) View.GONE else View.VISIBLE
+            views.setViewVisibility(R.id.widget_trip_name, nameAndDate)
+            views.setViewVisibility(R.id.widget_date, nameAndDate)
+            views.setViewVisibility(R.id.widget_bg, if (compact) View.GONE else View.VISIBLE)
+        }
 
         fun updateWidgets(context: Context, appWidgetIds: IntArray?) {
             val appContext = context.applicationContext
@@ -90,6 +119,10 @@ class CountdownWidgetProvider : AppWidgetProvider() {
             val departure = trip?.departureMillis ?: 0L
             val now = System.currentTimeMillis()
 
+            // Kleine Widgets zeigen nur den Countdown (Tage), ohne Bild.
+            val compact = isCompact(manager.getAppWidgetOptions(appWidgetId))
+            applyCompactVisibility(views, compact)
+
             if (departure <= 0L) {
                 views.setTextViewText(R.id.widget_trip_name, context.getString(R.string.widget_no_trip))
                 views.setTextViewText(R.id.widget_countdown, context.getString(R.string.widget_tap_to_setup))
@@ -102,15 +135,17 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                     context.getString(R.string.widget_departure, formatDateTime(departure))
                 )
             } else {
-                val diff = departure - now
-                val days = TimeUnit.MILLISECONDS.toDays(diff)
-                val hours = TimeUnit.MILLISECONDS.toHours(diff) % 24
-                val minutes = TimeUnit.MILLISECONDS.toMinutes(diff) % 60
-                val daysText = context.resources.getQuantityString(R.plurals.days, days.toInt(), days)
+                val remaining = Countdown.remaining(departure, now)
+                val daysText = context.resources.getQuantityString(
+                    R.plurals.days, remaining.days.toInt(), remaining.days
+                )
                 views.setTextViewText(R.id.widget_trip_name, name)
                 views.setTextViewText(
                     R.id.widget_countdown,
-                    context.getString(R.string.widget_countdown_format, daysText, hours, minutes)
+                    if (compact) context.getString(R.string.widget_countdown_days_format, daysText)
+                    else context.getString(
+                        R.string.widget_countdown_format, daysText, remaining.hours, remaining.minutes
+                    )
                 )
                 views.setTextViewText(
                     R.id.widget_date,

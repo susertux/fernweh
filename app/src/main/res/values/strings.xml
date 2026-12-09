@@ -21,6 +21,15 @@
     <string name="error_no_form">Bitte zuerst „+ Neue Reise“ öffnen oder eine Reise antippen</string>
     <string name="saved">Gespeichert – Widget aktualisiert</string>
     <string name="preview_desc">Vorschau Hintergrundbild</string>
+    <string name="label_notification">Erinnerung</string>
+    <string-array name="notify_options">
+        <item>Aus</item>
+        <item>Am Abflugtag</item>
+        <item>1 Tag vorher</item>
+        <item>2 Tage vorher</item>
+        <item>3 Tage vorher</item>
+        <item>1 Woche vorher</item>
+    </string-array>
 
     <string name="default_trip">Meine Reise</string>
     <string name="widget_no_trip">Noch keine Reise geplant</string>
@@ -28,7 +37,12 @@
     <string name="widget_go">Los geht\'s!</string>
     <string name="widget_departure">Abflug: %1$s</string>
     <string name="widget_countdown_format">Noch %1$s · %2$02d:%3$02d</string>
+    <string name="widget_countdown_days_format">Noch %1$s</string>
     <string name="widget_bg_desc">Hintergrundbild des Reiseziels</string>
+
+    <string name="notif_channel_name">Reise-Erinnerungen</string>
+    <string name="notif_title">Abflug steht bevor</string>
+    <string name="notif_text">%1$s — Abflug %2$s</string>
 
     <plurals name="days">
         <item quantity="one">%d Tag</item>

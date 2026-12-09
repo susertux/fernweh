@@ -1,5 +1,14 @@
 # Changelog — Fernweh
 
+## v1.3 — 2026-12-09 (versionCode 4)
+- Abflug-Erinnerung: je Reise konfigurierbar (aus / am Abflugtag / 1–3 Tage / 1 Woche vorher);
+  Notification über `NotificationChannel`, exakter Alarm, POST_NOTIFICATIONS-Laufzeitfreigabe
+- Widget-Größen-Varianten: kleine Widgets (minWidth < 200 dp) zeigen nur den Tages-Countdown
+  (ohne Name/Datum/Bild), Umschalten via `onAppWidgetOptionsChanged`
+- Unit-Tests (JUnit) für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`);
+  Countdown-Auswahl und JSON-(De)Serialisierung als testbare Pure Functions extrahiert
+- `Trip`-Modell um `notify_days_before` erweitert (rückwärtskompatibel, Default „aus")
+
 ## v1.2 — 2026-12-08 (versionCode 3)
 - Pro Reise eigenes Hintergrundbild (`files/trip_bg_<id>.jpg`, Flag `has_image` im Trip-JSON); Widget zeigt das Bild der nächsten Reise
 - „+ Neue Reise"-Button mit aufklappbarem Formular (Speichern/Aktualisieren/Abbrechen)

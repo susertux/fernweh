@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Werte zu R.array.notify_options: -1 = aus, 0 = am Abflugtag, sonst Tage vorher -->
+    <integer-array name="notify_days_values">
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>7</item>
+    </integer-array>
+</resources>

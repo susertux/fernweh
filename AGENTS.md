@@ -31,8 +31,9 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - Version-Pins nicht „einfach so" ändern: AGP in `build.gradle.kts` (9.5.3),
   `compileSdk = 37` + `compileSdkMinor = 2` + `buildToolsVersion = "37.0.0"` in
   `app/build.gradle.kts`.
-- Es gibt noch keine Unit-Tests. Änderungen am Widget-Verhalten am besten manuell
-  auf dem Emulator prüfen (AVD `Pixel8Pro`, siehe README).
+- Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Countdown-Logik,
+  TripStorage-JSON). Änderungen am Widget-Verhalten zusätzlich manuell auf dem
+  Emulator prüfen (AVD `Pixel8Pro`, siehe README).
 
 ## Konventionen & Stolperfallen
 
@@ -45,12 +46,14 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
   (SharedPreferences-XML, NICHT rohes JSON in die Datei schreiben!). Das Widget
   zeigt `getNextTrip()` = kleinste Abflugzeit in der Zukunft (sonst zuletzt
-  vergangene für „Los geht's!").
-- **Widget-Bitmap klein halten**: max. 560 px (Binder-Limit), siehe
+  vergangene für „Los geht's!"). Feld `notify_days_before` im Trip-JSON steuert
+  die Abflug-Erinnerung (-1 = aus, 0 = am Abflugtag, sonst Tage vorher).
+- **Widget-Bitmap klein halten**: max. 480 px (Binder-Limit), siehe
   `CountdownWidgetProvider.decodeScaled`. Das gespeicherte Foto wird auf 1280 px
   skaliert (`MainActivity`).
 - **Countdown-Anzeige minutengenau** („Noch X Tage · HH:MM"), Update-Intervall
-  30 s in `WidgetScheduler.INTERVAL_MILLIS`.
+  30 s in `WidgetScheduler.INTERVAL_MILLIS`. Kleine Widgets (minWidth < 200 dp)
+  zeigen nur den Tages-Countdown (`onAppWidgetOptionsChanged`).
 - UI-Texte liegen zentral in `app/src/main/res/values/strings.xml` (Deutsch,
   Plurals für „Tag/Tage" via `<plurals name="days">`).
 - Theme ist `Theme.Material.Light.NoActionBar` — das Layout hat eigenes Titel-TextView;

@@ -14,8 +14,8 @@ android {
         applicationId = "com.example.reisecountdown"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     signingConfigs {
@@ -59,4 +59,7 @@ android {
 dependencies {
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.activity:activity-ktx:1.12.4")
+    testImplementation("junit:junit:4.13.2")
+    // Echte org.json-Implementierung fuer lokale Unit-Tests (android.jar-Stubs werfen sonst).
+    testImplementation("org.json:json:20240303")
 }

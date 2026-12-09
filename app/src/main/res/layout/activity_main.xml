@@ -62,6 +62,20 @@
                 android:layout_marginTop="8dp"
                 android:textSize="16sp" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:labelFor="@id/spinner_notify"
+                android:text="@string/label_notification"
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spinner_notify"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+
             <Button
                 android:id="@+id/btn_pick_image"
                 android:layout_width="match_parent"

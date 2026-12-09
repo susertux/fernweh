@@ -3,6 +3,7 @@
 
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Nur Apps mit derselben Signatur (also diese App selbst) dürfen den
          internen Tick-Broadcast senden; System-Broadcasts (APPWIDGET_UPDATE,
@@ -39,5 +40,10 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info" />
         </receiver>
+
+        <!-- Abflug-Erinnerung: nur per explizitem PendingIntent erreichbar. -->
+        <receiver
+            android:name=".TripNotificationReceiver"
+            android:exported="false" />
     </application>
 </manifest>

@@ -48,7 +48,7 @@ jobs:
             "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" "${{ secrets.KEY_PASSWORD }}" > keystore.properties
 
       - name: Release-APK bauen
-        run: sh gradlew :app:assembleRelease --console=plain
+        run: sh gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain
 
       - name: GitHub Release mit APK-Asset erstellen
         uses: softprops/action-gh-release@v2
