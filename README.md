@@ -3,13 +3,7 @@
 Android-App mit Home-Screen-Widget, das den Countdown bis zur nächsten Reise anzeigt —
 inklusive Hintergrundbild des Reiseziels.
 
-## Lizenz
-
-**[PolyForm Noncommercial License 1.0.0](LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`) —
-freie Nutzung, Veränderung und Weitergabe für **nicht-kommerzielle Zwecke**
-(Private, Hobby, Forschung, Bildung, NGOs, Behörden). **Kommerzielle Nutzung ist
-nicht erlaubt.** Hinweis: Damit ist das Projekt „source-available", nicht
-OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
+Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
 ## Funktionen
 
@@ -131,13 +125,13 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 - **Widget**: `AppWidgetProvider` mit `RemoteViews` (`res/layout/widget_countdown.xml`),
   Provider-Info in `res/xml/widget_info.xml`
 - **Aktualisierung**: `WidgetScheduler` — `setExactAndAllowWhileIdle` alle 30 s,
-  Permissions `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM`, Fallback über
+  Permission `SCHEDULE_EXACT_ALARM`, Fallback über
   `canScheduleExactAlarms()`; Neustart der Kette über `BOOT_COMPLETED`
 - **Daten**: Reiseliste als JSON in SharedPreferences (`trips_json` in
   `reise_countdown.xml`, Modell: `Trip(id, name, departureMillis)`); Migration des
-  alten Einzel-Reise-Formats automatisch; Bild als JPEG (max. 1280 px) im internen
-  Speicher (`files/trip_bg.jpg`); Widget-Bitmap wird auf max. 560 px skaliert
-  (Binder-Transaktionslimit)
+  alten Einzel-Reise-Formats automatisch; Bild je Reise als JPEG (max. 1280 px) im
+  internen Speicher (`files/trip_bg_<id>.jpg`); Widget-Bitmap wird auf max. 480 px
+  skaliert (Binder-Transaktionslimit)
 - **UI-Sprache**: Deutsch (`res/values/strings.xml`)
 
 ## Projektstruktur
@@ -184,3 +178,16 @@ Fernweh/
   „nachhängen".
 - Exakte Alarme benötigen `SCHEDULE_EXACT_ALARM` (beim Sideloading automatisch
   gewährt); ohne Permission fällt der Scheduler auf `setAndAllowWhileIdle` zurück.
+
+## Lizenz
+
+**[PolyForm Noncommercial License 1.0.0](LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`) —
+freie Nutzung, Veränderung und Weitergabe für **nicht-kommerzielle Zwecke**
+(Private, Hobby, Forschung, Bildung, NGOs, Behörden). **Kommerzielle Nutzung ist
+nicht erlaubt.** Hinweis: Damit ist das Projekt „source-available", nicht
+OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
+
+---
+
+*Dokumentation zuletzt aktualisiert: 2026-12-09*
+*Letzte Änderungen: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
