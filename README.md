@@ -72,24 +72,28 @@ gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
 - `.gitattributes` erzwingt LF-Zeilenenden auf allen OS (kein CRLF-Drift)
 - AGP pinnt ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
 
-**Verifiziert** (Commit `88992f9`: lokaler Build Windows/JDK 21 vs. GitHub-CI
-Ubuntu/JDK 17): alle ZIP-Einträge der Release-APK — classes.dex, Ressourcen,
-Manifest, `META-INF/version-control-info.textproto` mit der Commit-SHA — sind
-**bit-identical**. Einzige Ausnahme: der APK-Signing-Block (V2-Signatur) variiert
-byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind Updates
-per Obtainium uneingeschränkt möglich.
+**Verifiziert** (Commits `88992f9` und `56d9c40` = v1.3: lokaler Build Windows/JDK 21
+vs. GitHub-CI Ubuntu/JDK 17): alle ZIP-Einträge der Release-APK — classes.dex,
+Ressourcen, Manifest, `META-INF/version-control-info.textproto` mit der
+Commit-SHA — sind **bit-identical** (49/49 Einträge bei v1.3, Exit-Code 0).
+Einzige Ausnahme: der APK-Signing-Block (V2-Signatur) variiert byte-weise; das
+Zertifikat ist identisch (gleicher Keystore), daher sind Updates per Obtainium
+uneingeschränkt möglich.
 
-**Voraussetzung:** immer aus einem Git-Checkout des getagten Commits bauen
-(ohne Git-Kontext steht in `version-control-info.textproto` statt der SHA
-`NO_SUPPORTED_VCS_FOUND` — das ist der einzige Inhalts-Unterschied, den ein
-Source-Export ohne .git produziert).
+**Voraussetzung:** immer aus einem **echten Git-Clone/Checkout** des getagten
+Commits bauen. Achtung: ein `git worktree` genügt **nicht** — dort ist `.git` nur
+eine Verweis-Datei, AGP findet kein Git und schreibt `NO_VALID_GIT_FOUND` statt
+der SHA in `version-control-info.textproto` (einziger Inhalts-Unterschied).
+Ohne Git-Kontext (Source-Export) steht dort `NO_SUPPORTED_VCS_FOUND`.
 
 **Reproduzierbarkeit selbst prüfen:**
 
 ```powershell
-# Release-Asset von GitHub holen und mit lokalem Build vergleichen
-.\gradlew.bat :app:assembleRelease
-gh release download v1.1 --dir /tmp/ci --repo susertux/fernweh
+# Tag klonen (nicht worktree!), Release-Asset von GitHub holen, lokal bauen, vergleichen
+git clone --branch v1.3 --depth 1 https://github.com/susertux/fernweh.git /tmp/fernweh-v1.3
+# local.properties + keystore.properties + keystore/ in den Clone kopieren (gitignored)
+cd /tmp/fernweh-v1.3; .\gradlew.bat :app:assembleRelease
+gh release download v1.3 --dir /tmp/ci --repo susertux/fernweh
 pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp/ci/app-release.apk
 # -> "inhalte bit-identical -> REPRODUZIERBAR" (Exit-Code 0)
 ```
@@ -200,4 +204,4 @@ OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
 ---
 
 *Dokumentation zuletzt aktualisiert: 2026-12-09*
-*Letzte Änderungen: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
+*Letzte Änderungen: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
