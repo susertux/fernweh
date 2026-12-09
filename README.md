@@ -183,7 +183,8 @@ Fernweh/
   neue Paket-ID = neue App-Identität. Vorgehen: alte Installation **deinstallieren**
   (Widget + gespeicherte Reisen gehen verloren), in Obtainium den Eintrag neu anlegen,
   `namespace`/`applicationId` in `app/build.gradle.kts` ändern, Paketordner + `package`-Zeilen
-  verschieben, `ACTION_TICK`-String + ProGuard-Keep-Regeln anpassen, dann als v1.4 taggen.
+  verschieben, `ACTION_TICK`-String + ProGuard-Keep-Regeln anpassen, dann als
+  nächstes Release taggen.
   Bis dahin: `com.example.reisecountdown` beibehalten (bereits installiert, Updates laufen).
 - **Keystore-Passwort stärken** (aktueller Wert steht in `keystore.properties`): vor
   breiterer Verteilung neues Keystore + neues Passwort erzeugen (Audit Punkt 6,
