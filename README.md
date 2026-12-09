@@ -72,13 +72,17 @@ gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
 - `.gitattributes` erzwingt LF-Zeilenenden auf allen OS (kein CRLF-Drift)
 - AGP pinnt ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
 
-**Verifiziert** (Commits `88992f9` und `56d9c40` = v1.3: lokaler Build Windows/JDK 21
-vs. GitHub-CI Ubuntu/JDK 17): alle ZIP-Einträge der Release-APK — classes.dex,
-Ressourcen, Manifest, `META-INF/version-control-info.textproto` mit der
-Commit-SHA — sind **bit-identical** (49/49 Einträge bei v1.3, Exit-Code 0).
-Einzige Ausnahme: der APK-Signing-Block (V2-Signatur) variiert byte-weise; das
-Zertifikat ist identisch (gleicher Keystore), daher sind Updates per Obtainium
-uneingeschränkt möglich.
+**Verifiziert** (Commits `88992f9`, `56d9c40` = v1.3, `472223a` = v1.4: lokaler Build
+Windows/JDK 21 vs. GitHub-CI Ubuntu/JDK 17): alle ZIP-Einträge der Release-APK —
+classes.dex, Ressourcen, Manifest, `META-INF/version-control-info.textproto` mit
+der Commit-SHA — sind **bit-identical** (v1.3: 49/49, v1.4: 50/50 Einträge,
+Exit-Code 0). Einzige Ausnahme: der APK-Signing-Block (V2-Signatur) variiert
+byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind Updates
+per Obtainium uneingeschränkt möglich.
+
+**Release-Routine (bei jedem Tag `v*`):** Tag pushen → CI-Release-Asset warten →
+lokalen Build aus Tag-Clone mit `scripts/compare_apks.ps1` gegen das Asset prüfen
+→ Ergebnis hier dokumentieren.
 
 **Voraussetzung:** immer aus einem **echten Git-Clone/Checkout** des getagten
 Commits bauen. Achtung: ein `git worktree` genügt **nicht** — dort ist `.git` nur
@@ -90,10 +94,10 @@ Ohne Git-Kontext (Source-Export) steht dort `NO_SUPPORTED_VCS_FOUND`.
 
 ```powershell
 # Tag klonen (nicht worktree!), Release-Asset von GitHub holen, lokal bauen, vergleichen
-git clone --branch v1.3 --depth 1 https://github.com/susertux/fernweh.git /tmp/fernweh-v1.3
+git clone --branch v1.4 --depth 1 https://github.com/susertux/fernweh.git /tmp/fernweh-v1.4
 # local.properties + keystore.properties + keystore/ in den Clone kopieren (gitignored)
-cd /tmp/fernweh-v1.3; .\gradlew.bat :app:assembleRelease
-gh release download v1.3 --dir /tmp/ci --repo susertux/fernweh
+cd /tmp/fernweh-v1.4; .\gradlew.bat :app:assembleRelease
+gh release download v1.4 --dir /tmp/ci --repo susertux/fernweh
 pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp/ci/app-release.apk
 # -> "inhalte bit-identical -> REPRODUZIERBAR" (Exit-Code 0)
 ```
@@ -206,4 +210,4 @@ OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
 ---
 
 *Dokumentation zuletzt aktualisiert: 2026-12-09*
-*Letzte Änderungen: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
+*Letzte Änderungen: **v1.4 released + Reproducible Build verifiziert** (Tag-Clone `472223a` vs. CI-Asset: 50/50 ZIP-Einträge bit-identical; Release-Routine „Tag → CI → repro check → Doku" hier festgehalten) · Zuvor: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*

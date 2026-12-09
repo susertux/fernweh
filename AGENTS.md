@@ -34,6 +34,11 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Countdown-Logik,
   TripStorage-JSON). Änderungen am Widget-Verhalten zusätzlich manuell auf dem
   Emulator prüfen (AVD `Pixel8Pro`, siehe README).
+- **Release-Routine bei jedem Tag `v*`:** Tag pushen → CI-Release-Asset abwarten →
+  Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
+  `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1`,
+  erwartet: bit-identical) → Ergebnis in README „Reproducible Build" dokumentieren
+  (Verifiziert-Liste + Footer).
 
 ## Konventionen & Stolperfallen
 
