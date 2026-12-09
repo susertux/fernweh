@@ -55,7 +55,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
-aktiv. Aktuelle Version: **1.3 (versionCode 4)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
+aktiv. Aktuelle Version: **1.4 (versionCode 5)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
@@ -146,6 +146,8 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
   den Tages-Countdown (ohne Name/Datum/Bild), größere Widgets das volle Layout
 - **Tests**: JUnit (`:app:testDebugUnitTest`) für Countdown-Zerlegung
   (`Countdown`), Reiseliste-Auswahl und JSON-(De)Serialisierung (`TripStorage`)
+- **Netzwerk**: kein INTERNET-Permission, keine HTTP-Calls; zusätzlich
+  `network_security_config.xml` mit `cleartextTrafficPermitted="false"` (Defense-in-Depth)
 - **UI-Sprache**: Deutsch (`res/values/strings.xml`)
 
 ## Projektstruktur
@@ -204,4 +206,4 @@ OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
 ---
 
 *Dokumentation zuletzt aktualisiert: 2026-12-09*
-*Letzte Änderungen: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
+*Letzte Änderungen: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Die App nutzt bewusst kein Netzwerk (kein INTERNET-Permission). Cleartext
+     wird trotzdem global verboten — Defense-in-Depth, falls je eine Netzwerk-
+     Komponente hinzukommt. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

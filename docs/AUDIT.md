@@ -74,7 +74,7 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 ### 2.3 Code-Qualität
 
 - **Low:** Hartkodierte Farben in Layouts (`#666666`, `#E6FFFFFF`) → nach `colors.xml` auslagern.
-- **Info:** Keine Unit-Tests (Countdown-Logik, TripStorage-Migration) — steht auf der Roadmap.
+- **Info:** Unit-Tests für Countdown-Logik + TripStorage-JSON vorhanden (seit v1.3, `:app:testDebugUnitTest`, läuft auch im Release-CI).
 - Positiv: PendingIntent-Immutability durchgängig, Release minify mit Keep-Regeln für Provider/Trip, Manifest-Komponenten korrekt deklariert (`exported` überall gesetzt), SPDX-Header überall, `.gitattributes` gegen CRLF-Drift.
 
 ---
@@ -87,3 +87,15 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 4. ~~Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` 480 px~~ **erledigt** — Rendering auf Single-Thread-Executor, Bitmap max. 480 px.
 5. ~~Kleinfixes~~ **erledigt** — korrekte Fehlermeldung in `saveTrip` (`error_no_form`), KDoc-Drift behoben, Image-Picker-Trip-ID wird beim Öffnen capturt (`pendingImageTripId`), Farben nach `colors.xml` ausgelagert.
 6. Keystore-Passwort stärken — **offen, bewusst zurückgestellt** (aktuell nur Sideload/Obtainium aus privatem Repo). **Vor jeglicher breiterer Verteilung** (anderes Gerät, öffentliches Teilen) muss das Passwort in `keystore.properties` geändert und ein neues Keystore erzeugt werden — sonst ist das Repo-Secret/Keystore kompromittierbar. Siehe README „Roadmap".
+
+---
+
+## 4. Externer APK-Audit (APK Auditor 3.0, 09.12.2026)
+
+Scan der Release-APK **v1.3** (SHA-256 `69838c29…`, versionCode 4) — Security-Score 92, 3 Findings (alle `error` laut Tool), Disposition:
+
+| Finding | Disposition |
+|---|---|
+| `allow_backup` (`android:allowBackup=true`) | **Akzeptiert** — Backups sollen Reisen + Foto enthalten (siehe 1.4). Release-APK ist nicht debuggable (im SARIF bestätigt), nur Debug-APKs wären per adb auslesbar. |
+| `exported_activity` (`MainActivity` exported, ohne Permission) | **False Positive** — Launcher-Activity muss `exported=true` sein; parst keine Extras (siehe 1.2). |
+| `no_nsc` (fehlendes `network_security_config`) | **Behoben in v1.4** — `res/xml/network_security_config.xml` mit `cleartextTrafficPermitted="false"` + Manifest-Attribut. App hat ohnehin kein INTERNET-Permission; reine Defense-in-Depth. |
