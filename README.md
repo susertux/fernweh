@@ -133,6 +133,10 @@ Zwei Branches, **eine App** (gleiche applicationId — unstable ersetzt stable p
 - CI liest `versionName` aus `app/build.gradle.kts`, taggt den Push und legt das Pre-Release an
   (APK + AAB, signiert — `.github/workflows/release.yml`).
 - Obtainium: stable-App auf „latest release", unstable-App auf „pre-release" stellen.
+- **GitHub-Repo-Einstellungen dazu**: `main` per Branch-Protection geschützt (PR-Pflicht, Status-Check
+  `CI / build` aus `.github/workflows/ci.yml` muss grün sein, kein Force-Push/Löschen); `unstable`
+  bewusst ungeschützt (direkte Pushes → Pre-Release-CI); Ruleset „Protect release tags v*" sperrt
+  Löschen/Umbenennen von `v*`-Tags; Default-Branch ist `main`.
 
 Beispiel-Zählung (versionCode global monoton):
 

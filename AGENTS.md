@@ -41,6 +41,8 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   - Stable: Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
   - Unstable: Push auf `unstable` → CI taggt mit `v<versionName>` (Schema `X.Y-unstable.N`,
     versionName manuell in `app/build.gradle.kts` pflegen) und legt ein **Pre-Release** an.
+  - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
+    kein Force-Push); `unstable` frei; Ruleset schützt `v*`-Tags vor Löschen/Umbenennen.
 - **Release-Routine bei jedem Tag `v*`:** Tag pushen → CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
   `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1`,
