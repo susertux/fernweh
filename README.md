@@ -42,6 +42,15 @@ Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 - **Zustände**: keine Reise konfiguriert → Hinweis „In der App einrichten";
   Abflugzeit erreicht → „Los geht's!".
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/store/screenshots/phone-de.png" width="270" alt="Fernweh App — Phone (Pixel 8 Pro, Android 17)">
+  <img src="assets/store/screenshots/tablet-10-de.png" width="470" alt="Fernweh App — 10\"-Tablet (Pixel Tablet, Android 17)">
+</p>
+
+_(Demo-Reise „Mallorca 2027"; aufgenommen auf Emulator-AVDs Pixel8Pro / PixelTablet, Android 17)_
+
 ## Voraussetzungen
 
 - JDK 17+ (getestet mit Temurin 21)
