@@ -18,23 +18,30 @@ android {
         versionName = "1.5"
     }
 
+    // Signing nur mit lokaler keystore.properties (gitignored). Ohne sie (z. B. auf
+    // F-Droid/IzzyOnDroid-Buildservern) wird unsigned gebaut — die signieren selbst.
+    val keystorePropsFile = rootProject.file("keystore.properties")
+    val keystoreProps = Properties().also { p ->
+        if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { p.load(it) }
+    }
+    val signingEnabled = keystoreProps.getProperty("storePassword") != null
+
     signingConfigs {
         create("release") {
-            val props = Properties()
-            val propsFile = rootProject.file("keystore.properties")
-            if (propsFile.exists()) {
-                propsFile.inputStream().use { props.load(it) }
+            if (signingEnabled) {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile", "keystore/fernweh-release.jks"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias", "fernweh")
+                keyPassword = keystoreProps.getProperty("keyPassword")
             }
-            storeFile = rootProject.file(props.getProperty("storeFile", "keystore/fernweh-release.jks"))
-            storePassword = props.getProperty("storePassword")
-            keyAlias = props.getProperty("keyAlias", "fernweh")
-            keyPassword = props.getProperty("keyPassword")
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (signingEnabled) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
