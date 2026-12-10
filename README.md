@@ -13,7 +13,7 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 
 |||||
 |---|---|---|---|---|
-| ![Reiseliste](assets/store/screenshots/phone/01-list.png) | ![Neue Reise](assets/store/screenshots/phone/02-form.png) | ![Formular ausgefüllt](assets/store/screenshots/phone/03-form-filled.png) | ![Datumsauswahl](assets/store/screenshots/phone/04-datepicker.png) | ![Nach Neustart](assets/store/screenshots/phone/05-restart.png) |
+| <img src="assets/store/screenshots/phone/01-list.png" width="170" alt="Reiseliste"> | <img src="assets/store/screenshots/phone/02-form.png" width="170" alt="Neue Reise"> | <img src="assets/store/screenshots/phone/03-form-filled.png" width="170" alt="Formular ausgefüllt"> | <img src="assets/store/screenshots/phone/04-datepicker.png" width="170" alt="Datumsauswahl"> | <img src="assets/store/screenshots/phone/05-restart.png" width="170" alt="Nach Neustart"> |
 
 <p align="center">
   <img src="assets/store/screenshots/tablet/01-list.png" width="620" alt="Fernweh auf 10\"-Tablet (Android 17)">
