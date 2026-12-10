@@ -32,7 +32,7 @@ object WidgetScheduler {
     fun scheduleNext(context: Context) {
         val appContext = context.applicationContext
         val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val pendingIntent = tickPendingIntent(appContext, PendingIntent.FLAG_UPDATE_CURRENT)
+        val pendingIntent = tickPendingIntent(appContext, PendingIntent.FLAG_UPDATE_CURRENT) ?: return
         val triggerAt = System.currentTimeMillis() + INTERVAL_MILLIS
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms() ->
@@ -51,7 +51,7 @@ object WidgetScheduler {
         }
     }
 
-    private fun tickPendingIntent(context: Context, flags: Int): PendingIntent {
+    private fun tickPendingIntent(context: Context, flags: Int): PendingIntent? {
         val intent = Intent(context, CountdownWidgetProvider::class.java)
             .setAction(CountdownWidgetProvider.ACTION_TICK)
         return PendingIntent.getBroadcast(

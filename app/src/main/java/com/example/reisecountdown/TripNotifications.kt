@@ -18,7 +18,7 @@ import android.os.Build
  */
 object TripNotifications {
     const val CHANNEL_ID = "trip_reminders"
-    const val ACTION_FIRE = "com.example.reisecountdown.ACTION_FIRE_NOTIFICATION"
+    const val ACTION_FIRE = "dev.susertux.fernweh.ACTION_FIRE_NOTIFICATION"
     const val EXTRA_TRIP_ID = "trip_id"
 
     private const val REQUEST_CODE = 8484
@@ -54,7 +54,7 @@ object TripNotifications {
             return
         }
         val (trip, triggerAt) = next
-        val pendingIntent = firePendingIntent(appContext, trip.id, PendingIntent.FLAG_UPDATE_CURRENT)
+        val pendingIntent = firePendingIntent(appContext, trip.id, PendingIntent.FLAG_UPDATE_CURRENT) ?: return
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms() ->
                 alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
@@ -72,7 +72,7 @@ object TripNotifications {
         }
     }
 
-    private fun firePendingIntent(context: Context, tripId: Long, flags: Int): PendingIntent {
+    private fun firePendingIntent(context: Context, tripId: Long, flags: Int): PendingIntent? {
         val intent = Intent(context, TripNotificationReceiver::class.java)
             .setAction(ACTION_FIRE)
             .putExtra(EXTRA_TRIP_ID, tripId)

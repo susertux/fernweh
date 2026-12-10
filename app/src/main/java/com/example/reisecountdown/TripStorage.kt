@@ -2,6 +2,7 @@
 package com.example.reisecountdown
 
 import android.content.Context
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -60,14 +61,18 @@ object TripStorage {
             }
             val migrated = listOf(Trip(id, p.getString(KEY_TRIP_NAME, "") ?: "", oldDep, hasImg))
             saveTrips(context, migrated)
-            p.edit().remove(KEY_TRIP_NAME).remove(KEY_DEPARTURE).remove(KEY_HAS_IMAGE).apply()
+            p.edit {
+                remove(KEY_TRIP_NAME)
+                remove(KEY_DEPARTURE)
+                remove(KEY_HAS_IMAGE)
+            }
             return migrated
         }
         return emptyList()
     }
 
     fun saveTrips(context: Context, trips: List<Trip>) {
-        prefs(context).edit().putString(KEY_TRIPS, toJson(trips)).apply()
+        prefs(context).edit { putString(KEY_TRIPS, toJson(trips)) }
     }
 
     /** Serialisiert die Reiseliste (reine Logik, testbar ohne Android-Laufzeit). */

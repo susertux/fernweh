@@ -11,11 +11,11 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "com.example.reisecountdown"
+        applicationId = "dev.susertux.fernweh"
         minSdk = 26
-        targetSdk = 36
-        versionCode = 5
-        versionName = "1.4"
+        targetSdk = 37
+        versionCode = 6
+        versionName = "1.5"
     }
 
     signingConfigs {
@@ -44,6 +44,11 @@ android {
         }
     }
 
+    lint {
+        // local.properties ist maschinen-spezifisch und gitignored — der Escape-Check dort ist sinnlos.
+        disable += "PropertyEscape"
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -57,9 +62,9 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.activity:activity-ktx:1.12.4")
+    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.activity:activity-ktx:1.13.0")
     testImplementation("junit:junit:4.13.2")
     // Echte org.json-Implementierung fuer lokale Unit-Tests (android.jar-Stubs werfen sonst).
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260814")
 }

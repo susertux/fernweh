@@ -40,12 +40,31 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   erwartet: bit-identical) → Ergebnis in README „Reproducible Build" dokumentieren
   (Verifiziert-Liste + Footer).
 
+## Umgebungs-Check (regelmäßig durchführen, nur stable)
+
+Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) auf
+**aktuelle stabile** Versionen prüfen und bei Bedarf aktualisieren:
+
+- JDK (neueste 21 LTS), Gradle Wrapper gegen `https://services.gradle.org/versions/current`
+- AGP: neueste **stable** laut Google Maven
+  (`https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/maven-metadata.xml`)
+  — alpha/beta/rc zählen NICHT als stable (Stand Dez. 2026: 9.5.3 stable, 9.6.0 nur alpha08)
+- SDK-Komponenten: `sdkmanager --list_installed` vs. `--list` — platforms (neueste
+  stable, z. B. android-37.2), build-tools, platform-tools, emulator, cmdline-tools
+- Dependencies gegen die jeweilige `maven-metadata.xml` (dl.google.com bzw. repo1.maven.org):
+  androidx.core:core-ktx, androidx.activity:activity-ktx, org.json (testOnly), junit
+- Nie pre-releases (alpha/beta/rc) pinnen.
+- Nach jedem Pin-Wechsel verifizieren: `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`
+  (Tests müssen grün sein) und APK per `aapt dump badging` prüfen (minSdk/targetSdk/versionName).
+- Ergebnis als kurze Tabelle (Komponente / lokal / neueste stable / Status) berichten.
+
 ## Konventionen & Stolperfallen
 
-- **applicationId**: aktuell `com.example.reisecountdown` (bereits installiert, Updates
-  laufen). Geplante Umstellung auf `dev.susertux.fernweh` siehe README „Roadmap" —
-  erst umstellen, wenn bewusst neu installiert wird (neue Identität, alte Installation
-  deinstallieren, Widget-/Reise-Daten gehen verloren).
+- **applicationId**: `dev.susertux.fernweh` (umgestellt von `com.example.reisecountdown` —
+  neue App-Identität: alte Installation vorher deinstallieren, Widget-/Reise-Daten gehen
+  verloren). Kotlin-`package`/`namespace` bleiben bewusst `com.example.reisecountdown`
+  (unabhängig von der applicationId; ProGuard-Keep-Regeln gelten weiter). Custom-Action-
+  Strings und die signature-Permission heißen `dev.susertux.fernweh.*`.
 - **Widget-Rendering nur mit RemoteViews-kompatiblen Views** (FrameLayout,
   LinearLayout, TextView, ImageView — keine Custom Views, kein RecyclerView).
 - **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
@@ -85,13 +104,13 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 ## Emulator-Workflow (bekannt funktionierend)
 
 ```powershell
-& "$env:USERPROFILE\.gradle\wrapper\dists\gradle-9.9.3-bin\*\gradle-9.9.3\bin\gradle.bat" --stop  # Daemon stoppen vor Verzeichnis-Moves
+& "$env:USERPROFILE\.gradle\wrapper\dists\gradle-9.9.4-bin\*\gradle-9.9.4\bin\gradle.bat" --stop  # Daemon stoppen vor Verzeichnis-Moves
 emulator -list-avds                       # u. a. Pixel8Pro, ReisePixel
 emulator -avd Pixel8Pro -no-boot-anim -gpu swiftshader_indirect
 adb wait-for-device
 # Widget per UI: Homescreen long-press → Widgets → Suche „Fernweh“ → Vorschau ziehen
-# Debug-Daten (Demo-Reise) via: adb shell run-as com.example.reisecountdown ...
+# Debug-Daten (Demo-Reise) via: adb shell run-as dev.susertux.fernweh ...
 ```
 
 Hinweis: `adb shell run-as <pkg> sh -c '...'` läuft mit cwd `/` — immer absolute
-Pfade unter `/data/user/0/com.example.reisecountdown/` verwenden.
+Pfade unter `/data/user/0/dev.susertux.fernweh/` verwenden.

@@ -70,7 +70,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        const val ACTION_TICK = "com.example.reisecountdown.ACTION_TICK"
+        const val ACTION_TICK = "dev.susertux.fernweh.ACTION_TICK"
 
         // Maximale Kantenlänge des Widget-Bitmaps (Binder-Transaktionslimit).
         private const val MAX_WIDGET_IMAGE = 480

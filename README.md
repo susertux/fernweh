@@ -55,7 +55,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
-aktiv. Aktuelle Version: **1.4 (versionCode 5)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
+aktiv. Aktuelle Version: **1.5 (versionCode 6)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
 Öffnen der Datei auf dem Gerät installieren.
 
@@ -126,10 +126,11 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ## Technik
 
 - **Stack**: Kotlin, Android Gradle Plugin 9.5.3 (Kotlin built-in, kein separates
-  Kotlin-Gradle-Plugin), Gradle Wrapper 9.9.3
-- **SDK-Level**: `minSdk 26`, `targetSdk 36`, `compileSdk 37` mit `compileSdkMinor 2`
-- **Package**: `com.example.reisecountdown` (applicationId — bewusst stabil halten,
-  sonst verliert ein platziertes Widget die Bindung)
+  Kotlin-Gradle-Plugin), Gradle Wrapper 9.9.4
+- **SDK-Level**: `minSdk 26`, `targetSdk 37`, `compileSdk 37` mit `compileSdkMinor 2`
+- **applicationId**: `dev.susertux.fernweh` (umgestellt von `com.example.reisecountdown` —
+  neue App-Identität: alte Installation deinstallieren, Widget + Reisen gehen verloren).
+  Kotlin-`namespace`/Package bleibt `com.example.reisecountdown`
 - **Widget**: `AppWidgetProvider` mit `RemoteViews` (`res/layout/widget_countdown.xml`),
   Provider-Info in `res/xml/widget_info.xml`
 - **Aktualisierung**: `WidgetScheduler` — `setExactAndAllowWhileIdle` alle 30 s,
@@ -173,22 +174,24 @@ Fernweh/
 │           ├── layout/widget_countdown.xml   # Widget-Layout
 │           ├── xml/widget_info.xml           # AppWidget-Provider-Info
 │           ├── drawable/                     # Scrim, Default-Hintergrund, Icon
-│           ├── mipmap-anydpi-v26/ic_launcher.xml
+│           ├── mipmap-anydpi/ic_launcher.xml
 │           └── values/strings.xml, colors.xml
 ```
 
 ## Roadmap / Offene Punkte
 
-- **applicationId umstellen** auf `dev.susertux.fernweh` (geplant): Achtung —
-  neue Paket-ID = neue App-Identität. Vorgehen: alte Installation **deinstallieren**
-  (Widget + gespeicherte Reisen gehen verloren), in Obtainium den Eintrag neu anlegen,
-  `namespace`/`applicationId` in `app/build.gradle.kts` ändern, Paketordner + `package`-Zeilen
-  verschieben, `ACTION_TICK`-String + ProGuard-Keep-Regeln anpassen, dann als
-  nächstes Release taggen.
-  Bis dahin: `com.example.reisecountdown` beibehalten (bereits installiert, Updates laufen).
-- **Keystore-Passwort stärken** (aktueller Wert steht in `keystore.properties`): vor
-  breiterer Verteilung neues Keystore + neues Passwort erzeugen (Audit Punkt 6,
-  `docs/AUDIT.md`). Ohne Keystore sind keine Updates möglich — Keystore extern sichern!
+- ~~**applicationId umstellen** auf `dev.susertux.fernweh`~~ **erledigt** — applicationId
+  gewechselt; `namespace`/Kotlin-Package bleiben bewusst `com.example.reisecountdown`
+  (ProGuard-Keep-Regeln gelten unverändert). ACTION-Strings (`ACTION_TICK`, `ACTION_FIRE`)
+  und die signature-Permission `dev.susertux.fernweh.permission.TICK` sind umbenannt.
+  Vorgehen war: alte Installation **deinstallieren** (Widget + gespeicherte Reisen gehen
+  verloren), Obtainium-Eintrag neu anlegen, dann als nächstes Release taggen.
+- ~~**Keystore-Passwort stärken**~~ **erledigt** — frisches Keystore
+  (`keystore/fernweh-release.jks`, RSA-4096, Alias `fernweh`, 100 Jahre gültig) mit
+  neuem 40-stelligem Zufallspasswort erzeugt (Audit Punkt 6, `docs/AUDIT.md`). Passwort
+  steht ausschließlich in `keystore.properties` (gitignored — nie committen!). Keystore
+  + Passwort extern im Passwort-Manager sichern — ohne Keystore sind keine signierten
+  Updates möglich!
 
 Erledigt in v1.3: Abflug-Erinnerung (NotificationChannel, je Reise konfigurierbar),
 Widget-Größen-Varianten (`onAppWidgetOptionsChanged`), Unit-Tests (Countdown + TripStorage).

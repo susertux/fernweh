@@ -1,5 +1,12 @@
 # Changelog — Fernweh
 
+## v1.5 — 2026-12-10 (versionCode 6)
+- applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)
+- targetSdk 37 (Android 17)
+- Toolchain/Dependencies: Gradle Wrapper 9.9.4, androidx.core-ktx 1.19.1, androidx.activity-ktx 1.13.0, org.json 20260814 (testOnly)
+- Neues Release-Keystore (RSA-4096, Alias `fernweh`) mit 40-stelligem Zufallspasswort — nur lokal in `keystore/` + `keystore.properties` (gitignored); CI-Secrets aktualisiert
+- Lint & Compiler clean: PropertyEscape (gitignored local.properties) per lint-disable, monochrome Icon-Layer, mipmap-anydpi (statt -v26), KTX `edit {}`, String-Ressourcen statt Konkatenation, PendingIntent?-Nullability, Autofill-Opt-out
+
 ## v1.4 — 2026-12-09 (versionCode 5)
 - Network-Security-Config: `cleartextTrafficPermitted="false"` global (APK-Auditor-Finding `no_nsc`; App hat ohnehin kein INTERNET-Permission — Defense-in-Depth)
 - Disposition der APK-Auditor-Findings (allow_backup, exported Launcher) in `docs/AUDIT.md` §4 dokumentiert

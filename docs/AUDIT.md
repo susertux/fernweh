@@ -82,11 +82,11 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 ## 3. Empfohlene Maßnahmen (Priorität) — Stand: umgesetzt
 
 1. ~~`USE_EXACT_ALARM` aus dem Manifest entfernen~~ **erledigt** (nur noch `SCHEDULE_EXACT_ALARM` + `RECEIVE_BOOT_COMPLETED`).
-2. ~~`ACTION_TICK` aus dem Receiver-Intent-Filter nehmen + `signature`-Permission am Receiver~~ **erledigt** — `com.example.reisecountdown.permission.TICK` (protectionLevel=signature) schützt den Receiver; System-Broadcasts (APPWIDGET_UPDATE, BOOT_COMPLETED) bleiben möglich, Fremde-Apps-Broadcasts werden verworfen.
+2. ~~`ACTION_TICK` aus dem Receiver-Intent-Filter nehmen + `signature`-Permission am Receiver~~ **erledigt** — `dev.susertux.fernweh.permission.TICK` (protectionLevel=signature) schützt den Receiver; System-Broadcasts (APPWIDGET_UPDATE, BOOT_COMPLETED) bleiben möglich, Fremde-Apps-Broadcasts werden verworfen.
 3. ~~Alarm nur schedulen, wenn Widget-Instanzen existieren~~ **erledigt** — `updateWidgetsAndSchedule` und der TICK-Handler prüfen `getAppWidgetIds().isNotEmpty()`.
 4. ~~Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` 480 px~~ **erledigt** — Rendering auf Single-Thread-Executor, Bitmap max. 480 px.
 5. ~~Kleinfixes~~ **erledigt** — korrekte Fehlermeldung in `saveTrip` (`error_no_form`), KDoc-Drift behoben, Image-Picker-Trip-ID wird beim Öffnen capturt (`pendingImageTripId`), Farben nach `colors.xml` ausgelagert.
-6. Keystore-Passwort stärken — **offen, bewusst zurückgestellt** (aktuell nur Sideload/Obtainium aus privatem Repo). **Vor jeglicher breiterer Verteilung** (anderes Gerät, öffentliches Teilen) muss das Passwort in `keystore.properties` geändert und ein neues Keystore erzeugt werden — sonst ist das Repo-Secret/Keystore kompromittierbar. Siehe README „Roadmap".
+6. ~~Keystore-Passwort stärken~~ **erledigt** — neues Keystore (RSA-4096, Alias `fernweh`) mit 40-stelligem Zufallspasswort; liegt nur lokal in `keystore/fernweh-release.jks` + `keystore.properties` (beide gitignored, nicht im Repo). Keystore-Datei und Passwort extern im Passwort-Manager sichern — ohne Keystore keine signierten Updates möglich. Siehe README „Roadmap".
 
 ---
 

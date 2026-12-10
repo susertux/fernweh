@@ -278,8 +278,11 @@ class MainActivity : ComponentActivity() {
             }
             val label = TextView(this).apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                text = "${trip.name.ifBlank { getString(R.string.default_trip) }}\n" +
+                text = getString(
+                    R.string.trip_list_item,
+                    trip.name.ifBlank { getString(R.string.default_trip) },
                     dateTimeFormat.format(trip.departureMillis)
+                )
                 textSize = 16f
             }
             val delete = Button(this).apply {
