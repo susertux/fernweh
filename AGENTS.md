@@ -36,7 +36,8 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   Emulator prüfen (AVD `Pixel8Pro`, siehe README).
 - **Release-Schema (stable / unstable), seit Dez 2026:** `main` = stable, `unstable` = unstable.
   Gleiche applicationId; `versionCode` läuft global monoton über beide Branches (Updates!).
-  **v1.6 ist Release Nr. 1** des Schemas (bestehender Tag, versionCode 7).
+  **v1.6 ist der stabile Release Nr. 1** des Schemas (Tag `v1.6` auf `main`, versionCode 7);
+  unstable baut Pre-Releases der nächsten Version (`v1.7-unstable.N`), nächster stabiler Tag `v1.7`.
   - Stable: Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
   - Unstable: Push auf `unstable` → CI taggt mit `v<versionName>` (Schema `X.Y-unstable.N`,
     versionName manuell in `app/build.gradle.kts` pflegen) und legt ein **Pre-Release** an.

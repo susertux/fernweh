@@ -125,12 +125,23 @@ Zwei Branches, **eine App** (gleiche applicationId — unstable ersetzt stable p
 | `main` (stable) | Tag `vX.Y` pushen | GitHub **Release** (stable) | `v1.6`, `v1.7`, … |
 | `unstable` | Push auf den Branch | GitHub **Pre-Release** (unstable) | `v1.7-unstable.1`, `v1.7-unstable.2`, … |
 
-- **v1.6 ist Release Nr. 1** dieses Schemas (Tag `v1.6`, versionCode 7); die Zählung läuft weiter.
+- **v1.6 ist der stabile Release Nr. 1** dieses Schemas (Tag `v1.6` auf `main`, versionCode 7).
+  Die unstable-Serie arbeitet auf die **nächste** Version hin (`v1.7-unstable.N`); wird sie
+  reif, landet sie als stabiler Tag `v1.7` auf `main`.
 - Auf `unstable` wird `versionName` in `app/build.gradle.kts` manuell gepflegt
   (`1.7-unstable.1`, dann `versionCode` jeweils +1 — nie kleiner als letzter stable/unstable-Build).
 - CI liest `versionName` aus `app/build.gradle.kts`, taggt den Push und legt das Pre-Release an
   (APK + AAB, signiert — `.github/workflows/release.yml`).
 - Obtainium: stable-App auf „latest release", unstable-App auf „pre-release" stellen.
+
+Beispiel-Zählung (versionCode global monoton):
+
+| Release | Wo | Tag | versionCode |
+|---|---|---|---|
+| **v1.6 — stabil, Release Nr. 1** | `main` | `v1.6` | 7 |
+| v1.7-unstable.1 | `unstable` | `v1.7-unstable.1` (Pre-Release) | 8 |
+| v1.7-unstable.2 | `unstable` | `v1.7-unstable.2` (Pre-Release) | 9 |
+| v1.7 — stabil | `main` | `v1.7` | 10 |
 
 ### Reproducible Build
 
@@ -250,10 +261,9 @@ Fernweh/
 
 ## Roadmap / Offene Punkte
 
-- **TODO ( Nummerierung klären )**: Release-Schema stable/unstable ist eingerichtet (v1.6 = Release
-  Nr. 1, versionCode läuft global monoton weiter), aber das genaue Nummerierungsschema
-  (unstable-Präfix `X.Y-unstable.N`, versionCode-Vergabe stable vs. unstable) soll noch final
-  geklärt und hier mit Beispiel-Tabelle dokumentiert werden.
+- **Erledigt — Nummerierung**: v1.6 ist der **stabile** Release Nr. 1 (Tag `v1.6` auf `main`);
+  unstable baut `v1.7-unstable.N` (Pre-Releases), nächster stabiler Release `v1.7`. Beispiel-Tabelle
+  siehe „Release-Schema" oben.
 
 - **Verteilung — FOSS-only (Endstand)**: **Google Play bewusst verworfen** (Dez 2026) — die Pflicht
   für neue Privatkonten (Closed Test mit ≥12 Testern über 14 Tage vor Production) ist der Aufwand
