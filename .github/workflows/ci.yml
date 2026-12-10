@@ -1,0 +1,33 @@
+# PR-/Merge-CI: bei jedem Pull Request auf main/unstable und jedem Push auf main
+# baut die App und fuehrt Tests + Lint aus. Branch-Protection auf main verlangt
+# diesen Check ("CI / build") als green.
+name: CI
+
+on:
+  push:
+    branches:
+      - 'main'
+  pull_request:
+    branches:
+      - 'main'
+      - 'unstable'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android-SDK-Lizenzen akzeptieren
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+
+      - name: Test + Debug-APK + Lint
+        run: sh gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug --console=plain
