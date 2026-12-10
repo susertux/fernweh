@@ -1,0 +1,43 @@
+# F-Droid fdroiddata — Metadata-Entwurf für Fernweh
+# Einreichen als MR: https://gitlab.com/fdroid/fdroiddata
+# Datei im Ziel-Repo als: metadata/dev.susertux.fernweh.yml
+Categories:
+  - Timer
+License: MIT
+AuthorName: susertux
+AuthorWebSite: https://haustein.cc
+WebSite: https://github.com/susertux/fernweh
+Summary: Reise-Countdown als Home-Screen-Widget
+Description: |-
+  Fernweh zeigt auf dem Android-Homescreen einen Countdown bis zur nächsten Reise
+  („Noch X Tage · HH:MM“) inklusive Abflugzeit und Hintergrundbild des Reiseziels.
+  Mehrere Reisen verwaltbar, Abflug-Erinnerung als lokale Notification (konfigurierbar).
+  100 % lokal: kein INTERNET-Permission, keine Tracker, kein Cloud-Konto nötig.
+SourceCode: https://github.com/susertux/fernweh
+IssueTracker: https://github.com/susertux/fernweh/issues
+Changelog: https://github.com/susertux/fernweh/releases
+
+AutoName: Fernweh
+
+RepoType: git
+Repo: https://github.com/susertux/fernweh.git
+
+Builds:
+  - versionName: 1.5
+    versionCode: 6
+    commit: 84192d41e184c71b86ca621eb8c143a611112ef6   # Tag v1.5
+    timeout: 7200
+    gradle:
+      - yes
+      - :app:assembleRelease
+    prebuild:
+      # compileSdk 37.2 (QPR) + build-tools 37.0.0 auf dem F-Droid-Buildserver nachinstallieren
+      - sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+    # ohne keystore.properties baut die App unsigned (signingConfig wird dann nicht gesetzt);
+    # F-Droid signiert die APK selbst
+    output: app/build/outputs/apk/release/app-release-unsigned.apk
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags
+CurrentVersion: 1.5
+CurrentVersionCode: 6

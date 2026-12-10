@@ -207,9 +207,14 @@ Fernweh/
     Fingerprint bestätigen) — dann IzzyOnDroid-Badge in die READMEs hängen.
     Methode `github-release`: IzzyOnDroid verteilt die signierte Release-APK (`app-release.apk`),
     prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
-  - **F-Droid** (baut selbst aus Source): MR in `gitlab.com/fdroid/fdroiddata` mit Metadata
-    `dev.susertux.fernweh.yml` (Build `gradle: [:app:assembleRelease]`, `AutoUpdateMode: Version v%v`;
-    Release-Signing ist ohne `keystore.properties` deaktiviert, F-Droid signiert selbst)
+  - **F-Droid** (baut selbst aus Source): fertige Metadata in
+    [`docs/store/fdroid/dev.susertux.fernweh.yml`](docs/store/fdroid/dev.susertux.fernweh.yml) —
+    einreichen als **MR in [gitlab.com/fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata)**
+    (Datei dort als `metadata/dev.susertux.fernweh.yml`; Build `gradlew :app:assembleRelease`,
+    `prebuild` installiert `platforms;android-37.2` + `build-tools;37.0.0`,
+    `AutoUpdateMode: Version v%v`). Release-Signing ist ohne `keystore.properties` deaktiviert
+    (F-Droid signiert selbst), Output `app-release-unsigned.apk`. Status 2026-12-10: Entwurf fertig,
+    MR folgt (GitLab-Account nötig).
   - **Google Play**: Developer-Account (25 USD), AAB via `:app:bundleRelease` in CI,
     Store-Assets, Data Safety, `SCHEDULE_EXACT_ALARM`-Deklaration als Reminder
 - **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und

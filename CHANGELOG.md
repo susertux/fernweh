@@ -18,6 +18,8 @@
   AllowedAPKSigningKeys = Zertifikat-SHA256) **eingereicht als Issue
   [codeberg.org/IzzyOnDroid/repodata#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)**
   — Status 2026-12-10: open, wartet auf Review; nach Merge Repo `https://apt.izzysoft.de/fdroid/`
+- F-Droid: Metadata-Entwurf `docs/store/fdroid/dev.susertux.fernweh.yml` fertig
+  (MR-Ziel `gitlab.com/fdroid/fdroiddata`, Datei `metadata/dev.susertux.fernweh.yml`)
 
 ## v1.5 — 2026-12-10 (versionCode 6)
 - applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)
