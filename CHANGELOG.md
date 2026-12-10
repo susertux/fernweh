@@ -13,6 +13,9 @@
 - README: Download-Bereich mit grafischen Badges (GitHub Release-Version, APK-Downloads,
   offizieller Obtainium-Button mit `obtainium://add/`-Deep-Link) + Hinweis applicationId-Wechsel;
   Obtainium-Badge self-hosted in `assets/obtainium-badge.png`, alle Buttons einheitlich 40 px hoch
+- Release-Signing nur mit keystore.properties (F-Droid/IzzyOnDroid bauen unsigned und signieren selbst)
+- IzzyOnDroid-Metadata als Entwurf: `docs/store/izzy/dev.susertux.fernweh.yml` (github-release-Methode,
+  AllowedAPKSigningKeys = Zertifikat-SHA256)
 
 ## v1.5 — 2026-12-10 (versionCode 6)
 - applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)

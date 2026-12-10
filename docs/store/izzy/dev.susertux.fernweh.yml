@@ -1,0 +1,35 @@
+# IzzyOnDroid repodata — Metadata-Entwurf für Fernweh
+# Einreichen als MR oder Issue: https://codeberg.org/IzzyOnDroid/repodata
+# Datei ins Ziel-Repo als: metadata/dev.susertux.fernweh.yml
+Categories:
+  - Time
+License: MIT
+AuthorName: susertux
+AuthorWebSite: https://haustein.cc
+SourceCode: https://github.com/susertux/fernweh
+IssueTracker: https://github.com/susertux/fernweh/issues
+Changelog: https://github.com/susertux/fernweh/releases
+
+Summary: Reise-Countdown als Home-Screen-Widget
+Description: |-
+  Fernweh zeigt auf dem Android-Homescreen einen Countdown bis zur nächsten Reise
+  („Noch X Tage · HH:MM“) inklusive Abflugzeit und Hintergrundbild des Reiseziels.
+  Mehrere Reisen verwaltbar, Abflug-Erinnerung als lokale Notification (konfigurierbar).
+  100 % lokal: kein INTERNET-Permission, keine Tracker, kein Cloud-Konto nötig.
+  Reproducible Builds: signierte GitHub-Release-APKs; CI- vs. lokaler Build bit-identical verifiziert.
+
+AutoName: Fernweh
+ArchivePolicy: 2
+
+MaintainerNotes:
+  AppAdded: 2026-12-10
+  Method: github-release
+  GHSkipPre: 1
+  ApkMatch: /app-release\.apk/
+
+# SHA-256 des Release-Zertifikats (keystore/fernweh-release.jks, Alias fernweh)
+# apksigner verify --print-certs app-release.apk
+AllowedAPKSigningKeys: 221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags

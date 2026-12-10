@@ -197,10 +197,17 @@ Fernweh/
 
 ## Roadmap / Offene Punkte
 
-- **Store-Einreichung**: F-Droid (MR in `fdroid/fdroiddata`, Metadata
-  `dev.susertux.fernweh.yml`), IzzyOnDroid (MR in `IzzyOnDroid/repo`), Google Play
-  (Developer-Account, AAB via `:app:bundleRelease`, Store-Assets, Data Safety,
-  `SCHEDULE_EXACT_ALARM`-Deklaration als Reminder)
+- **Store-Einreichung**:
+  - **IzzyOnDroid** (developer binaries aus unseren GitHub-Releases): fertige Metadata
+    liegt in [`docs/store/izzy/dev.susertux.fernweh.yml`](docs/store/izzy/dev.susertux.fernweh.yml) —
+    einreichen als MR/Issue in [codeberg.org/IzzyOnDroid/repodata](https://codeberg.org/IzzyOnDroid/repodata)
+    (Datei dort als `metadata/dev.susertux.fernweh.yml`). IzzyOnDroid verteilt die signierte
+    Release-APK und prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
+  - **F-Droid** (baut selbst aus Source): MR in `gitlab.com/fdroid/fdroiddata` mit Metadata
+    `dev.susertux.fernweh.yml` (Build `gradle: [:app:assembleRelease]`, `AutoUpdateMode: Version v%v`;
+    Release-Signing ist ohne `keystore.properties` deaktiviert, F-Droid signiert selbst)
+  - **Google Play**: Developer-Account (25 USD), AAB via `:app:bundleRelease` in CI,
+    Store-Assets, Data Safety, `SCHEDULE_EXACT_ALARM`-Deklaration als Reminder
 - **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und
   Tablet-/Foldable-Screenshots (Play: ab April 2027 adaptive-quality Pflicht)
 - Vor Play-Submit: Edge-to-edge + large-screen (sw > 600 dp) manuell auf Emulator prüfen
