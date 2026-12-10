@@ -112,9 +112,25 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
 aktiv. Aktuelle Version: **1.6 (versionCode 7)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
-Verteilung: signierte Releases als GitHub-Release-Assets (Tag `v*` → CI baut
-automatisch), Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
-Verteilung: FOSS-only (GitHub Releases + Obtainium) — Google Play bewusst verworfen (siehe Roadmap).
+Verteilung: FOSS-only (GitHub Releases + Obtainium) — Google Play bewusst verworfen (siehe Roadmap);
+Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
+
+### Release-Schema (stable / unstable)
+
+Zwei Branches, **eine App** (gleiche applicationId — unstable ersetzt stable per Update, daher
+`versionCode` global monoton über beide Branches):
+
+| Branch | Auslöser | Release | Tag-Schema |
+|---|---|---|---|
+| `main` (stable) | Tag `vX.Y` pushen | GitHub **Release** (stable) | `v1.6`, `v1.7`, … |
+| `unstable` | Push auf den Branch | GitHub **Pre-Release** (unstable) | `v1.7-unstable.1`, `v1.7-unstable.2`, … |
+
+- **v1.6 ist Release Nr. 1** dieses Schemas (Tag `v1.6`, versionCode 7); die Zählung läuft weiter.
+- Auf `unstable` wird `versionName` in `app/build.gradle.kts` manuell gepflegt
+  (`1.7-unstable.1`, dann `versionCode` jeweils +1 — nie kleiner als letzter stable/unstable-Build).
+- CI liest `versionName` aus `app/build.gradle.kts`, taggt den Push und legt das Pre-Release an
+  (APK + AAB, signiert — `.github/workflows/release.yml`).
+- Obtainium: stable-App auf „latest release", unstable-App auf „pre-release" stellen.
 
 ### Reproducible Build
 

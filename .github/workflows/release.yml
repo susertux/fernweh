@@ -1,6 +1,9 @@
-# Baut bei jedem Tag (v*) eine signierte Release-APK und erstellt
-# automatisch ein GitHub Release mit der APK als Asset.
-# Nutzung: Sideload-Clients (z. B. Obtainium) und F-Droid-Autoupdate (Tags v*).
+# Release-Schema (stable / unstable):
+#   - main (stable): Tag `vX.Y` pushen -> signierte Release-APK/AAB als GitHub Release (stable).
+#   - unstable: Push auf Branch `unstable` -> CI taggt den Commit mit `v<versionName>`
+#     (versionName aus app/build.gradle.kts, Schema `X.Y-unstable.N`) und legt ein
+#     GitHub **Pre-Release** an. versionCode laeuft global monoton weiter (letzter stable v1.6 = vc 7).
+#   v1.6 ist Release Nr. 1 des Schemas; Zaehlung laeuft weiter: v1.7, v1.8, ... bzw. v1.7-unstable.1, .2, ...
 #
 # Einmalig einrichten: In den Repo-Secrets hinterlegen:
 #   KEYSTORE_BASE64   = base64-Inhalt von keystore/fernweh-release.jks
@@ -8,10 +11,12 @@
 #   KEYSTORE_PASSWORD = storePassword aus keystore.properties
 #   KEY_ALIAS         = fernweh
 #   KEY_PASSWORD      = keyPassword aus keystore.properties
-name: Release-APK
+name: Release
 
 on:
   push:
+    branches:
+      - 'unstable'
     tags:
       - 'v*'
 
@@ -31,7 +36,7 @@ jobs:
 
       # GitHub-Runner (ubuntu-latest) bringen ein Android SDK mit ($ANDROID_HOME).
       # Lizenzen akzeptieren, fehlende Komponenten (platform android-37.2,
-      # build-tools 37.0.0) lädt AGP dann automatisch herunter.
+      # build-tools 37.0.0) laedt AGP dann automatisch herunter.
       - name: Android-SDK-Lizenzen akzeptieren
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
 
@@ -47,13 +52,33 @@ jobs:
           printf 'storeFile=keystore/fernweh-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" "${{ secrets.KEY_PASSWORD }}" > keystore.properties
 
-      - name: Release bauen (APK + AAB für Play)
+      - name: Release bauen (APK + AAB)
         run: sh gradlew :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --console=plain
+
+      - name: Tag/Release-Name ermitteln
+        id: ver
+        run: |
+          if [[ "${{ github.ref }}" == "refs/heads/unstable" ]]; then
+            VN=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+            echo "tag=v${VN}" >> "$GITHUB_OUTPUT"
+            echo "name=${VN} (unstable)" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            if [[ "${{ github.ref_name }}" == *-unstable* ]]; then
+              echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            fi
+          fi
 
       - name: GitHub Release mit APK- und AAB-Asset erstellen
         uses: softprops/action-gh-release@v2
         with:
-          name: ${{ github.ref_name }}
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ${{ steps.ver.outputs.name }}
+          prerelease: ${{ steps.ver.outputs.prerelease }}
           files: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/bundle/release/app-release.aab
