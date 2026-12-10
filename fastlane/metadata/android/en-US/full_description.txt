@@ -1,0 +1,7 @@
+Fernweh shows a countdown to your next trip on your Android home screen: "X days · HH:MM" plus departure time — with a photo of the destination as widget background.
+
+• Manage multiple trips; the widget automatically picks the next one
+• Departure reminder as local notification (off / on departure day / 1–7 days before)
+• Live update every 30 seconds, also after reboot
+• Demo trip "Mallorca 2099" right after installation
+• 100 % local & privacy-friendly: no internet access, no trackers, no account

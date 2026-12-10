@@ -9,8 +9,9 @@
   `assets/store/icon-512.png` + `feature-graphic-1024x500.png` + 5 Emulator-Screenshots pro
   Gerät (`screenshots/phone/`, `screenshots/tablet/`, Android 17); Checkliste + Listing-Texte
   in `docs/store/play.md`
-- IzzyOnDroid: Metadata `docs/store/izzy/dev.susertux.fernweh.yml` eingereicht als Issue
-  [codeberg.org/IzzyOnDroid/repodata#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)
+- IzzyOnDroid: Issue #1084 geschlossen (Template-Pflicht) — Folge-Issue vorbereitet in
+  `docs/store/izzy/issue-followup.md` (App-Inclusion-Template + AI-Disclosure); Fastlane-Tree
+  `fastlane/metadata/android/{de-DE,en-US}/` angelegt; Metadata `docs/store/izzy/dev.susertux.fernweh.yml`
 - F-Droid (fdroiddata-MR) wurde geprüft und verworfen
 - Lizenz gewechselt: PolyForm-Noncommercial-1.0.0 → **MIT** (OSI/FOSS)
 - Datenschutzerklärung `docs/privacy.md`; Edge-to-edge in `MainActivity`; `allowBackup=false`

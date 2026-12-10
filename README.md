@@ -215,9 +215,11 @@ Fernweh/
 - **Store-Einreichung**:
   - **IzzyOnDroid** (developer binaries aus unseren GitHub-Releases): Metadata fertig in
     [`docs/store/izzy/dev.susertux.fernweh.yml`](docs/store/izzy/dev.susertux.fernweh.yml) und
-    **eingereicht als [Issue #1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)**
-    (codeberg.org/IzzyOnDroid/repodata, Status 2026-12-10: **open**, wartet auf Maintainer-Review;
-    PRs für neue Apps sind dort deaktiviert, Issue ist der Weg). Nach Merge erscheint die App im
+    **erstes Issue [#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084) geschlossen**
+    (Template-Pflicht) — Folge-Issue mit offiziellem „App Inclusion Request"-Template vorbereitet in
+    [`docs/store/izzy/issue-followup.md`](docs/store/izzy/issue-followup.md) inkl. AI-Disclosure;
+    Fastlane-Ordner `fastlane/metadata/android/{de-DE,en-US}/` ist im Repo.
+    Nach Merge erscheint die App im
     Repo `https://apt.izzysoft.de/fdroid/` (im F-Droid-Client/Neo Store als Repository hinzufügen,
     Fingerprint bestätigen) — dann IzzyOnDroid-Badge in die READMEs hängen.
     Methode `github-release`: IzzyOnDroid verteilt die signierte Release-APK (`app-release.apk`),
@@ -233,6 +235,14 @@ Fernweh/
 Erledigt: v1.5 — applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore;
 v1.6-Vorbereitung — MIT-Lizenz, Datenschutzerklärung, Edge-to-edge, `allowBackup=false`
 (Details siehe [CHANGELOG.md](CHANGELOG.md)).
+
+## KI-Transparenz
+
+Diese App wurde **mit Unterstützung eines KI-Tools entwickelt** (Mistral Vibe) — Code,
+Doku und Build-Automatisierung wurden KI-gestützt erstellt. Alle KI-Ausgaben wurden
+vom menschlichen Entwickler geprüft,編集 und getestet (Unit-Tests, Lint, Emulator-Läufe
+auf Phone + Tablet, Reproducible-Build-Checks). Details siehe
+`docs/store/izzy/issue-followup.md` (AI-Disclosure für Store-Einreichungen).
 
 ## Datenschutz
 

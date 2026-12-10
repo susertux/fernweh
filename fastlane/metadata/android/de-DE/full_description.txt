@@ -1,0 +1,7 @@
+Fernweh zeigt auf deinem Android-Homescreen einen Countdown bis zur nächsten Reise: „Noch X Tage · HH:MM“ plus Abflugzeit — mit Foto des Reiseziels als Widget-Hintergrund.
+
+• Mehrere Reisen verwalten, Widget wählt automatisch die nächste
+• Abflug-Erinnerung als lokale Benachrichtigung (aus / am Abflugtag / 1–7 Tage vorher)
+• Live-Update alle 30 Sekunden, auch nach Neustart
+• Demo-Reise „Mallorca 2099“ direkt nach der Installation
+• 100 % lokal & datensparsam: kein INTERNET-Zugriff, keine Tracker, kein Konto
