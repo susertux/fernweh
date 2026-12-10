@@ -56,8 +56,9 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
 aktiv. Aktuelle Version: **1.5 (versionCode 6)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
-Verteilung ohne Store: APK direkt weitergeben und per `adb install -r` oder durch
-Öffnen der Datei auf dem Gerät installieren.
+Verteilung: signierte Releases als GitHub-Release-Assets (Tag `v*` → CI baut
+automatisch), Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
+Geplant: F-Droid, IzzyOnDroid und Google Play (siehe Roadmap).
 
 ### Reproducible Build
 
@@ -77,8 +78,8 @@ lokaler Build Windows/JDK 21 vs. GitHub-CI Ubuntu/JDK 17): alle ZIP-Einträge de
 Release-APK — classes.dex, Ressourcen, Manifest, `META-INF/version-control-info.textproto`
 mit der Commit-SHA — sind **bit-identical** (v1.3: 49/49, v1.4: 50/50, v1.5: 51/51
 Einträge, Exit-Code 0). Einzige Ausnahme: der APK-Signing-Block (V2-Signatur) variiert
-byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind Updates
-per Obtainium uneingeschränkt möglich.
+byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind signierte
+Updates über die Release-Assets uneingeschränkt möglich.
 
 **Release-Routine (bei jedem Tag `v*`):** Tag pushen → CI-Release-Asset warten →
 lokalen Build aus Tag-Clone mit `scripts/compare_apks.ps1` gegen das Asset prüfen
@@ -94,10 +95,10 @@ Ohne Git-Kontext (Source-Export) steht dort `NO_SUPPORTED_VCS_FOUND`.
 
 ```powershell
 # Tag klonen (nicht worktree!), Release-Asset von GitHub holen, lokal bauen, vergleichen
-git clone --branch v1.4 --depth 1 https://github.com/susertux/fernweh.git /tmp/fernweh-v1.4
+git clone --branch v1.5 --depth 1 https://github.com/susertux/fernweh.git /tmp/fernweh-v1.5
 # local.properties + keystore.properties + keystore/ in den Clone kopieren (gitignored)
-cd /tmp/fernweh-v1.4; .\gradlew.bat :app:assembleRelease
-gh release download v1.4 --dir /tmp/ci --repo susertux/fernweh
+cd /tmp/fernweh-v1.5; .\gradlew.bat :app:assembleRelease
+gh release download v1.5 --dir /tmp/ci --repo susertux/fernweh
 pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp/ci/app-release.apk
 # -> "inhalte bit-identical -> REPRODUZIERBAR" (Exit-Code 0)
 ```
@@ -160,41 +161,40 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 Fernweh/
 ├── settings.gradle.kts / build.gradle.kts / gradle.properties / gradlew.bat
+├── .github/workflows/release.yml   # CI: signiertes Release-APK bei Tag v*
 ├── app/
 │   ├── build.gradle.kts
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/example/reisecountdown/
-│       │   ├── MainActivity.kt               # Einstellungs-UI
-│       │   ├── CountdownWidgetProvider.kt    # Widget-Rendering (RemoteViews)
-│       │   ├── WidgetScheduler.kt            # 30-s-Alarm-Kette
-│       │   └── TripStorage.kt                # SharedPreferences + Bild-Datei
-│       └── res/
-│           ├── layout/activity_main.xml      # App-UI
-│           ├── layout/widget_countdown.xml   # Widget-Layout
-│           ├── xml/widget_info.xml           # AppWidget-Provider-Info
-│           ├── drawable/                     # Scrim, Default-Hintergrund, Icon
-│           ├── mipmap-anydpi/ic_launcher.xml
-│           └── values/strings.xml, colors.xml
+│   └── src/main/ + src/test/       # Kotlin-Quellen + Unit-Tests
+│       └── java/com/example/reisecountdown/
+│           ├── MainActivity.kt               # Einstellungs-UI
+│           ├── CountdownWidgetProvider.kt    # Widget-Rendering (RemoteViews)
+│           ├── WidgetScheduler.kt            # 30-s-Alarm-Kette
+│           └── TripStorage.kt                # SharedPreferences + Bild-Datei
+├── docs/AUDIT.md                   # Security-Audit + Disposition
+├── docs/privacy.md                 # Datenschutzerklärung
+├── scripts/compare_apks.ps1        # Reproducible-Build-Vergleich
+├── CHANGELOG.md / LICENSE (MIT) / SECURITY.md / CONTRIBUTING.md
 ```
 
 ## Roadmap / Offene Punkte
 
-- ~~**applicationId umstellen** auf `dev.susertux.fernweh`~~ **erledigt** — applicationId
-  gewechselt; `namespace`/Kotlin-Package bleiben bewusst `com.example.reisecountdown`
-  (ProGuard-Keep-Regeln gelten unverändert). ACTION-Strings (`ACTION_TICK`, `ACTION_FIRE`)
-  und die signature-Permission `dev.susertux.fernweh.permission.TICK` sind umbenannt.
-  Vorgehen war: alte Installation **deinstallieren** (Widget + gespeicherte Reisen gehen
-  verloren), Obtainium-Eintrag neu anlegen, dann als nächstes Release taggen.
-- ~~**Keystore-Passwort stärken**~~ **erledigt** — frisches Keystore
-  (`keystore/fernweh-release.jks`, RSA-4096, Alias `fernweh`, 100 Jahre gültig) mit
-  neuem 40-stelligem Zufallspasswort erzeugt (Audit Punkt 6, `docs/AUDIT.md`). Passwort
-  steht ausschließlich in `keystore.properties` (gitignored — nie committen!). Keystore
-  + Passwort extern im Passwort-Manager sichern — ohne Keystore sind keine signierten
-  Updates möglich!
+- **Store-Einreichung**: F-Droid (MR in `fdroid/fdroiddata`, Metadata
+  `dev.susertux.fernweh.yml`), IzzyOnDroid (MR in `IzzyOnDroid/repo`), Google Play
+  (Developer-Account, AAB via `:app:bundleRelease`, Store-Assets, Data Safety,
+  `SCHEDULE_EXACT_ALARM`-Deklaration als Reminder)
+- **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und
+  Tablet-/Foldable-Screenshots (Play: ab April 2027 adaptive-quality Pflicht)
+- Vor Play-Submit: Edge-to-edge + large-screen (sw > 600 dp) manuell auf Emulator prüfen
 
-Erledigt in v1.3: Abflug-Erinnerung (NotificationChannel, je Reise konfigurierbar),
-Widget-Größen-Varianten (`onAppWidgetOptionsChanged`), Unit-Tests (Countdown + TripStorage).
+Erledigt: v1.5 — applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore;
+v1.6-Vorbereitung — MIT-Lizenz, Datenschutzerklärung, Edge-to-edge, `allowBackup=false`
+(Details siehe [CHANGELOG.md](CHANGELOG.md)).
+
+## Datenschutz
+
+Datenschutzerklärung: [docs/privacy.md](docs/privacy.md) — die App erhebt keine Daten
+(kein INTERNET-Permission, alles lokal). URL für Store-Einreichungen (Play Data Safety):
+`https://github.com/susertux/fernweh/blob/main/docs/privacy.md`
 
 ## Bekannte Einschränkungen
 
@@ -213,4 +213,4 @@ die nur FOSS-Lizenzen akzeptieren.)
 ---
 
 *Dokumentation zuletzt aktualisiert: 2026-12-10*
-*Letzte Änderungen: **v1.5 released + Reproducible Build verifiziert** (Tag-Clone `84192d4` vs. CI-Asset: 51/51 ZIP-Einträge bit-identical; applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore) · Zuvor: **v1.4 released + Reproducible Build verifiziert** (Tag-Clone `472223a` vs. CI-Asset: 50/50 ZIP-Einträge bit-identical; Release-Routine „Tag → CI → repro check → Doku" hier festgehalten) · Zuvor: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
+*Letzte Änderungen: **Doku public-ready aufgeräumt** (SECURITY.md, CONTRIBUTING.md, Roadmap gekürzt, Datenschutz-Link, interne Referenzen neutralisiert; v1.6-Vorbereitung: MIT-Lizenz, Privacy Policy, Edge-to-edge, allowBackup=false) · Zuvor: **v1.5 released + Reproducible Build verifiziert** (Tag-Clone `84192d4` vs. CI-Asset: 51/51 ZIP-Einträge bit-identical; applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore) · Zuvor: **v1.4 released + Reproducible Build verifiziert** (Tag-Clone `472223a` vs. CI-Asset: 50/50 ZIP-Einträge bit-identical; Release-Routine „Tag → CI → repro check → Doku" hier festgehalten) · Zuvor: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*

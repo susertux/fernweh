@@ -45,8 +45,8 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 
 ### 1.7 Secrets / Supply Chain
 
-- `keystore.properties`, `keystore/`, `local.properties` sind gitignored und nicht im Repo (`git ls-files` verifiziert). CI-Secrets enthalten den Keystore — privates Repo, OK.
-- **Low:** Keystore-Passwort ist schwach — für Sideload akzeptabel, vor jeglicher breiterer Verteilung ändern.
+- `keystore.properties`, `keystore/`, `local.properties` sind gitignored und nicht im Repo (`git ls-files` verifiziert, History sauber). CI-Secrets enthalten den Keystore — Secret-Werte sind nur für Repo-Admins sichtbar, werden nicht geloggt. OK.
+- Keystore-Passwort: siehe Punkt 6 — **erledigt** (starkes Zufallspasswort, nur lokal in gitignored-Dateien).
 - CI-Workflow: `permissions: contents: write` only, Secrets werden nicht geloggt. OK.
 
 ### 1.8 Alarm/Battery

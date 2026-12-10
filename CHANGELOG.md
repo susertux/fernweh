@@ -7,6 +7,9 @@
   aktuellen Plan nicht verfügbar; Blob-URL genügt)
 - Edge-to-edge in `MainActivity` (`enableEdgeToEdge()` + System-Bar-Insets) — ab targetSdk 35 erzwungen, Play pre-launch report / adaptive-quality (April 2027)
 - `android:allowBackup="false"` (Play Data Safety; Daten nicht backup-kritisch)
+- Doku public-ready: `SECURITY.md` + `CONTRIBUTING.md` neu, Roadmap gekürzt,
+  Datenschutz-Link in README, interne Referenzen (Obtainium/privates Repo) neutralisiert,
+  Repro-Beispiel auf v1.5 aktualisiert
 
 ## v1.5 — 2026-12-10 (versionCode 6)
 - applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)
@@ -39,7 +42,7 @@
 - Mehrere Reisen: Reiseliste in der App (anlegen/bearbeiten/löschen); Widget wählt automatisch die nächste anstehende Reise (`getNextTrip()`)
 - Sekunden aus dem Widget entfernt („Noch X Tage · HH:MM"), Update-Intervall 30 s
 - Release-Signing (Keystore, gitignored), minify + shrinkResources
-- GitHub Actions: signierte APK als Release-Asset bei Tag `v*` (für Obtainium)
+- GitHub Actions: signierte APK als Release-Asset bei Tag `v*` (Sideload-Clients, F-Droid-Autoupdate)
 - Doku: README, AGENTS.md, .gitignore, .gitattributes (eol=lf)
 
 ## v1.0 — 2026-12-08 (versionCode 1)

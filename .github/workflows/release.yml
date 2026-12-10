@@ -1,6 +1,6 @@
 # Baut bei jedem Tag (v*) eine signierte Release-APK und erstellt
 # automatisch ein GitHub Release mit der APK als Asset.
-# Obtainium installiert direkt aus diesen Releases.
+# Nutzung: Sideload-Clients (z. B. Obtainium) und F-Droid-Autoupdate (Tags v*).
 #
 # Einmalig einrichten: In den Repo-Secrets hinterlegen:
 #   KEYSTORE_BASE64   = base64-Inhalt von keystore/fernweh-release.jks
