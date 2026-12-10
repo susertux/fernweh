@@ -250,6 +250,11 @@ Fernweh/
 
 ## Roadmap / Offene Punkte
 
+- **TODO ( Nummerierung klären )**: Release-Schema stable/unstable ist eingerichtet (v1.6 = Release
+  Nr. 1, versionCode läuft global monoton weiter), aber das genaue Nummerierungsschema
+  (unstable-Präfix `X.Y-unstable.N`, versionCode-Vergabe stable vs. unstable) soll noch final
+  geklärt und hier mit Beispiel-Tabelle dokumentiert werden.
+
 - **Verteilung — FOSS-only (Endstand)**: **Google Play bewusst verworfen** (Dez 2026) — die Pflicht
   für neue Privatkonten (Closed Test mit ≥12 Testern über 14 Tage vor Production) ist der Aufwand
   nicht wert; Fernweh bleibt konsequent FOSS: **GitHub Releases + Obtainium**. Die vorbereiteten
