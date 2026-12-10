@@ -96,6 +96,6 @@ Scan der Release-APK **v1.3** (SHA-256 `69838c29…`, versionCode 4) — Securit
 
 | Finding | Disposition |
 |---|---|
-| `allow_backup` (`android:allowBackup=true`) | **Akzeptiert** — Backups sollen Reisen + Foto enthalten (siehe 1.4). Release-APK ist nicht debuggable (im SARIF bestätigt), nur Debug-APKs wären per adb auslesbar. |
+| `allow_backup` (`android:allowBackup=true`) | **Behoben (Store-Vorbereitung v1.6)** — `allowBackup=false`: Play Data Safety verlangt eine klare Ansage; Reisen/Fotos sind nicht backup-kritisch. Release-APK ist nicht debuggable (im SARIF bestätigt). |
 | `exported_activity` (`MainActivity` exported, ohne Permission) | **False Positive** — Launcher-Activity muss `exported=true` sein; parst keine Extras (siehe 1.2). |
 | `no_nsc` (fehlendes `network_security_config`) | **Behoben in v1.4** — `res/xml/network_security_config.xml` mit `cleartextTrafficPermitted="false"` + Manifest-Attribut. App hat ohnehin kein INTERNET-Permission; reine Defense-in-Depth. |

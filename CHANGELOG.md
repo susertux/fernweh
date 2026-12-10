@@ -1,5 +1,13 @@
 # Changelog — Fernweh
 
+## v1.6 (in Vorbereitung)
+- Lizenz gewechselt: PolyForm-Noncommercial-1.0.0 → **MIT** (OSI/FOSS) — Voraussetzung für F-Droid und Play; SPDX-Header in allen Kotlin-Dateien, LICENSE, README
+- Datenschutzerklärung in `docs/privacy.md` — Policy-URL für Play:
+  `https://github.com/susertux/fernweh/blob/main/docs/privacy.md` (GitHub Pages im
+  aktuellen Plan nicht verfügbar; Blob-URL genügt)
+- Edge-to-edge in `MainActivity` (`enableEdgeToEdge()` + System-Bar-Insets) — ab targetSdk 35 erzwungen, Play pre-launch report / adaptive-quality (April 2027)
+- `android:allowBackup="false"` (Play Data Safety; Daten nicht backup-kritisch)
+
 ## v1.5 — 2026-12-10 (versionCode 6)
 - applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)
 - targetSdk 37 (Android 17)

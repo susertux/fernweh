@@ -205,11 +205,10 @@ Widget-Größen-Varianten (`onAppWidgetOptionsChanged`), Unit-Tests (Countdown +
 
 ## Lizenz
 
-**[PolyForm Noncommercial License 1.0.0](LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`) —
-freie Nutzung, Veränderung und Weitergabe für **nicht-kommerzielle Zwecke**
-(Private, Hobby, Forschung, Bildung, NGOs, Behörden). **Kommerzielle Nutzung ist
-nicht erlaubt.** Hinweis: Damit ist das Projekt „source-available", nicht
-OSI-„Open Source" (OSI-Lizenzen erlauben kommerzielle Nutzung per Definition).
+**[MIT License](LICENSE)** (SPDX: `MIT`) — OSI-approoved FOSS-Lizenz: freie Nutzung,
+Veränderung und Weitergabe, auch kommerziell, ohne Gewährleistung. (Zuvor
+PolyForm-Noncommercial-1.0.0; Lizenzwechsel als Vorbereitung für F-Droid/Play,
+die nur FOSS-Lizenzen akzeptieren.)
 
 ---
 
