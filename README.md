@@ -6,9 +6,9 @@ inklusive Hintergrundbild des Reiseziels.
 ## Download & Installation
 
 <!-- Obtainium-Badge © ImranR98/Obtainium (GPL-3.0), self-hosted in assets/ gemäß Obtainium BADGING.md -->
-<a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?label=Release&color=blue" alt="Latest Release" height="40"></a>
-<a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/downloads/susertux/fernweh/total?label=APK%20Downloads&color=brightgreen" alt="APK Downloads" height="40"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="https://raw.githubusercontent.com/susertux/fernweh/main/assets/obtainium-badge.png" alt="Get it on Obtainium" height="40"></a>
+<a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?style=for-the-badge&label=Release&color=blue" alt="Latest Release" height="28" style="vertical-align:middle"></a>
+<a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/downloads/susertux/fernweh/total?style=for-the-badge&label=APK%20Downloads&color=brightgreen" alt="APK Downloads" height="28" style="vertical-align:middle"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="https://raw.githubusercontent.com/susertux/fernweh/main/assets/obtainium-badge.png" alt="Get it on Obtainium" height="28" style="vertical-align:middle"></a>
 
 - **APK direkt**: signierte `app-release.apk` unter [Releases](https://github.com/susertux/fernweh/releases/latest)
   herunterladen — installieren per `adb install -r` oder durch Öffnen der Datei auf dem Gerät.
