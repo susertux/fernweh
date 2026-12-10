@@ -11,7 +11,8 @@
   Datenschutz-Link in README, interne Referenzen (Obtainium/privates Repo) neutralisiert,
   Repro-Beispiel auf v1.5 aktualisiert
 - README: Download-Bereich mit grafischen Badges (GitHub Release-Version, APK-Downloads,
-  offizieller Obtainium-Button mit `obtainium://add/`-Deep-Link) + Hinweis applicationId-Wechsel
+  offizieller Obtainium-Button mit `obtainium://add/`-Deep-Link) + Hinweis applicationId-Wechsel;
+  Obtainium-Badge self-hosted in `assets/obtainium-badge.png`, alle Buttons einheitlich 40 px hoch
 
 ## v1.5 — 2026-12-10 (versionCode 6)
 - applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)
