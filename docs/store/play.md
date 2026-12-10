@@ -11,8 +11,10 @@ Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
 
 ## Console-Schritte
 1. Developer-Account: **privat (Individuum)** — 25 USD einmalig + Identitätsverifizierung (Ausweis)
-   — https://play.google.com/console. Konsequenz: closed testing mit **≥20 Testern über 14 Tage**
-   vor Production-Rollout (Pflicht bei neuen Privatkonten).
+   — https://play.google.com/console. Konsequenz: closed testing mit **≥12 Testern, die 14 Tage
+   lückenlos opted-in sind**, vor Production-Rollout (Pflicht bei Privatkonten, die nach dem
+   13.11.2023 angelegt wurden; Schwelle im Dez. 2024 von 20 auf 12 gesenkt —
+   Quelle: https://support.google.com/googleplay/android-developer/answer/14151465)
 2. App anlegen: applicationId `dev.susertux.fernweh`, Name „Fernweh", Kategorie „Reisen" (Travel), kostenlos
 3. **Play App Signing** (Empfehlung): Upload-Key = unser bestehender Release-Keystore
    (`keystore/fernweh-release.jks`, gitignored; CI-Secrets gesetzt) — die CI-AABs sind damit direkt
@@ -25,7 +27,8 @@ Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
 5. **Data Safety**: „No data collected"; Backup: deaktiviert (`allowBackup=false`)
 6. **Berechtigungen deklarieren**: `SCHEDULE_EXACT_ALARM` als Reminder/Countdown-App deklarieren
    (Fallback auf `setAndAllowWhileIdle` ist implementiert); `POST_NOTIFICATIONS` (Laufzeitfreigabe) ; `RECEIVE_BOOT_COMPLETED`
-7. Tracks: internal → **closed testing (≥20 Tester, 14 Tage — Pflicht bei Privatkonto)** →
+7. Tracks: internal → **closed testing (≥12 Tester, 14 aufeinanderfolgende Tage opted-in — Pflicht bei
+   Privatkonto; Opt-out startet die 14 Tage neu, Tester sollen die App installiert und genutzt haben)** →
    pre-launch report (checkt edge-to-edge/large-screen) → production (staged rollout, z. B. 10 % → 100 %;
    versionCode jeweils erhöhen — nächster Release versionCode 8 / v1.7)
 
