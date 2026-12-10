@@ -61,7 +61,7 @@ jobs:
           if [[ "${{ github.ref }}" == "refs/heads/unstable" ]]; then
             VN=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
             echo "tag=v${VN}" >> "$GITHUB_OUTPUT"
-            echo "name=${VN} (unstable)" >> "$GITHUB_OUTPUT"
+            echo "name=v${VN} (unstable)" >> "$GITHUB_OUTPUT"
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
           else
             echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
