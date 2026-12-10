@@ -236,8 +236,10 @@ Fernweh/
 - **Store-Einreichung**:
   - **Google Play**: Vorbereitung in [`docs/store/play.md`](docs/store/play.md) — CI baut bei
     Tag `v*` zusätzlich das **AAB** (`app-release.aab`) als Release-Asset; Store-Assets fertig in
-    `assets/store/` (Icon 512 px, Feature Graphic 1024×500); noch TODO: Emulator-Screenshots
-    (Phone 16:9 + Tablet/Foldable), Developer-Account (25 USD), Data Safety, `SCHEDULE_EXACT_ALARM`-Deklaration
+    `assets/store/` + `fastlane/metadata/android/{de-DE,en-US}/` (Icon 512 px, Feature Graphic
+    1024×500, 5 Phone-Screenshots 1344×2992 + 5 Tablet-10"-Screenshots 2560×1600); noch TODO:
+    Developer-Account (25 USD) + Console-Einreichung (Play App Signing, Data Safety,
+    `SCHEDULE_EXACT_ALARM`-Deklaration, Content Rating)
 - **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und
   Tablet-/Foldable-Screenshots (Play: ab April 2027 adaptive-quality Pflicht)
 - Vor Play-Submit: Edge-to-edge + large-screen (sw > 600 dp) manuell auf Emulator prüfen

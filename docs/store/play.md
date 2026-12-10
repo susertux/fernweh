@@ -12,7 +12,12 @@ Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
 ## Console-Schritte
 1. Developer-Account: 25 USD einmalig + Identitätsverifizierung (Ausweis) — https://play.google.com/console
 2. App anlegen: applicationId `dev.susertux.fernweh`, Name „Fernweh", Kategorie „Reisen" (Travel), kostenlos
-3. **Play App Signing**: Upload-Key = unser Keystore (`keystore/fernweh-release.jks`, gitignored; lokal mit neuem Passwort) ODER Google-verwaltet. Keystore extern gesichert ✓
+3. **Play App Signing** (Empfehlung): Upload-Key = unser bestehender Release-Keystore
+   (`keystore/fernweh-release.jks`, gitignored; CI-Secrets gesetzt) — die CI-AABs sind damit direkt
+   upload-fähig. App-Signing-Key von Google verwalten lassen.
+   **Konsequenz**: Play-signierte APKs haben eine andere Signatur als die GitHub-Sideload-APKs →
+   zwei getrennte Installationen (kein Update Sideload→Play; Deinstallation nötig). Im README
+   dokumentieren: „Entweder Play ODER GitHub/Sideload installieren".
 4. **AAB hochladen**: CI baut bei Tag `v*` automatisch `app/build/outputs/bundle/release/app-release.aab`
    (Release-Asset `app-release.aab`, siehe `.github/workflows/release.yml`); lokal: `.\gradlew.bat :app:bundleRelease`
 5. **Data Safety**: „No data collected"; Backup: deaktiviert (`allowBackup=false`)
@@ -28,6 +33,10 @@ Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
   - `screenshots/phone/01..05-*.png` — 1344×2992 (AVD Pixel8Pro, Phone 16:9)
   - `screenshots/tablet/01..05-*.png` — 2560×1600 (AVD PixelTablet, 10"-Tablet — ab April 2027 Pflicht)
   - EN-Varianten: gleiche Shots genügen (UI ist deutsch; Listing-Texte siehe unten)
+- **Fastlane-Listing** `fastlane/metadata/android/{de-DE,en-US}/`: title (25/26 Zeichen, Limit 30),
+  short_description (61/56, Limit 80), full_description, `images/icon.png` (512×512),
+  `images/featureGraphic.png` (1024×500), `images/phoneScreenshots/` (5× 1344×2992),
+  `images/tenInchScreenshots/` (5× 2560×1600). 7"-Screenshots optional nachreichbar.
 
 ## Store-Listing
 
