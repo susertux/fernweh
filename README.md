@@ -8,13 +8,15 @@ inklusive Hintergrundbild des Reiseziels.
 <!-- Obtainium-Badge © ImranR98/Obtainium (GPL-3.0), self-hosted in assets/ gemäß Obtainium BADGING.md -->
 <a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?label=Release&color=blue" alt="Latest Release" height="40"></a>
 <a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/downloads/susertux/fernweh/total?label=APK%20Downloads&color=brightgreen" alt="APK Downloads" height="40"></a>
-<a href="obtainium://add/https://github.com/susertux/fernweh"><img src="https://raw.githubusercontent.com/susertux/fernweh/main/assets/obtainium-badge.png" alt="Get it on Obtainium" height="40"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="https://raw.githubusercontent.com/susertux/fernweh/main/assets/obtainium-badge.png" alt="Get it on Obtainium" height="40"></a>
 
 - **APK direkt**: signierte `app-release.apk` unter [Releases](https://github.com/susertux/fernweh/releases/latest)
   herunterladen — installieren per `adb install -r` oder durch Öffnen der Datei auf dem Gerät.
 - **Automatische Updates mit [Obtainium](https://github.com/ImranR98/Obtainium)**: der Button oben
-  (oder der Link `obtainium://add/https://github.com/susertux/fernweh`) fügt dieses Repo in Obtainium
-  hinzu — neue Releases werden automatisch erkannt und installiert.
+  (HTTPS-Redirect auf `obtainium://add/https://github.com/susertux/fernweh`; auf dem Handy mit installiertem
+  Obtainium öffnet sich direkt „App hinzufügen", sonst landet man bei „Obtainium installieren") fügt dieses
+  Repo in Obtainium hinzu — neue Releases werden automatisch erkannt und installiert. Direkter Deep-Link
+  zum Kopieren: `obtainium://add/https://github.com/susertux/fernweh`
 - **Wichtig seit v1.5**: applicationId-Wechsel auf `dev.susertux.fernweh` — vor dem Update die alte
   Version deinstallieren (`adb uninstall com.example.reisecountdown`), danach Widget neu platzieren
   und Reisen neu eintragen (Daten gehen verloren).
