@@ -198,11 +198,15 @@ Fernweh/
 ## Roadmap / Offene Punkte
 
 - **Store-Einreichung**:
-  - **IzzyOnDroid** (developer binaries aus unseren GitHub-Releases): fertige Metadata
-    liegt in [`docs/store/izzy/dev.susertux.fernweh.yml`](docs/store/izzy/dev.susertux.fernweh.yml) —
-    einreichen als MR/Issue in [codeberg.org/IzzyOnDroid/repodata](https://codeberg.org/IzzyOnDroid/repodata)
-    (Datei dort als `metadata/dev.susertux.fernweh.yml`). IzzyOnDroid verteilt die signierte
-    Release-APK und prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
+  - **IzzyOnDroid** (developer binaries aus unseren GitHub-Releases): Metadata fertig in
+    [`docs/store/izzy/dev.susertux.fernweh.yml`](docs/store/izzy/dev.susertux.fernweh.yml) und
+    **eingereicht als [Issue #1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)**
+    (codeberg.org/IzzyOnDroid/repodata, Status 2026-12-10: **open**, wartet auf Maintainer-Review;
+    PRs für neue Apps sind dort deaktiviert, Issue ist der Weg). Nach Merge erscheint die App im
+    Repo `https://apt.izzysoft.de/fdroid/` (im F-Droid-Client/Neo Store als Repository hinzufügen,
+    Fingerprint bestätigen) — dann IzzyOnDroid-Badge in die READMEs hängen.
+    Methode `github-release`: IzzyOnDroid verteilt die signierte Release-APK (`app-release.apk`),
+    prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
   - **F-Droid** (baut selbst aus Source): MR in `gitlab.com/fdroid/fdroiddata` mit Metadata
     `dev.susertux.fernweh.yml` (Build `gradle: [:app:assembleRelease]`, `AutoUpdateMode: Version v%v`;
     Release-Signing ist ohne `keystore.properties` deaktiviert, F-Droid signiert selbst)
