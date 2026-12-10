@@ -20,7 +20,7 @@ inklusive Hintergrundbild des Reiseziels.
 - **Wichtig seit v1.5**: applicationId-Wechsel auf `dev.susertux.fernweh` — vor dem Update die alte
   Version deinstallieren (`adb uninstall com.example.reisecountdown`), danach Widget neu platzieren
   und Reisen neu eintragen (Daten gehen verloren).
-- **Geplant**: F-Droid, IzzyOnDroid und Google Play (siehe Roadmap unten).
+- **Geplant**: IzzyOnDroid und Google Play (siehe Roadmap unten).
 
 Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
@@ -77,7 +77,7 @@ Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResourc
 aktiv. Aktuelle Version: **1.5 (versionCode 6)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung: signierte Releases als GitHub-Release-Assets (Tag `v*` → CI baut
 automatisch), Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
-Geplant: F-Droid, IzzyOnDroid und Google Play (siehe Roadmap).
+Geplant: IzzyOnDroid und Google Play (siehe Roadmap).
 
 ### Reproducible Build
 
@@ -207,14 +207,6 @@ Fernweh/
     Fingerprint bestätigen) — dann IzzyOnDroid-Badge in die READMEs hängen.
     Methode `github-release`: IzzyOnDroid verteilt die signierte Release-APK (`app-release.apk`),
     prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
-  - **F-Droid** (baut selbst aus Source): fertige Metadata in
-    [`docs/store/fdroid/dev.susertux.fernweh.yml`](docs/store/fdroid/dev.susertux.fernweh.yml) —
-    einreichen als **MR in [gitlab.com/fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata)**
-    (Datei dort als `metadata/dev.susertux.fernweh.yml`; Build `gradlew :app:assembleRelease`,
-    `prebuild` installiert `platforms;android-37.2` + `build-tools;37.0.0`,
-    `AutoUpdateMode: Version v%v`). Release-Signing ist ohne `keystore.properties` deaktiviert
-    (F-Droid signiert selbst), Output `app-release-unsigned.apk`. Status 2026-12-10: Entwurf fertig,
-    MR folgt (GitLab-Account nötig).
   - **Google Play**: Developer-Account (25 USD), AAB via `:app:bundleRelease` in CI,
     Store-Assets, Data Safety, `SCHEDULE_EXACT_ALARM`-Deklaration als Reminder
 - **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und
@@ -242,7 +234,7 @@ Datenschutzerklärung: [docs/privacy.md](docs/privacy.md) — die App erhebt kei
 
 **[MIT License](LICENSE)** (SPDX: `MIT`) — OSI-approoved FOSS-Lizenz: freie Nutzung,
 Veränderung und Weitergabe, auch kommerziell, ohne Gewährleistung. (Zuvor
-PolyForm-Noncommercial-1.0.0; Lizenzwechsel als Vorbereitung für F-Droid/Play,
+PolyForm-Noncommercial-1.0.0; Lizenzwechsel für public repo + Store-Einreichungen,
 die nur FOSS-Lizenzen akzeptieren.)
 
 ---
