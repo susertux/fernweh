@@ -3,12 +3,23 @@
 Android-App mit Home-Screen-Widget, das den Countdown bis zur nächsten Reise anzeigt —
 inklusive Hintergrundbild des Reiseziels.
 
-## Download & Installation
+[![License](https://img.shields.io/github/license/susertux/fernweh)](LICENSE) [![Release](https://img.shields.io/github/v/release/susertux/fernweh)](https://github.com/susertux/fernweh/releases/latest) [![Downloads](https://img.shields.io/github/downloads/susertux/fernweh/total)](https://github.com/susertux/fernweh/releases/latest)
 
-<!-- Obtainium-Badge © ImranR98/Obtainium (GPL-3.0), self-hosted in assets/ gemäß Obtainium BADGING.md -->
-<a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?style=for-the-badge&label=Release&color=blue" alt="Latest Release" height="28" style="vertical-align:middle"></a>
-<a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/downloads/susertux/fernweh/total?style=for-the-badge&label=APK%20Downloads&color=brightgreen" alt="APK Downloads" height="28" style="vertical-align:middle"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="https://raw.githubusercontent.com/susertux/fernweh/main/assets/obtainium-badge.png" alt="Get it on Obtainium" height="28" style="vertical-align:middle"></a>
+[<img src="https://img.shields.io/github/v/release/susertux/fernweh?style=for-the-badge&logo=github&label=GitHub%20Release&color=blue" alt="Download from GitHub Releases" height="80">](https://github.com/susertux/fernweh/releases/latest)
+[<img src="assets/obtainium-badge.png" alt="Get it with Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh)
+
+Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`):
+`SHA-256: 221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51`
+
+|||||
+|---|---|---|---|---|
+| ![Reiseliste](assets/store/screenshots/phone/01-list.png) | ![Neue Reise](assets/store/screenshots/phone/02-form.png) | ![Formular ausgefüllt](assets/store/screenshots/phone/03-form-filled.png) | ![Datumsauswahl](assets/store/screenshots/phone/04-datepicker.png) | ![Nach Neustart](assets/store/screenshots/phone/05-restart.png) |
+
+<p align="center">
+  <img src="assets/store/screenshots/tablet/01-list.png" width="620" alt="Fernweh auf 10\"-Tablet (Android 17)">
+</p>
+
+## Download & Installation
 
 - **APK direkt**: signierte `app-release.apk` unter [Releases](https://github.com/susertux/fernweh/releases/latest)
   herunterladen — installieren per `adb install -r` oder durch Öffnen der Datei auf dem Gerät.
@@ -44,14 +55,9 @@ Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
 ## Screenshots
 
-<p align="center">
-  <img src="assets/store/screenshots/phone/01-list.png" width="270" alt="Fernweh App — Phone (Pixel 8 Pro, Android 17)">
-  <img src="assets/store/screenshots/tablet/01-list.png" width="470" alt="Fernweh App — 10-Zoll-Tablet (Pixel Tablet, Android 17)">
-</p>
-
-_(Automatisch angelegte Demo-Reise „Mallorca 2099" mit Flaggen-Hintergrund; aufgenommen auf den
-Emulator-AVDs Pixel8Pro / PixelTablet unter Android 17. Weitere Shots pro Gerät — Formular,
-Datumsauswahl, Neustart-Persistenz — in `assets/store/screenshots/phone/` und `.../tablet/`.)_
+Screenshots oben in der Tabelle (Phone, Android 17, Emulator-AVD Pixel8Pro; Demo-Reise
+„Mallorca 2099" mit Flaggen-Hintergrund) — alle 10 Shots (Phone + Tablet) in
+`assets/store/screenshots/phone/` und `.../tablet/`.
 
 **Demo-Reise:** Direkt nach der Installation ist „Mallorca 2099" angelegt
 (Abflug 01.05.2099, 07:00 Uhr; Erinnerung 3 Tage vorher; Hintergrund = Mallorca-Flagge).
