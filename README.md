@@ -1,19 +1,34 @@
-# Fernweh
+<p align="center">
+  <a href="https://github.com/susertux/fernweh"><img src="assets/fernweh-banner.svg" alt="Fernweh" width="560"></a>
+</p>
 
-Android-App mit Home-Screen-Widget, das den Countdown bis zur nächsten Reise anzeigt —
-inklusive Hintergrundbild des Reiseziels.
+# Fernweh — Reise-Countdown fürs Home-Screen-Widget
 
-[![License](https://img.shields.io/github/license/susertux/fernweh)](LICENSE) [![Release](https://img.shields.io/github/v/release/susertux/fernweh)](https://github.com/susertux/fernweh/releases/latest) [![Downloads](https://img.shields.io/github/downloads/susertux/fernweh/total)](https://github.com/susertux/fernweh/releases/latest)
+Android-App (Kotlin) mit Home-Screen-Widget, das den Countdown bis zur nächsten Reise anzeigt
+(„Noch X Tage · HH:MM") — inklusive Abflugzeit und Hintergrundbild des Reiseziels.
+100 % lokal: kein INTERNET-Permission, kein Tracking. [MIT-Lizenz](LICENSE).
 
-[<img src="https://img.shields.io/github/v/release/susertux/fernweh?style=for-the-badge&logo=github&label=GitHub%20Release&color=blue" alt="Download from GitHub Releases" height="80">](https://github.com/susertux/fernweh/releases/latest)
-[<img src="assets/obtainium-badge.png" alt="Get it with Obtainium" height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh)
+<p align="center">
+  [![License](https://img.shields.io/github/license/susertux/fernweh?label=MIT&color=orange)](LICENSE)
+  [![Release](https://img.shields.io/github/v/release/susertux/fernweh?label=Release&color=blue)](https://github.com/susertux/fernweh/releases/latest)
+  [![Downloads](https://img.shields.io/github/downloads/susertux/fernweh/total?label=APK&color=brightgreen)](https://github.com/susertux/fernweh/releases/latest)
+</p>
+
+<p align="center">
+  <a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?style=for-the-badge&logo=github&label=GitHub%20Release&color=blue" alt="Download from GitHub Releases" height="80"></a>&nbsp;&nbsp;
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="assets/obtainium-badge.png" alt="Get it with Obtainium" height="80"></a>
+</p>
 
 Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`):
 `SHA-256: 221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51`
 
-|||||
-|---|---|---|---|---|
-| <img src="assets/store/screenshots/phone/01-list.png" width="170" alt="Reiseliste"> | <img src="assets/store/screenshots/phone/02-form.png" width="170" alt="Neue Reise"> | <img src="assets/store/screenshots/phone/03-form-filled.png" width="170" alt="Formular ausgefüllt"> | <img src="assets/store/screenshots/phone/04-datepicker.png" width="170" alt="Datumsauswahl"> | <img src="assets/store/screenshots/phone/05-restart.png" width="170" alt="Nach Neustart"> |
+<p align="center">
+  <img src="assets/store/screenshots/phone/01-list.png" width="176" alt="Reiseliste">&nbsp;
+  <img src="assets/store/screenshots/phone/02-form.png" width="176" alt="Neue Reise">&nbsp;
+  <img src="assets/store/screenshots/phone/03-form-filled.png" width="176" alt="Formular ausgefüllt">&nbsp;
+  <img src="assets/store/screenshots/phone/04-datepicker.png" width="176" alt="Datumsauswahl">&nbsp;
+  <img src="assets/store/screenshots/phone/05-restart.png" width="176" alt="Nach Neustart">
+</p>
 
 <p align="center">
   <img src="assets/store/screenshots/tablet/01-list.png" width="620" alt="Fernweh auf 10\"-Tablet (Android 17)">
@@ -55,7 +70,7 @@ Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
 ## Screenshots
 
-Screenshots oben in der Tabelle (Phone, Android 17, Emulator-AVD Pixel8Pro; Demo-Reise
+Screenshots oben in der Bildreihe (Phone, Android 17, Emulator-AVD Pixel8Pro; Demo-Reise
 „Mallorca 2099" mit Flaggen-Hintergrund) — alle 10 Shots (Phone + Tablet) in
 `assets/store/screenshots/phone/` und `.../tablet/`.
 
