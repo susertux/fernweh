@@ -45,11 +45,17 @@ Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 ## Screenshots
 
 <p align="center">
-  <img src="assets/store/screenshots/phone-de.png" width="270" alt="Fernweh App — Phone (Pixel 8 Pro, Android 17)">
-  <img src="assets/store/screenshots/tablet-10-de.png" width="470" alt="Fernweh App — 10\"-Tablet (Pixel Tablet, Android 17)">
+  <img src="assets/store/screenshots/phone/01-list.png" width="270" alt="Fernweh App — Phone (Pixel 8 Pro, Android 17)">
+  <img src="assets/store/screenshots/tablet/01-list.png" width="470" alt="Fernweh App — 10-Zoll-Tablet (Pixel Tablet, Android 17)">
 </p>
 
-_(Demo-Reise „Mallorca 2027"; aufgenommen auf Emulator-AVDs Pixel8Pro / PixelTablet, Android 17)_
+_(Automatisch angelegte Demo-Reise „Mallorca 2099" mit Flaggen-Hintergrund; aufgenommen auf den
+Emulator-AVDs Pixel8Pro / PixelTablet unter Android 17. Weitere Shots pro Gerät — Formular,
+Datumsauswahl, Neustart-Persistenz — in `assets/store/screenshots/phone/` und `.../tablet/`.)_
+
+**Demo-Reise:** Direkt nach der Installation ist „Mallorca 2099" angelegt
+(Abflug 01.05.2099, 07:00 Uhr; Erinnerung 3 Tage vorher; Hintergrund = Mallorca-Flagge).
+Einfach löschen oder bearbeiten — sie wird nur einmalig angelegt.
 
 ## Voraussetzungen
 
@@ -83,7 +89,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
-aktiv. Aktuelle Version: **1.5 (versionCode 6)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
+aktiv. Aktuelle Version: **1.6 (versionCode 7)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung: signierte Releases als GitHub-Release-Assets (Tag `v*` → CI baut
 automatisch), Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
 Geplant: IzzyOnDroid und Google Play (siehe Roadmap).

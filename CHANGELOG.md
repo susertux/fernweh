@@ -1,27 +1,23 @@
 # Changelog — Fernweh
 
-## v1.6 (in Vorbereitung)
-- Lizenz gewechselt: PolyForm-Noncommercial-1.0.0 → **MIT** (OSI/FOSS) — Voraussetzung für F-Droid und Play; SPDX-Header in allen Kotlin-Dateien, LICENSE, README
-- Datenschutzerklärung in `docs/privacy.md` — Policy-URL für Play:
-  `https://github.com/susertux/fernweh/blob/main/docs/privacy.md` (GitHub Pages im
-  aktuellen Plan nicht verfügbar; Blob-URL genügt)
-- Edge-to-edge in `MainActivity` (`enableEdgeToEdge()` + System-Bar-Insets) — ab targetSdk 35 erzwungen, Play pre-launch report / adaptive-quality (April 2027)
-- `android:allowBackup="false"` (Play Data Safety; Daten nicht backup-kritisch)
-- Doku public-ready: `SECURITY.md` + `CONTRIBUTING.md` neu, Roadmap gekürzt,
-  Datenschutz-Link in README, interne Referenzen (Obtainium/privates Repo) neutralisiert,
-  Repro-Beispiel auf v1.5 aktualisiert
-- README: Download-Bereich mit grafischen Badges (GitHub Release-Version, APK-Downloads,
-  offizieller Obtainium-Button mit `obtainium://add/`-Deep-Link) + Hinweis applicationId-Wechsel;
-  Obtainium-Badge self-hosted in `assets/obtainium-badge.png`, alle Buttons einheitlich 40 px hoch
-- Release-Signing nur mit keystore.properties (F-Droid/IzzyOnDroid bauen unsigned und signieren selbst)
+## v1.6 — 2026-12-10 (versionCode 7)
+- **Demo-Reise ab erstem Start**: „Mallorca 2099" (Abflug 01.05.2099, 07:00 Uhr lokal,
+  Erinnerung 3 Tage vorher) mit Mallorca-Flagge als Widget-Hintergrund
+  (Public Domain, `res/raw/demo_mallorca.jpg`); wird einmalig automatisch angelegt
+  (`TripStorage.ensureDemoTrip`), löschbar/bearbeitbar wie jede Reise
 - Play-Vorbereitung: CI baut zusätzlich AAB (`app-release.aab`) bei Tag v*; Store-Assets
-  `assets/store/icon-512.png` + `feature-graphic-1024x500.png` + Emulator-Screenshots
-  (`screenshots/phone-de.png` 1344×2992, `screenshots/tablet-10-de.png` 2560×1600, Android 17);
-  Checkliste + Listing-Texte in `docs/store/play.md`
-- IzzyOnDroid: Metadata `docs/store/izzy/dev.susertux.fernweh.yml` (github-release-Methode,
-  AllowedAPKSigningKeys = Zertifikat-SHA256) **eingereicht als Issue
-  [codeberg.org/IzzyOnDroid/repodata#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)**
-  — Status 2026-12-10: open, wartet auf Review; nach Merge Repo `https://apt.izzysoft.de/fdroid/`
+  `assets/store/icon-512.png` + `feature-graphic-1024x500.png` + 5 Emulator-Screenshots pro
+  Gerät (`screenshots/phone/`, `screenshots/tablet/`, Android 17); Checkliste + Listing-Texte
+  in `docs/store/play.md`
+- IzzyOnDroid: Metadata `docs/store/izzy/dev.susertux.fernweh.yml` eingereicht als Issue
+  [codeberg.org/IzzyOnDroid/repodata#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)
+- F-Droid (fdroiddata-MR) wurde geprüft und verworfen
+- Lizenz gewechselt: PolyForm-Noncommercial-1.0.0 → **MIT** (OSI/FOSS)
+- Datenschutzerklärung `docs/privacy.md`; Edge-to-edge in `MainActivity`; `allowBackup=false`
+- Release-Signing nur mit keystore.properties (F-Droid/Izzy bauen unsigned und signieren selbst)
+- README: Download-Bereich mit Badges (GitHub Release, APK-Downloads, Obtainium-Button via
+  HTTPS-Redirect), Screenshots, Roadmap; SECURITY.md + CONTRIBUTING.md; Doku public-ready
+
 
 ## v1.5 — 2026-12-10 (versionCode 6)
 - applicationId umgestellt auf `dev.susertux.fernweh` (neue App-Identität — alte Installation deinstallieren, Widget/Reisen gehen verloren; Kotlin-Package/namespace und ProGuard-Keep-Regeln bleiben `com.example.reisecountdown`)

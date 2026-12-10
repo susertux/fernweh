@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.Calendar
 
 /** Eine Reise: ID, Name, Abflugzeitpunkt (Millisekunden), ob ein eigenes Bild gesetzt ist. */
 data class Trip(
@@ -35,6 +36,35 @@ object TripStorage {
     private const val KEY_DEPARTURE = "departure_millis"
     private const val KEY_HAS_IMAGE = "has_image"
     private const val LEGACY_BG_FILE = "trip_bg.jpg"
+    private const val KEY_DEMO_SEEDED = "demo_seeded"
+
+    /**
+     * Demo-Reise, die beim ersten Start automatisch angelegt wird:
+     * Mallorca 2099, Abflug 01.05.2099 07:00 Uhr (lokal), Erinnerung 3 Tage
+     * vorher, Hintergrundbild = Mallorca-Flagge (Public Domain, aus den
+     * App-Ressourcen `res/raw/demo_mallorca.jpg` kopiert).
+     */
+    const val DEMO_TRIP_ID = 1L
+
+    /** Legt die Demo-Reise einmalig an (Flag zuerst gesetzt — getTrips() ruft diese Funktion auf). */
+    fun ensureDemoTrip(context: Context) {
+        val p = prefs(context)
+        if (p.getBoolean(KEY_DEMO_SEEDED, false)) return
+        p.edit { putBoolean(KEY_DEMO_SEEDED, true) }
+        val departure = Calendar.getInstance().apply {
+            set(2099, Calendar.MAY, 1, 7, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val demo = Trip(DEMO_TRIP_ID, "Mallorca 2099", departure, hasImage = true, notifyDaysBefore = 3)
+        val target = backgroundFile(context, DEMO_TRIP_ID)
+        if (!target.exists()) {
+            context.resources.openRawResource(R.raw.demo_mallorca).use { input ->
+                target.outputStream().use { input.copyTo(it) }
+            }
+        }
+        val existing = p.getString(KEY_TRIPS, null)?.let { fromJson(it) } ?: emptyList()
+        saveTrips(context, listOf(demo) + existing.filterNot { it.id == DEMO_TRIP_ID })
+    }
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -44,6 +74,7 @@ object TripStorage {
         File(context.filesDir, "trip_bg_$tripId.jpg")
 
     fun getTrips(context: Context): List<Trip> {
+        ensureDemoTrip(context)
         val p = prefs(context)
         val json = p.getString(KEY_TRIPS, null)
         if (json != null) {
