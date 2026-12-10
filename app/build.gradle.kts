@@ -14,8 +14,8 @@ android {
         applicationId = "dev.susertux.fernweh"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7-unstable.1"
     }
 
     // Signing nur mit lokaler keystore.properties (gitignored). Ohne sie (z. B. auf

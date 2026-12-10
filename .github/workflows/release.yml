@@ -60,6 +60,12 @@ jobs:
         run: |
           if [[ "${{ github.ref }}" == "refs/heads/unstable" ]]; then
             VN=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+            # Guard: auf unstable muss versionName auf -unstable.N enden, sonst wuerde
+            # ein bestehender stable-Tag (z. B. v1.6) als Pre-Release ueberschrieben.
+            if [[ "$VN" != *-unstable* ]]; then
+              echo "::error::versionName auf unstable muss auf -unstable.N enden (aktuell: $VN) — stable-Versionen duerfen nicht auf unstable gepusht werden"
+              exit 1
+            fi
             echo "tag=v${VN}" >> "$GITHUB_OUTPUT"
             echo "name=${VN} (unstable)" >> "$GITHUB_OUTPUT"
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
