@@ -230,8 +230,7 @@ v1.6-Vorbereitung — MIT-Lizenz, Datenschutzerklärung, Edge-to-edge, `allowBac
 Diese App wurde **mit Unterstützung eines KI-Tools entwickelt** (Mistral Vibe) — Code,
 Doku und Build-Automatisierung wurden KI-gestützt erstellt. Alle KI-Ausgaben wurden
 vom menschlichen Entwickler geprüft, bearbeitet und getestet (Unit-Tests, Lint, Emulator-Läufe
-auf Phone + Tablet, Reproducible-Build-Checks). Details siehe
-`docs/store/izzy/issue-followup.md` (AI-Disclosure für Store-Einreichungen).
+auf Phone + Tablet, Reproducible-Build-Checks).
 
 ## Datenschutz
 
