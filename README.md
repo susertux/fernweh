@@ -9,13 +9,13 @@ Android-App (Kotlin) mit Home-Screen-Widget, das den Countdown bis zur nächsten
 100 % lokal: kein INTERNET-Permission, kein Tracking. [MIT-Lizenz](LICENSE).
 
 <p align="center">
-  [![License](https://img.shields.io/github/license/susertux/fernweh?label=MIT&color=orange)](LICENSE)
-  [![Release](https://img.shields.io/github/v/release/susertux/fernweh?label=Release&color=blue)](https://github.com/susertux/fernweh/releases/latest)
-  [![Downloads](https://img.shields.io/github/downloads/susertux/fernweh/total?label=APK&color=brightgreen)](https://github.com/susertux/fernweh/releases/latest)
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/susertux/fernweh?label=MIT&color=orange" alt="MIT"></a>&nbsp;
+  <a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?label=Release&color=blue" alt="Release"></a>&nbsp;
+  <a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/downloads/susertux/fernweh/total?label=APK&color=brightgreen" alt="APK Downloads"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/susertux/fernweh/releases/latest"><img src="https://img.shields.io/github/v/release/susertux/fernweh?style=for-the-badge&logo=github&label=GitHub%20Release&color=blue" alt="Download from GitHub Releases" height="80"></a>&nbsp;&nbsp;
+  <a href="https://github.com/susertux/fernweh/releases/latest"><img src="assets/github-release-badge.svg" alt="Download from GitHub Releases" height="80"></a>&nbsp;&nbsp;
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="assets/obtainium-badge.png" alt="Get it with Obtainium" height="80"></a>
 </p>
 
