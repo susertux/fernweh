@@ -207,8 +207,10 @@ Fernweh/
     Fingerprint bestätigen) — dann IzzyOnDroid-Badge in die READMEs hängen.
     Methode `github-release`: IzzyOnDroid verteilt die signierte Release-APK (`app-release.apk`),
     prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
-  - **Google Play**: Developer-Account (25 USD), AAB via `:app:bundleRelease` in CI,
-    Store-Assets, Data Safety, `SCHEDULE_EXACT_ALARM`-Deklaration als Reminder
+  - **Google Play**: Vorbereitung in [`docs/store/play.md`](docs/store/play.md) — CI baut bei
+    Tag `v*` zusätzlich das **AAB** (`app-release.aab`) als Release-Asset; Store-Assets fertig in
+    `assets/store/` (Icon 512 px, Feature Graphic 1024×500); noch TODO: Emulator-Screenshots
+    (Phone 16:9 + Tablet/Foldable), Developer-Account (25 USD), Data Safety, `SCHEDULE_EXACT_ALARM`-Deklaration
 - **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und
   Tablet-/Foldable-Screenshots (Play: ab April 2027 adaptive-quality Pflicht)
 - Vor Play-Submit: Edge-to-edge + large-screen (sw > 600 dp) manuell auf Emulator prüfen

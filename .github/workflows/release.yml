@@ -47,11 +47,13 @@ jobs:
           printf 'storeFile=keystore/fernweh-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" "${{ secrets.KEY_PASSWORD }}" > keystore.properties
 
-      - name: Release-APK bauen
-        run: sh gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain
+      - name: Release bauen (APK + AAB für Play)
+        run: sh gradlew :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --console=plain
 
-      - name: GitHub Release mit APK-Asset erstellen
+      - name: GitHub Release mit APK- und AAB-Asset erstellen
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
-          files: app/build/outputs/apk/release/app-release.apk
+          files: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/bundle/release/app-release.aab

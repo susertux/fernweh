@@ -1,0 +1,47 @@
+# Google Play — Einreichung Fernweh (`dev.susertux.fernweh`)
+
+Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
+
+## Voraussetzungen (erfüllt)
+- targetSdk 37 (Play-Pflicht erst Aug 2027) ✓ · minSdk 26 ✓ · 16-KB-Page-Size ✓ (keine nativen Libs)
+- Edge-to-edge ✓ (seit v1.6-Vorbereitung) · large-screen-resizable ✓ (kein orientation lock; Play-Qualität ab April 2027)
+- MIT-Lizenz (OSI) ✓ · Datenschutzerklärung: https://github.com/susertux/fernweh/blob/main/docs/privacy.md ✓
+- `allowBackup=false` → Data Safety: „keine Daten erhoben" ✓ · kein INTERNET-Permission ✓
+- Reproducible Builds ✓ (CI vs. lokal bit-identical)
+
+## Console-Schritte
+1. Developer-Account: 25 USD einmalig + Identitätsverifizierung (Ausweis) — https://play.google.com/console
+2. App anlegen: applicationId `dev.susertux.fernweh`, Name „Fernweh", Kategorie „Reisen" (Travel), kostenlos
+3. **Play App Signing**: Upload-Key = unser Keystore (`keystore/fernweh-release.jks`, gitignored; lokal mit neuem Passwort) ODER Google-verwaltet. Keystore extern gesichert ✓
+4. **AAB hochladen**: CI baut bei Tag `v*` automatisch `app/build/outputs/bundle/release/app-release.aab`
+   (Release-Asset `app-release.aab`, siehe `.github/workflows/release.yml`); lokal: `.\gradlew.bat :app:bundleRelease`
+5. **Data Safety**: „No data collected"; Backup: deaktiviert (`allowBackup=false`)
+6. **Berechtigungen deklarieren**: `SCHEDULE_EXACT_ALARM` als Reminder/Countdown-App deklarieren
+   (Fallback auf `setAndAllowWhileIdle` ist implementiert); `POST_NOTIFICATIONS` (Laufzeitfreigabe) ; `RECEIVE_BOOT_COMPLETED`
+7. Tracks: internal → closed testing → pre-launch report (checkt edge-to-edge/large-screen) → production
+
+## Store-Assets (fertig in `assets/store/`)
+- `icon-512.png` — 512×512 PNG (aus App-Icon gerendert)
+- `feature-graphic-1024x500.png` — 1024×500 PNG
+- Screenshots: TODO — Emulator (AVD Pixel8Pro) Phone 16:9 + Tablet/Foldable (ab April 2027 Pflicht)
+
+## Store-Listing
+
+**DE Titel** (30): Fernweh — Reise-Countdown
+**DE Kurzbeschreibung** (80): Countdown bis zur nächsten Reise — direkt auf dem Homescreen.
+**DE Langbeschreibung** (Auszug):
+> Fernweh zeigt auf deinem Android-Homescreen einen Countdown bis zur nächsten Reise:
+> „Noch X Tage · HH:MM“ plus Abflugzeit — mit Foto des Reiseziels als Widget-Hintergrund.
+>
+> • Mehrere Reisen verwalten, Widget wählt automatisch die nächste
+> • Abflug-Erinnerung als lokale Benachrichtigung (aus / am Abflugtag / 1–7 Tage vorher)
+> • Live-Update alle 30 Sekunden, auch nach Neustart
+> • 100 % lokal & datensparsam: kein INTERNET-Zugriff, keine Tracker, kein Konto
+
+**EN Title**: Fernweh — Travel Countdown
+**EN Short**: Countdown to your next trip — right on your home screen.
+**EN Long**: see German (translate) — widget countdown, per-trip photo, local notifications, fully offline.
+
+## Nach dem Release
+Badge: `https://img.shields.io/badge/Google_Play-...` bzw. offizielles Play-Badge
+(https://play.google.com/intl/en_us/badges/) in README + Profil-README einbauen.
