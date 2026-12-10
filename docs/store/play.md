@@ -23,7 +23,10 @@ Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
 ## Store-Assets (fertig in `assets/store/`)
 - `icon-512.png` — 512×512 PNG (aus App-Icon gerendert)
 - `feature-graphic-1024x500.png` — 1024×500 PNG
-- Screenshots: TODO — Emulator (AVD Pixel8Pro) Phone 16:9 + Tablet/Foldable (ab April 2027 Pflicht)
+- Screenshots (Emulator, Android 17, App mit Demo-Reise „Mallorca 2027"):
+  - `screenshots/phone-de.png` — 1344×2992 (AVD Pixel8Pro, Phone 16:9)
+  - `screenshots/tablet-10-de.png` — 2560×1600 (AVD PixelTablet, 10"-Tablet — ab April 2027 Pflicht)
+  - EN-Varianten: gleiche Shots genügen (UI ist deutsch; Listing-Texte siehe unten) — bei Bedarf AVD-Sprache umstellen und erneut aufnehmen
 
 ## Store-Listing
 

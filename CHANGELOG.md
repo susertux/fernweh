@@ -15,8 +15,9 @@
   Obtainium-Badge self-hosted in `assets/obtainium-badge.png`, alle Buttons einheitlich 40 px hoch
 - Release-Signing nur mit keystore.properties (F-Droid/IzzyOnDroid bauen unsigned und signieren selbst)
 - Play-Vorbereitung: CI baut zusätzlich AAB (`app-release.aab`) bei Tag v*; Store-Assets
-  `assets/store/icon-512.png` + `feature-graphic-1024x500.png`; Checkliste + Listing-Texte in
-  `docs/store/play.md`
+  `assets/store/icon-512.png` + `feature-graphic-1024x500.png` + Emulator-Screenshots
+  (`screenshots/phone-de.png` 1344×2992, `screenshots/tablet-10-de.png` 2560×1600, Android 17);
+  Checkliste + Listing-Texte in `docs/store/play.md`
 - IzzyOnDroid: Metadata `docs/store/izzy/dev.susertux.fernweh.yml` (github-release-Methode,
   AllowedAPKSigningKeys = Zertifikat-SHA256) **eingereicht als Issue
   [codeberg.org/IzzyOnDroid/repodata#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084)**
