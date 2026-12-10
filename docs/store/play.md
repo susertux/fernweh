@@ -1,6 +1,12 @@
 # Google Play — Einreichung Fernweh (`dev.susertux.fernweh`)
 
-Stand: 2026-12-10 — vorbereitet, Console-Account folgt.
+**Status: VERWORFEN (Dez 2026)** — Google Play bleibt außen vor; Fernweh ist konsequent FOSS
+(GitHub Releases + Obtainium). Begründung: Pflicht für neue Privatkonten, vor Production einen
+Closed Test mit ≥12 Testern über 14 Tage lückenlos opted-in zu fahren (Play Console Help 14151465)
+— der Aufwand lohnt sich für ein Hobby-Projekt nicht. Diese Datei + `assets/store/` +
+`fastlane/` bleiben als fertige Vorlage liegen, falls Play doch irgendwann kommt.
+
+Stand der Vorbereitung: 2026-12-10 — Assets/Listing komplett, Console-Account nie angelegt.
 
 ## Voraussetzungen (erfüllt)
 - targetSdk 37 (Play-Pflicht erst Aug 2027) ✓ · minSdk 26 ✓ · 16-KB-Page-Size ✓ (keine nativen Libs)

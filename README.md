@@ -46,7 +46,8 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 - **Wichtig seit v1.5**: applicationId-Wechsel auf `dev.susertux.fernweh` — vor dem Update die alte
   Version deinstallieren (`adb uninstall com.example.reisecountdown`), danach Widget neu platzieren
   und Reisen neu eintragen (Daten gehen verloren).
-- **Geplant**: Google Play (siehe Roadmap unten).
+- **Verteilung ausschließlich FOSS**: GitHub Releases + Obtainium — kein Google Play
+  (bewusst verworfen, siehe Roadmap unten).
 
 Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
@@ -113,7 +114,7 @@ Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResourc
 aktiv. Aktuelle Version: **1.6 (versionCode 7)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung: signierte Releases als GitHub-Release-Assets (Tag `v*` → CI baut
 automatisch), Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
-Geplant: Google Play (siehe Roadmap).
+Verteilung: FOSS-only (GitHub Releases + Obtainium) — Google Play bewusst verworfen (siehe Roadmap).
 
 ### Reproducible Build
 
@@ -233,16 +234,14 @@ Fernweh/
 
 ## Roadmap / Offene Punkte
 
-- **Store-Einreichung**:
-  - **Google Play**: Vorbereitung in [`docs/store/play.md`](docs/store/play.md) — CI baut bei
-    Tag `v*` zusätzlich das **AAB** (`app-release.aab`) als Release-Asset; Store-Assets fertig in
-    `assets/store/` + `fastlane/metadata/android/{de-DE,en-US}/` (Icon 512 px, Feature Graphic
-    1024×500, 5 Phone-Screenshots 1344×2992 + 5 Tablet-10"-Screenshots 2560×1600); noch TODO:
-    Developer-Account (25 USD) + Console-Einreichung (Play App Signing, Data Safety,
-    `SCHEDULE_EXACT_ALARM`-Deklaration, Content Rating)
-- **Store-Assets**: Icon 512 px PNG, Feature Graphic 1024×500, Phone- und
-  Tablet-/Foldable-Screenshots (Play: ab April 2027 adaptive-quality Pflicht)
-- Vor Play-Submit: Edge-to-edge + large-screen (sw > 600 dp) manuell auf Emulator prüfen
+- **Verteilung — FOSS-only (Endstand)**: **Google Play bewusst verworfen** (Dez 2026) — die Pflicht
+  für neue Privatkonten (Closed Test mit ≥12 Testern über 14 Tage vor Production) ist der Aufwand
+  nicht wert; Fernweh bleibt konsequent FOSS: **GitHub Releases + Obtainium**. Die vorbereiteten
+  Store-Assets bleiben als Vorlage liegen: `assets/store/` (Icon 512 px, Feature Graphic 1024×500,
+  Phone-/Tablet-Screenshots), `fastlane/metadata/android/{de-DE,en-US}/`, Play-Checkliste in
+  [`docs/store/play.md`](docs/store/play.md) (Status: archiviert); CI baut weiterhin das **AAB**
+  (`app-release.aab`) als Release-Asset mit
+- **App-Qualität**: Edge-to-edge + large-screen (sw > 600 dp) auf Emulator geprüft (v1.6)
 
 Erledigt: v1.5 — applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore;
 v1.6-Vorbereitung — MIT-Lizenz, Datenschutzerklärung, Edge-to-edge, `allowBackup=false`
@@ -258,7 +257,7 @@ auf Phone + Tablet, Reproducible-Build-Checks).
 ## Datenschutz
 
 Datenschutzerklärung: [docs/privacy.md](docs/privacy.md) — die App erhebt keine Daten
-(kein INTERNET-Permission, alles lokal). URL für Store-Einreichungen (Play Data Safety):
+(kein INTERNET-Permission, alles lokal). Öffentliche URL der Datenschutzerklärung:
 `https://github.com/susertux/fernweh/blob/main/docs/privacy.md`
 
 ## Bekannte Einschränkungen
