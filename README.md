@@ -20,7 +20,7 @@ inklusive Hintergrundbild des Reiseziels.
 - **Wichtig seit v1.5**: applicationId-Wechsel auf `dev.susertux.fernweh` — vor dem Update die alte
   Version deinstallieren (`adb uninstall com.example.reisecountdown`), danach Widget neu platzieren
   und Reisen neu eintragen (Daten gehen verloren).
-- **Geplant**: IzzyOnDroid und Google Play (siehe Roadmap unten).
+- **Geplant**: Google Play (siehe Roadmap unten).
 
 Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
@@ -92,7 +92,7 @@ Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResourc
 aktiv. Aktuelle Version: **1.6 (versionCode 7)** — Versionshistorie siehe [CHANGELOG.md](CHANGELOG.md).
 Verteilung: signierte Releases als GitHub-Release-Assets (Tag `v*` → CI baut
 automatisch), Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
-Geplant: IzzyOnDroid und Google Play (siehe Roadmap).
+Geplant: Google Play (siehe Roadmap).
 
 ### Reproducible Build
 
@@ -213,17 +213,6 @@ Fernweh/
 ## Roadmap / Offene Punkte
 
 - **Store-Einreichung**:
-  - **IzzyOnDroid** (developer binaries aus unseren GitHub-Releases): Metadata fertig in
-    [`docs/store/izzy/dev.susertux.fernweh.yml`](docs/store/izzy/dev.susertux.fernweh.yml) und
-    **erstes Issue [#1084](https://codeberg.org/IzzyOnDroid/repodata/issues/1084) geschlossen**
-    (Template-Pflicht) — Folge-Issue mit offiziellem „App Inclusion Request"-Template vorbereitet in
-    [`docs/store/izzy/issue-followup.md`](docs/store/izzy/issue-followup.md) inkl. AI-Disclosure;
-    Fastlane-Ordner `fastlane/metadata/android/{de-DE,en-US}/` ist im Repo.
-    Nach Merge erscheint die App im
-    Repo `https://apt.izzysoft.de/fdroid/` (im F-Droid-Client/Neo Store als Repository hinzufügen,
-    Fingerprint bestätigen) — dann IzzyOnDroid-Badge in die READMEs hängen.
-    Methode `github-release`: IzzyOnDroid verteilt die signierte Release-APK (`app-release.apk`),
-    prüft Reproducibility (rbtlog); `AllowedAPKSigningKeys` pinnt unseren Key.
   - **Google Play**: Vorbereitung in [`docs/store/play.md`](docs/store/play.md) — CI baut bei
     Tag `v*` zusätzlich das **AAB** (`app-release.aab`) als Release-Asset; Store-Assets fertig in
     `assets/store/` (Icon 512 px, Feature Graphic 1024×500); noch TODO: Emulator-Screenshots

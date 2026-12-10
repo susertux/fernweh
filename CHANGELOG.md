@@ -9,10 +9,9 @@
   `assets/store/icon-512.png` + `feature-graphic-1024x500.png` + 5 Emulator-Screenshots pro
   Gerät (`screenshots/phone/`, `screenshots/tablet/`, Android 17); Checkliste + Listing-Texte
   in `docs/store/play.md`
-- IzzyOnDroid: Issue #1084 geschlossen (Template-Pflicht) — Folge-Issue vorbereitet in
-  `docs/store/izzy/issue-followup.md` (App-Inclusion-Template + AI-Disclosure); Fastlane-Tree
-  `fastlane/metadata/android/{de-DE,en-US}/` angelegt; Metadata `docs/store/izzy/dev.susertux.fernweh.yml`
-- F-Droid (fdroiddata-MR) wurde geprüft und verworfen
+- F-Droid (fdroiddata-MR) und IzzyOnDroid (Issue #1084, geschlossen wegen Template-/LLM-Policy)
+  wurden geprüft und **verworfen** — Verteilung bleibt GitHub Releases + Obtainium + Play.
+  Fastlane-Tree `fastlane/metadata/android/{de-DE,en-US}/` bleibt (Play-kompatibel)
 - Lizenz gewechselt: PolyForm-Noncommercial-1.0.0 → **MIT** (OSI/FOSS)
 - Datenschutzerklärung `docs/privacy.md`; Edge-to-edge in `MainActivity`; `allowBackup=false`
 - Release-Signing nur mit keystore.properties (F-Droid/Izzy bauen unsigned und signieren selbst)
