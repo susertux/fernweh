@@ -56,22 +56,26 @@ Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 - **Mehrere Reisen verwalten**: Reiseliste in der App; über den Button
   **„+ Neue Reise"** klappt das Formular zum Anlegen auf (Bearbeiten durch
   Antippen einer Reise, „Abbrechen" ohne Speichern).
-  Das Widget wählt automatisch die **nächste anstehende Reise**.
+  Das Widget wählt automatisch die **nächste anstehende Reise** — oder beim Platzieren
+  im Config-Dialog eine **feste Reise pro Widget** (mehrere Widgets = mehrere Reisen).
 - **Home-Screen-Widget** (4x2 Zellen, skalierbar): zeigt Reiseziel, Countdown
   („Noch X Tage · HH:MM") und Abflugzeitpunkt ("Abflug: dd.MM.yyyy, HH:mm").
 - **Pro Reise eigenes Hintergrundbild**: Foto pro Reise aus der Galerie als
   Widget-Hintergrund der jeweiligen Reise (mit dunklem Scrim für lesbaren Text).
   Ohne Bild: blauer Verlauf.
 - **Einstellungs-App**: Reiseziel-Name, Abflugdatum/-uhrzeit (DatePicker + TimePicker),
-  Hintergrundbild wählen, speichern. Tippen auf das Widget öffnet die App.
+  optional **Rückflugdatum**, Hintergrundbild wählen, speichern. Tippen auf das Widget
+  öffnet die App.
 - **Live-Update**: alle 30 s über eine kettengesetzte `AlarmManager`-Alarmkette
   (minutengenaue Anzeige), neu gestartet nach Geräte-Neustart (`BOOT_COMPLETED`).
 - **Zustände**: keine Reise konfiguriert → Hinweis „In der App einrichten";
-  Abflugzeit erreicht → „Los geht's!".
+  Abflug erreicht → „Los geht's!“ (erste 24 h), danach Count-Up „Seit X Tagen unterwegs“;
+  mit Rückflugdatum: vor Ort Countdown bis Rückflug („Rückflug: dd.MM.yyyy, HH:mm“),
+  danach „Seit X Tagen zurück“.
 
 ## Screenshots
 
-Screenshots oben in der Bildreihe (Phone, Android 17, Emulator-AVD Pixel8Pro; Demo-Reise
+Screenshots oben in der Bildreihe (Phone, Android 17, echtes Gerät; ältere Shots noch AVD Pixel8Pro; Demo-Reise
 „Mallorca 2099" mit Flaggen-Hintergrund) — alle 10 Shots (Phone + Tablet) in
 `assets/store/screenshots/phone/` und `.../tablet/`.
 
@@ -97,7 +101,7 @@ Einfach löschen oder bearbeiten — sie wird nur einmalig angelegt.
 # APK liegt dann hier:
 app\build\outputs\apk\debug\app-debug.apk
 
-# Auf Gerät/Emulator installieren
+# Auf Gerät installieren (per adb verbundenes echtes Gerät, siehe „Test am echten Gerät“)
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
@@ -161,7 +165,9 @@ ZIP-Einträge der Release-APK — classes.dex, Ressourcen, Manifest,
 byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind signierte
 Updates über die Release-Assets uneingeschränkt möglich.
 
-**Release-Routine (bei jedem Tag `v*`):** Tag pushen → CI-Release-Asset warten →
+**Release-Routine (bei jedem Tag `v*`):** vor dem Tag Unit-Tests (`:app:testDebugUnitTest`)
+grün **und** manueller Widget-Check am echten Gerät (s. „Test am echten Gerät“) →
+Tag pushen → CI-Release-Asset warten →
 lokalen Build aus Tag-Clone mit `scripts/compare_apks.ps1` (Windows/pwsh) bzw.
 `scripts/compare_apks.sh` (WSL/Linux) gegen das Asset prüfen
 → Ergebnis hier dokumentieren.
@@ -188,12 +194,19 @@ pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp
 `unzip` + `sha256sum`) vergleichen zwei APKs pro ZIP-Eintrag (Name + SHA-256);
 der Signing-Block ist kein ZIP-Eintrag und wird bewusst ausgenommen.
 
-### Emulator (Beispiel Pixel 8 Pro)
+### Test am echten Gerät (adb)
+
+Manuelle Widget-Tests laufen auf einem **echten Gerät** (USB-Debugging oder WLAN-adb,
+von Windows und WSL aus per `adb` erreichbar). Der AVD-Emulator auf dem Windows-Host
+bootet hier nicht zuverlässig (WHPX-Boot hängt) und wird deshalb nicht mehr verwendet.
 
 ```powershell
-avdmanager create avd -n Pixel8Pro -k "system-images;android-37.0;google_apis_playstore;x86_64" -d pixel_8_pro --force
-emulator -avd Pixel8Pro
+adb devices                                            # echtes Gerät muss gelistet sein
 adb install -r app\build\outputs\apk\debug\app-debug.apk
+# App öffnen, Reise(n) anlegen (inkl. optionalem Rückflug), Widget platzieren
+# (long-press → Widgets → „Fernweh“ → Config-Dialog: feste Reise pro Widget wählbar),
+# Countdown / Rückflug-Countdown / Count-Up per Screenshot prüfen
+adb shell run-as dev.susertux.fernweh cat shared_prefs/reise_countdown.xml   # Debug: gespeicherte Reisen
 ```
 
 ## Nutzung
@@ -221,7 +234,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
   `canScheduleExactAlarms()`; Neustart der Kette über `BOOT_COMPLETED`
 - **Daten**: Reiseliste als JSON in SharedPreferences (`trips_json` in
   `reise_countdown.xml`, Modell: `Trip(id, name, departureMillis, hasImage,
-  notifyDaysBefore)`); Migration des
+  returnMillis, notifyDaysBefore)`); Migration des
   alten Einzel-Reise-Formats automatisch; Bild je Reise als JPEG (max. 1280 px) im
   internen Speicher (`files/trip_bg_<id>.jpg`); Widget-Bitmap wird auf max. 480 px
   skaliert (Binder-Transaktionslimit)
@@ -282,8 +295,8 @@ v1.6-Vorbereitung — MIT-Lizenz, Datenschutzerklärung, Edge-to-edge, `allowBac
 
 Diese App wurde **mit Unterstützung eines KI-Tools entwickelt** (Mistral Vibe) — Code,
 Doku und Build-Automatisierung wurden KI-gestützt erstellt. Alle KI-Ausgaben wurden
-vom menschlichen Entwickler geprüft, bearbeitet und getestet (Unit-Tests, Lint, Emulator-Läufe
-auf Phone + Tablet, Reproducible-Build-Checks).
+vom menschlichen Entwickler geprüft, bearbeitet und getestet (Unit-Tests, Lint, manuelle Läufe auf
+echtem Gerät (Phone + Tablet), Reproducible-Build-Checks).
 
 ## Datenschutz
 
@@ -307,5 +320,5 @@ die nur FOSS-Lizenzen akzeptieren.)
 
 ---
 
-*Dokumentation zuletzt aktualisiert: 2026-12-10*
-*Letzte Änderungen: **v1.7 released + Reproducible Build verifiziert** (Tag-Clone `a8a56a2` vs. CI-Asset: 52/52 ZIP-Einträge bit-identical; versionName 1.7 / versionCode 11 automatisch aus dem Tag via node-semver — neues Release-Schema „nur main + Tags vX.Y", unstable-Branch gelöscht, Widget ohne blauen Rand) · Zuvor: **v1.6 released + Reproducible Build verifiziert** (Tag-Clone `6ace15b` vs. CI-Asset: 52/52 ZIP-Einträge bit-identical; Demo-Reise „Mallorca 2099" mit Flaggen-Hintergrund, CI baut zusätzlich AAB für Play, 5 Emulator-Screenshots pro Gerät, MIT-Lizenz, Doku public-ready) · Zuvor: **Doku public-ready aufgeräumt** · Zuvor: **v1.5 released + Reproducible Build verifiziert** (Tag-Clone `84192d4` vs. CI-Asset: 51/51 ZIP-Einträge bit-identical; applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore) · Zuvor: **v1.4 released + Reproducible Build verifiziert** (Tag-Clone `472223a` vs. CI-Asset: 50/50 ZIP-Einträge bit-identical; Release-Routine „Tag → CI → repro check → Doku" hier festgehalten) · Zuvor: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
+*Dokumentation zuletzt aktualisiert: 2026-12-11*
+*Letzte Änderungen: **Test-Workflow umgestellt: manueller Widget-Test auf echtem Gerät statt AVD-Emulator (bootet auf Windows-Host nicht zuverlässig); Release-Routine ergänzt um Gerätetest vor jedem Tag; P0-Features (Rückflug, Count-Up, feste Reise pro Widget)** · Zuvor: **v1.7 released + Reproducible Build verifiziert** (Tag-Clone `a8a56a2` vs. CI-Asset: 52/52 ZIP-Einträge bit-identical; versionName 1.7 / versionCode 11 automatisch aus dem Tag via node-semver — neues Release-Schema „nur main + Tags vX.Y", unstable-Branch gelöscht, Widget ohne blauen Rand) · Zuvor: **v1.6 released + Reproducible Build verifiziert** (Tag-Clone `6ace15b` vs. CI-Asset: 52/52 ZIP-Einträge bit-identical; Demo-Reise „Mallorca 2099" mit Flaggen-Hintergrund, CI baut zusätzlich AAB für Play, 5 Emulator-Screenshots pro Gerät, MIT-Lizenz, Doku public-ready) · Zuvor: **Doku public-ready aufgeräumt** · Zuvor: **v1.5 released + Reproducible Build verifiziert** (Tag-Clone `84192d4` vs. CI-Asset: 51/51 ZIP-Einträge bit-identical; applicationId `dev.susertux.fernweh`, targetSdk 37, neues Release-Keystore) · Zuvor: **v1.4 released + Reproducible Build verifiziert** (Tag-Clone `472223a` vs. CI-Asset: 50/50 ZIP-Einträge bit-identical; Release-Routine „Tag → CI → repro check → Doku" hier festgehalten) · Zuvor: **v1.4** — Network-Security-Config (`cleartextTrafficPermitted=false`, APK-Auditor-Finding `no_nsc` behoben; Disposition aller 3 APK-Auditor-Findings in `docs/AUDIT.md` §4) · Zuvor: **Reproducible Build v1.3 verifiziert** (lokaler Build aus Tag-Clone `56d9c40` vs. CI-Release-Asset: 49/49 ZIP-Einträge bit-identical; Worktree-Pitfall `NO_VALID_GIT_FOUND` dokumentiert) · Zuvor: **v1.3** — Abflug-Erinnerung (je Reise konfigurierbar, NotificationChannel, exakter Alarm, POST_NOTIFICATIONS), Widget-Größen-Varianten (klein: nur Tage, ohne Bild; Umschalten via `onAppWidgetOptionsChanged`), Unit-Tests für Countdown-Logik und TripStorage-JSON (`:app:testDebugUnitTest`) · Zuvor: Doku an Repo-Standard angeglichen (Lizenz-Sektion als letzte H2, Footer, AGENTS-Verweis) + Doku-Drift zu den Audit-Fixes behoben (`USE_EXACT_ALARM` entfernt, Widget-Bitmap 480 px, Bild je Reise `trip_bg_<id>.jpg`) · Zuvor: Security-/Code-Audit v1.2, Punkte 1–5 umgesetzt; v1.2 mit pro-Reise-Hintergrundbildern + „Neue Reise"-Formular; Reproducible-Build-Doku + `scripts/compare_apks.ps1`*
