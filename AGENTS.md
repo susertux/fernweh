@@ -72,6 +72,12 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 
 ## Konventionen & Stolperfallen
 
+- **GitHub-Zugriff aus der CLI**: `git` (Fetch/Push/Tags) und `gh` CLI verwenden — lokal als
+  `susertux` eingeloggt (Scopes `repo`, `workflow`). **Nicht** den MCP-Connector
+  `connector_github_app` nutzen: der kann zwar PRs/Check-Runs, aber keine
+  Branch-Protection/Rulesets/Repo-Settings/Workflow-Runs — dafür `gh api` /
+  `gh run list --repo susertux/fernweh ...`. Releases draften: `gh api -X PATCH
+  repos/susertux/fernweh/releases/<id> -F draft=true` (kleines `-F`, sonst bleibt draft=false).
 - **applicationId**: `dev.susertux.fernweh` (umgestellt von `com.example.reisecountdown` —
   neue App-Identität: alte Installation vorher deinstallieren, Widget-/Reise-Daten gehen
   verloren). Kotlin-`package`/`namespace` bleiben bewusst `com.example.reisecountdown`
