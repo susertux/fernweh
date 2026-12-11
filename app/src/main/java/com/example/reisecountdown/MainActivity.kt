@@ -38,6 +38,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var formContainer: LinearLayout
     private lateinit var inputName: EditText
     private lateinit var textDateTime: TextView
+    private lateinit var textReturn: TextView
     private lateinit var previewImage: ImageView
     private lateinit var textStatus: TextView
     private lateinit var btnSave: Button
@@ -45,6 +46,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var tripsEmpty: TextView
 
     private var departureMillis: Long = 0L
+    private var returnMillis: Long = 0L
     private var editingTripId: Long? = null
     private var pendingImageTripId: Long? = null
 
@@ -84,6 +86,7 @@ class MainActivity : ComponentActivity() {
         formContainer = findViewById(R.id.form_container)
         inputName = findViewById(R.id.input_name)
         textDateTime = findViewById(R.id.text_datetime)
+        textReturn = findViewById(R.id.text_return)
         previewImage = findViewById(R.id.preview_image)
         textStatus = findViewById(R.id.text_status)
         btnSave = findViewById(R.id.btn_save)
@@ -98,14 +101,17 @@ class MainActivity : ComponentActivity() {
         ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
         val btnPickDateTime: Button = findViewById(R.id.btn_pick_datetime)
+        val btnPickReturn: Button = findViewById(R.id.btn_pick_return)
         val btnPickImage: Button = findViewById(R.id.btn_pick_image)
         val btnCancel: Button = findViewById(R.id.btn_cancel)
 
         updateDateTimeText()
+        updateReturnText()
         renderTripList()
 
         btnNewTrip.setOnClickListener { startNewTrip() }
         btnPickDateTime.setOnClickListener { showDatePicker() }
+        btnPickReturn.setOnClickListener { showReturnPicker() }
         btnPickImage.setOnClickListener {
             pendingImageTripId = editingTripId
             pickImage.launch("image/*")
@@ -130,7 +136,9 @@ class MainActivity : ComponentActivity() {
         editingTripId = System.currentTimeMillis()
         inputName.setText("")
         departureMillis = 0L
+        returnMillis = 0L
         updateDateTimeText()
+        updateReturnText()
         setNotifySelection(Trip.NOTIFY_OFF)
         btnSave.text = getString(R.string.btn_save)
         showForm()
@@ -140,7 +148,9 @@ class MainActivity : ComponentActivity() {
         editingTripId = trip.id
         inputName.setText(trip.name)
         departureMillis = trip.departureMillis
+        returnMillis = trip.returnMillis
         updateDateTimeText()
+        updateReturnText()
         setNotifySelection(trip.notifyDaysBefore)
         btnSave.text = getString(R.string.btn_update)
         textStatus.text = ""
@@ -167,26 +177,41 @@ class MainActivity : ComponentActivity() {
         editingTripId = null
         inputName.setText("")
         departureMillis = 0L
+        returnMillis = 0L
         updateDateTimeText()
+        updateReturnText()
         previewImage.visibility = View.GONE
     }
 
     private fun showDatePicker() {
+        showDateTimePicker(
+            initial = departureMillis,
+            onPicked = { departureMillis = it; updateDateTimeText() }
+        )
+    }
+
+    private fun showReturnPicker() {
+        showDateTimePicker(
+            initial = returnMillis,
+            onPicked = { returnMillis = it; updateReturnText() }
+        )
+    }
+
+    private fun showDateTimePicker(initial: Long, onPicked: (Long) -> Unit) {
         val cal = Calendar.getInstance()
-        if (departureMillis > 0L) cal.timeInMillis = departureMillis
+        if (initial > 0L) cal.timeInMillis = initial
         DatePickerDialog(
             this,
             { _, year, month, dayOfMonth ->
                 val timeCal = Calendar.getInstance()
-                if (departureMillis > 0L) timeCal.timeInMillis = departureMillis
+                if (initial > 0L) timeCal.timeInMillis = initial
                 TimePickerDialog(
                     this,
                     { _, hour, minute ->
                         val result = Calendar.getInstance()
                         result.set(year, month, dayOfMonth, hour, minute, 0)
                         result.set(Calendar.MILLISECOND, 0)
-                        departureMillis = result.timeInMillis
-                        updateDateTimeText()
+                        onPicked(result.timeInMillis)
                     },
                     timeCal.get(Calendar.HOUR_OF_DAY),
                     timeCal.get(Calendar.MINUTE),
@@ -203,6 +228,12 @@ class MainActivity : ComponentActivity() {
         textDateTime.text =
             if (departureMillis > 0L) dateTimeFormat.format(departureMillis)
             else getString(R.string.no_datetime)
+    }
+
+    private fun updateReturnText() {
+        textReturn.text =
+            if (returnMillis > 0L) dateTimeFormat.format(returnMillis)
+            else getString(R.string.no_return)
     }
 
     private fun saveBackgroundImage(uri: Uri, tripId: Long) {
@@ -260,9 +291,21 @@ class MainActivity : ComponentActivity() {
             textStatus.text = getString(R.string.error_no_datetime)
             return
         }
+        if (returnMillis > 0L && returnMillis <= departureMillis) {
+            textStatus.text = getString(R.string.error_return_before_departure)
+            return
+        }
         val name = inputName.text.toString().trim()
         val hasImage = TripStorage.backgroundFile(this, id).exists()
-        TripStorage.addOrUpdateTrip(this, Trip(id, name, departureMillis, hasImage, selectedNotifyDays()))
+        TripStorage.addOrUpdateTrip(
+            this,
+            Trip(
+                id, name, departureMillis,
+                hasImage = hasImage,
+                returnMillis = returnMillis,
+                notifyDaysBefore = selectedNotifyDays()
+            )
+        )
         afterChange(getString(R.string.saved))
         hideForm()
     }

@@ -41,8 +41,9 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   `app/build.gradle.kts`.
 - Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Windows) bzw.
   `./gradlew :app:testDebugUnitTest` (WSL/Linux) — Countdown-Logik,
-  TripStorage-JSON. Änderungen am Widget-Verhalten zusätzlich manuell auf dem
-  Emulator prüfen (AVD `Pixel8Pro`, siehe README).
+  TripStorage-JSON. Änderungen am Widget-Verhalten zusätzlich manuell auf einem
+  **echten Gerät** per adb prüfen (siehe „Test am echten Gerät" unten) — der
+  AVD-Emulator bootet auf dem Windows-Host in dieser Umgebung nicht zuverlässig.
 - **Release-Schema (vereinfacht, seit Dez 2026):** ein Branch `main`, Releases ausschließlich über Tags.
   - Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
   - Tag `vX.Y-unstable.N` pushen → **Pre-Release** (`prerelease=true`; node-semver erkennt das Präfix).
@@ -54,7 +55,13 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
     kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
     `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
-- **Release-Routine bei jedem Tag `v*`:** Tag pushen → CI-Release-Asset abwarten →
+- **Release-Routine bei jedem Tag `v*`:** vor dem Tag `:app:testDebugUnitTest` grün **und**
+  manueller Widget-Check am echten Gerät — mit der **signierten Release-APK** (`assembleRelease`,
+  Keystore nötig), nie mit der Debug-APK: die Obtainium-Installation ist release-signiert, ein
+  Signatur-Wechsel erzwingt Deinstallation (Reisen/Widget-Daten weg). Debug-APK nur auf einem
+  separaten Testgerät. (adb install, Widget platzieren inkl. Config-Dialog, Countdown/
+  Rückflug/Count-Up per Screenshot prüfen) → Tag pushen →
+  CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
   `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1` (Windows/pwsh)
   bzw. `scripts/compare_apks.sh` (WSL/Linux), erwartet: bit-identical) → Ergebnis in README
@@ -70,8 +77,12 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 - AGP: neueste **stable** laut Google Maven
   (`https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/maven-metadata.xml`)
   — alpha/beta/rc zählen NICHT als stable (Stand Dez. 2026: 9.5.3 stable, 9.6.0 nur alpha08)
-- SDK-Komponenten: `sdkmanager --list_installed` vs. `--list` — platforms (neueste
-  stable, z. B. android-37.2), build-tools, platform-tools, emulator, cmdline-tools
+- SDK-Komponenten: neues **`android` CLI** bevorzugen (`android sdk list [--all] [pattern]`,
+  `android sdk install <pkg>[@<version>]`, `android sdk update`) — `sdkmanager` hängt lokal am
+  Lizenzprompt. Verfügbar vs. installiert: platforms (neueste stable, z. B. android-37.2),
+  build-tools, platform-tools, cmdline-tools. Canary/Beta NICHT nehmen (z. B. platform-tools
+  37.0.4 ist canary → stable 37.0.3). Manuell entpackte Pakete ohne `package.xml` erkennt
+  das CLI nicht — Pakete immer über `android sdk install` einspielen.
 - Dependencies gegen die jeweilige `maven-metadata.xml` (dl.google.com bzw. repo1.maven.org):
   androidx.core:core-ktx, androidx.activity:activity-ktx, org.json (testOnly), junit
 - Nie pre-releases (alpha/beta/rc) pinnen.
@@ -93,6 +104,11 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
   verloren). Kotlin-`package`/`namespace` bleiben bewusst `com.example.reisecountdown`
   (unabhängig von der applicationId; ProGuard-Keep-Regeln gelten weiter). Custom-Action-
   Strings und die signature-Permission heißen `dev.susertux.fernweh.*`.
+- **Obtainium**: Die App landet auf dem Gerät über Obtainium aus den GitHub Releases
+  (stable = latest release; `vX.Y-unstable.N`-Tags als pre-release). Release-APKs **immer mit dem
+  gleichen Keystore** signieren (keystore/ + keystore.properties extern sichern!) — anderer Keystore
+  heißt Deinstallation mit Datenverlust. `versionCode` steigt automatisch pro Tag (Tag-Schema oben),
+  sonst erkennt Obtainium kein Update.
 - **Widget-Rendering nur mit RemoteViews-kompatiblen Views** (FrameLayout,
   LinearLayout, TextView, ImageView — keine Custom Views, kein RecyclerView).
 - **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
@@ -123,31 +139,30 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 |---|---|
 | `.../CountdownWidgetProvider.kt` | AppWidgetProvider: RemoteViews befüllen, Countdown berechnen |
 | `.../WidgetScheduler.kt` | AlarmManager-Kette (30 s), BOOT_COMPLETED-Handling |
-| `.../TripStorage.kt` | Reiseliste (JSON in SharedPreferences, `getNextTrip()`) + Bild-Datei |
-| `.../MainActivity.kt` | Reiseliste (anlegen/bearbeiten/löschen) + Bild-Auswahl |
+| `.../TripStorage.kt` | Reiseliste (JSON in SharedPreferences, `getNextTrip()`/`pickTripForWidget()`) + Bild-Datei + Widget-Zuordnung |
+| `.../MainActivity.kt` | Reiseliste (anlegen/bearbeiten/löschen, Abflug + optionaler Rückflug) + Bild-Auswahl |
+| `.../WidgetConfigActivity.kt` | Config-Dialog beim Widget-Platzieren: feste Reise pro Widget-ID |
 | `app/src/main/res/layout/widget_countdown.xml` | Widget-Layout (ImageView-Hintergrund + Scrim + Texte) |
 | `app/src/main/res/xml/widget_info.xml` | AppWidget-Provider-Metadaten |
 | `app/src/main/AndroidManifest.xml` | Permissions, Activity, Receiver |
 
-## Emulator-Workflow (bekannt funktionierend)
+## Test am echten Gerät (adb) — Standard seit Dez 2026
+
+Der AVD-Emulator auf dem Windows-Host bootet in dieser Umgebung nicht zuverlässig
+(WHPX-Boot hängt, RAM unter der AVD-Empfehlung) — alle manuellen Widget-Tests laufen
+daher auf einem **echten Gerät** (USB-Debugging oder WLAN-adb, von Windows und WSL
+aus per `adb` erreichbar):
 
 ```powershell
-# Windows (PowerShell)
-& "$env:USERPROFILE\.gradle\wrapper\dists\gradle-9.9.4-bin\*\gradle-9.9.4\bin\gradle.bat" --stop  # Daemon stoppen vor Verzeichnis-Moves
-emulator -list-avds                       # u. a. Pixel8Pro, ReisePixel
-emulator -avd Pixel8Pro -no-boot-anim -gpu swiftshader_indirect
-adb wait-for-device
+# Windows (PowerShell) bzw. WSL/Linux
+adb devices                                                    # echtes Gerät muss gelistet sein
+adb install -r app\build\outputs\apk\debug\app-debug.apk       # WSL: app/build/...
 ```
 
-```bash
-# WSL/Linux — Emulator läuft auf dem Windows-Host, ist von WSL aus per adb erreichbar
-./gradlew --stop                          # Daemon stoppen vor Verzeichnis-Moves
-emulator -list-avds                       # u. a. Pixel8Pro, ReisePixel (Windows-Emulator via adb sichtbar)
-adb wait-for-device
-```
-
-In beiden Umgebungen: Widget per UI platzieren (Homescreen long-press → Widgets →
-Suche „Fernweh“ → Vorschau ziehen). Debug-Daten (Demo-Reise) via
+Ablauf: App öffnen, Reise(n) anlegen (inkl. optionalem Rückflug), Widget platzieren
+(Homescreen long-press → Widgets → „Fernweh“ → Vorschau ziehen; dabei Config-Dialog:
+welche Reise dieses Widget fest zeigen soll), Countdown / „Vor Ort“-Rückflug-Countdown /
+Count-Up nach Abflug per Screenshot prüfen. Debug-Daten (Demo-Reise) via
 `adb shell run-as dev.susertux.fernweh ...`.
 
 Hinweis: `adb shell run-as <pkg> sh -c '...'` läuft mit cwd `/` — immer absolute
