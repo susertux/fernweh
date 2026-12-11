@@ -42,9 +42,10 @@ object TripStorage {
 
     /**
      * Demo-Reise, die beim ersten Start automatisch angelegt wird:
-     * Mallorca 2099, Abflug 01.05.2099 07:00 Uhr (lokal), Erinnerung 3 Tage
-     * vorher, Hintergrundbild = Mallorca-Flagge (Public Domain, aus den
-     * App-Ressourcen `res/raw/demo_mallorca.jpg` kopiert).
+     * Mallorca 2099, Abflug 01.05.2099 07:00 Uhr (lokal), Rückflug
+     * 08.05.2099 18:00 Uhr, Erinnerung 3 Tage vorher, Hintergrundbild =
+     * Mallorca-Flagge (Public Domain, aus den App-Ressourcen
+     * `res/raw/demo_mallorca.jpg` kopiert).
      */
     const val DEMO_TRIP_ID = 1L
 
@@ -57,7 +58,16 @@ object TripStorage {
             set(2099, Calendar.MAY, 1, 7, 0, 0)
             set(Calendar.MILLISECOND, 0)
         }.timeInMillis
-        val demo = Trip(DEMO_TRIP_ID, "Mallorca 2099", departure, hasImage = true, notifyDaysBefore = 3)
+        val returnTrip = Calendar.getInstance().apply {
+            set(2099, Calendar.MAY, 8, 18, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val demo = Trip(
+            DEMO_TRIP_ID, "Mallorca 2099", departure,
+            hasImage = true,
+            returnMillis = returnTrip,
+            notifyDaysBefore = 3
+        )
         val target = backgroundFile(context, DEMO_TRIP_ID)
         if (!target.exists()) {
             context.resources.openRawResource(R.raw.demo_mallorca).use { input ->

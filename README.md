@@ -85,7 +85,7 @@ Screenshots oben in der Bildreihe (Phone, Android 17, echtes Gerät; ältere Sho
 `assets/store/screenshots/phone/` und `.../tablet/`.
 
 **Demo-Reise:** Direkt nach der Installation ist „Mallorca 2099" angelegt
-(Abflug 01.05.2099, 07:00 Uhr; Erinnerung 3 Tage vorher; Hintergrund = Mallorca-Flagge).
+(Abflug 01.05.2099, 07:00 Uhr; Rückflug 08.05.2099, 18:00 Uhr; Erinnerung 3 Tage vorher; Hintergrund = Mallorca-Flagge).
 Einfach löschen oder bearbeiten — sie wird nur einmalig angelegt.
 
 ## Voraussetzungen
