@@ -43,6 +43,11 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
   Obtainium öffnet sich direkt „App hinzufügen", sonst landet man bei „Obtainium installieren") fügt dieses
   Repo in Obtainium hinzu — neue Releases werden automatisch erkannt und installiert. Direkter Deep-Link
   zum Kopieren: `obtainium://add/https://github.com/susertux/fernweh`
+- **Updates über Obtainium nur mit demselben Signatur-Keystore** (Keystore extern sichern — ohne ihn
+  sind keine signierten Updates möglich): Wechselt die Signatur, muss die App deinstalliert werden und
+  Reisen/Widget gehen verloren. `versionCode` steigt automatisch mit jedem Tag (Release-Schema unten),
+  sonst meldet Obtainium kein Update. **Nie eine Debug-APK über die Obtainium-Installation spielen** —
+  andere Signatur, `adb install -r` schlägt fehl bzw. erzwingt Deinstallation (Datenverlust).
 - **Wichtig seit v1.5**: applicationId-Wechsel auf `dev.susertux.fernweh` — vor dem Update die alte
   Version deinstallieren (`adb uninstall com.example.reisecountdown`), danach Widget neu platzieren
   und Reisen neu eintragen (Daten gehen verloren).
@@ -101,7 +106,9 @@ Einfach löschen oder bearbeiten — sie wird nur einmalig angelegt.
 # APK liegt dann hier:
 app\build\outputs\apk\debug\app-debug.apk
 
-# Auf Gerät installieren (per adb verbundenes echtes Gerät, siehe „Test am echten Gerät“)
+# Auf Gerät installieren (per adb verbundenes echtes Gerät, siehe „Test am echten Gerät“) —
+# Debug-APK nur auf einem separaten Testgerät; auf dem Obtainium-Gerät nur signierte Release-APKs
+# (gleiche Signatur wie die installierte Version, sonst Datenverlust)
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
@@ -166,7 +173,8 @@ byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind signier
 Updates über die Release-Assets uneingeschränkt möglich.
 
 **Release-Routine (bei jedem Tag `v*`):** vor dem Tag Unit-Tests (`:app:testDebugUnitTest`)
-grün **und** manueller Widget-Check am echten Gerät (s. „Test am echten Gerät“) →
+grün **und** manueller Widget-Check am echten Gerät mit der **signierten Release-APK**
+(s. „Test am echten Gerät“ — nie Debug-APK über die Obtainium-Installation) →
 Tag pushen → CI-Release-Asset warten →
 lokalen Build aus Tag-Clone mit `scripts/compare_apks.ps1` (Windows/pwsh) bzw.
 `scripts/compare_apks.sh` (WSL/Linux) gegen das Asset prüfen
@@ -202,7 +210,7 @@ bootet hier nicht zuverlässig (WHPX-Boot hängt) und wird deshalb nicht mehr ve
 
 ```powershell
 adb devices                                            # echtes Gerät muss gelistet sein
-adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb install -r app\build\outputs\apk\release\app-release.apk   # signiert, gleicher Keystore wie Obtainium-Installation
 # App öffnen, Reise(n) anlegen (inkl. optionalem Rückflug), Widget platzieren
 # (long-press → Widgets → „Fernweh“ → Config-Dialog: feste Reise pro Widget wählbar),
 # Countdown / Rückflug-Countdown / Count-Up per Screenshot prüfen

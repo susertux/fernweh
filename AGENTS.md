@@ -56,8 +56,11 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
     kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
     `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
 - **Release-Routine bei jedem Tag `v*`:** vor dem Tag `:app:testDebugUnitTest` grün **und**
-  manueller Widget-Check am echten Gerät (adb: Debug-APK installieren, Widget platzieren inkl.
-  Config-Dialog, Countdown/Rückflug/Count-Up per Screenshot prüfen) → Tag pushen →
+  manueller Widget-Check am echten Gerät — mit der **signierten Release-APK** (`assembleRelease`,
+  Keystore nötig), nie mit der Debug-APK: die Obtainium-Installation ist release-signiert, ein
+  Signatur-Wechsel erzwingt Deinstallation (Reisen/Widget-Daten weg). Debug-APK nur auf einem
+  separaten Testgerät. (adb install, Widget platzieren inkl. Config-Dialog, Countdown/
+  Rückflug/Count-Up per Screenshot prüfen) → Tag pushen →
   CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
   `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1` (Windows/pwsh)
@@ -101,6 +104,11 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
   verloren). Kotlin-`package`/`namespace` bleiben bewusst `com.example.reisecountdown`
   (unabhängig von der applicationId; ProGuard-Keep-Regeln gelten weiter). Custom-Action-
   Strings und die signature-Permission heißen `dev.susertux.fernweh.*`.
+- **Obtainium**: Die App landet auf dem Gerät über Obtainium aus den GitHub Releases
+  (stable = latest release; `vX.Y-unstable.N`-Tags als pre-release). Release-APKs **immer mit dem
+  gleichen Keystore** signieren (keystore/ + keystore.properties extern sichern!) — anderer Keystore
+  heißt Deinstallation mit Datenverlust. `versionCode` steigt automatisch pro Tag (Tag-Schema oben),
+  sonst erkennt Obtainium kein Update.
 - **Widget-Rendering nur mit RemoteViews-kompatiblen Views** (FrameLayout,
   LinearLayout, TextView, ImageView — keine Custom Views, kein RecyclerView).
 - **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
