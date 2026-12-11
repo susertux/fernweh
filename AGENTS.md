@@ -50,7 +50,7 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   - `versionName`/`versionCode` werden **nicht mehr manuell gepflegt**: `release.yml` liest den Tag
     mit node-semver, setzt `versionName = X.Y[-unstable.N]` und `versionCode = Anzahl v*-Tags + 1`
     (Ruleset schützt `v*`-Tags vor Löschen → automatisch monoton; Historie: v1.1=2 … v1.6=7,
-    v1.7-unstable.1–3 = 8–10, nächster Tag z. B. `v1.7` = vc 11) und übergibt beides per
+    v1.7-unstable.1–3 = 8–10, `v1.7` = 11, `v1.8-unstable.1` = 12, `v1.8` = 13) und übergibt beides per
     `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle.
   - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
     kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
