@@ -13,10 +13,17 @@ fehl).
 ## Wichtige Build-/Test-Kommandos
 
 ```powershell
-# Projektroot ist dieses Verzeichnis (Fernweh/)
+# Windows (PowerShell), Projektroot ist dieses Verzeichnis (Fernweh/)
 .\gradlew.bat :app:assembleDebug                 # baut app/build/outputs/apk/debug/app-debug.apk
 .\gradlew.bat :app:assembleRelease               # signiertes Release-APK zum Teilen (Keystore nötig, s. u.)
 adb install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+```bash
+# WSL/Linux, Projektroot ist dieses Verzeichnis (~/fernweh)
+./gradlew :app:assembleDebug                   # baut app/build/outputs/apk/debug/app-debug.apk
+./gradlew :app:assembleRelease                 # signiertes Release-APK zum Teilen (Keystore nötig, s. u.)
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK direkt weitergeben).
@@ -32,8 +39,9 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - Version-Pins nicht „einfach so" ändern: AGP in `build.gradle.kts` (9.5.3),
   `compileSdk = 37` + `compileSdkMinor = 2` + `buildToolsVersion = "37.0.0"` in
   `app/build.gradle.kts`.
-- Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Countdown-Logik,
-  TripStorage-JSON). Änderungen am Widget-Verhalten zusätzlich manuell auf dem
+- Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Windows) bzw.
+  `./gradlew :app:testDebugUnitTest` (WSL/Linux) — Countdown-Logik,
+  TripStorage-JSON. Änderungen am Widget-Verhalten zusätzlich manuell auf dem
   Emulator prüfen (AVD `Pixel8Pro`, siehe README).
 - **Release-Schema (vereinfacht, seit Dez 2026):** ein Branch `main`, Releases ausschließlich über Tags.
   - Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
@@ -48,8 +56,9 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
     `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
 - **Release-Routine bei jedem Tag `v*`:** Tag pushen → CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
-  `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1`,
-  erwartet: bit-identical) → Ergebnis in README „Reproducible Build" dokumentieren
+  `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1` (Windows/pwsh)
+  bzw. `scripts/compare_apks.sh` (WSL/Linux), erwartet: bit-identical) → Ergebnis in README
+  „Reproducible Build" dokumentieren
   (Verifiziert-Liste + Footer).
 
 ## Umgebungs-Check (regelmäßig durchführen, nur stable)
@@ -67,6 +76,7 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
   androidx.core:core-ktx, androidx.activity:activity-ktx, org.json (testOnly), junit
 - Nie pre-releases (alpha/beta/rc) pinnen.
 - Nach jedem Pin-Wechsel verifizieren: `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`
+  (Windows) bzw. `./gradlew :app:assembleDebug :app:testDebugUnitTest` (WSL/Linux)
   (Tests müssen grün sein) und APK per `aapt dump badging` prüfen (minSdk/targetSdk/versionName).
 - Ergebnis als kurze Tabelle (Komponente / lokal / neueste stable / Status) berichten.
 
@@ -122,13 +132,23 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 ## Emulator-Workflow (bekannt funktionierend)
 
 ```powershell
+# Windows (PowerShell)
 & "$env:USERPROFILE\.gradle\wrapper\dists\gradle-9.9.4-bin\*\gradle-9.9.4\bin\gradle.bat" --stop  # Daemon stoppen vor Verzeichnis-Moves
 emulator -list-avds                       # u. a. Pixel8Pro, ReisePixel
 emulator -avd Pixel8Pro -no-boot-anim -gpu swiftshader_indirect
 adb wait-for-device
-# Widget per UI: Homescreen long-press → Widgets → Suche „Fernweh“ → Vorschau ziehen
-# Debug-Daten (Demo-Reise) via: adb shell run-as dev.susertux.fernweh ...
 ```
+
+```bash
+# WSL/Linux — Emulator läuft auf dem Windows-Host, ist von WSL aus per adb erreichbar
+./gradlew --stop                          # Daemon stoppen vor Verzeichnis-Moves
+emulator -list-avds                       # u. a. Pixel8Pro, ReisePixel (Windows-Emulator via adb sichtbar)
+adb wait-for-device
+```
+
+In beiden Umgebungen: Widget per UI platzieren (Homescreen long-press → Widgets →
+Suche „Fernweh“ → Vorschau ziehen). Debug-Daten (Demo-Reise) via
+`adb shell run-as dev.susertux.fernweh ...`.
 
 Hinweis: `adb shell run-as <pkg> sh -c '...'` läuft mit cwd `/` — immer absolute
 Pfade unter `/data/user/0/dev.susertux.fernweh/` verwenden.
