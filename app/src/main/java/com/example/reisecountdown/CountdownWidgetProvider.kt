@@ -147,8 +147,8 @@ class CountdownWidgetProvider : AppWidgetProvider() {
 
             // Abgerundete Ecken ab API 31 (Outline kommt vom Hintergrund-Drawable).
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2) {
-                views.setInt(R.id.widget_root, "setClipToOutline", 1)
-                views.setInt(R.id.widget_bg, "setClipToOutline", 1)
+                views.setBoolean(R.id.widget_root, "setClipToOutline", true)
+                views.setBoolean(R.id.widget_bg, "setClipToOutline", true)
             }
 
             if (departure <= 0L) {

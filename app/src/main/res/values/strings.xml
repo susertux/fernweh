@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Fernweh</string>
+    <string name="widget_label_countdown">Fernweh</string>
+    <string name="widget_desc_countdown">Countdown zur nächsten Reise</string>
+    <string name="widget_label_list">Fernweh – Liste</string>
+    <string name="widget_desc_list">Alle Reisen als Liste</string>
 
     <string name="hint_trip_name">Reiseziel (z. B. „Mallorca 2027“)</string>
     <string name="trip_list_item">%1$s\n%2$s</string>

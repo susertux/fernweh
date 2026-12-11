@@ -23,6 +23,28 @@ class TripListWidgetProvider : AppWidgetProvider() {
         updateAll(context, appWidgetIds)
     }
 
+    override fun onEnabled(context: Context) {
+        // Auch ohne Countdown-Widget tickern, damit die Liste aktuell bleibt.
+        WidgetScheduler.scheduleNext(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        val manager = AppWidgetManager.getInstance(context.applicationContext)
+        val otherIds = manager.getAppWidgetIds(
+            ComponentName(context.applicationContext, CountdownWidgetProvider::class.java)
+        )
+        if (otherIds.isEmpty()) WidgetScheduler.cancel(context)
+    }
+
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+            updateAll(context)
+            WidgetScheduler.scheduleNext(context)
+            return
+        }
+        super.onReceive(context, intent)
+    }
+
     companion object {
         fun updateAll(context: Context, appWidgetIds: IntArray? = null) {
             val appContext = context.applicationContext
