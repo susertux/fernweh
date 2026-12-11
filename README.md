@@ -162,7 +162,8 @@ byte-weise; das Zertifikat ist identisch (gleicher Keystore), daher sind signier
 Updates über die Release-Assets uneingeschränkt möglich.
 
 **Release-Routine (bei jedem Tag `v*`):** Tag pushen → CI-Release-Asset warten →
-lokalen Build aus Tag-Clone mit `scripts/compare_apks.ps1` gegen das Asset prüfen
+lokalen Build aus Tag-Clone mit `scripts/compare_apks.ps1` (Windows/pwsh) bzw.
+`scripts/compare_apks.sh` (WSL/Linux) gegen das Asset prüfen
 → Ergebnis hier dokumentieren.
 
 **Voraussetzung:** immer aus einem **echten Git-Clone/Checkout** des getagten
@@ -183,7 +184,8 @@ pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp
 # -> "inhalte bit-identical -> REPRODUZIERBAR" (Exit-Code 0)
 ```
 
-`scripts/compare_apks.ps1` vergleicht zwei APKs pro ZIP-Eintrag (Name + SHA-256);
+`scripts/compare_apks.ps1` (Windows) bzw. `scripts/compare_apks.sh` (WSL/Linux,
+`unzip` + `sha256sum`) vergleichen zwei APKs pro ZIP-Eintrag (Name + SHA-256);
 der Signing-Block ist kein ZIP-Eintrag und wird bewusst ausgenommen.
 
 ### Emulator (Beispiel Pixel 8 Pro)
@@ -252,7 +254,8 @@ Fernweh/
 │           └── TripStorage.kt                # SharedPreferences + Bild-Datei
 ├── docs/AUDIT.md                   # Security-Audit + Disposition
 ├── docs/privacy.md                 # Datenschutzerklärung
-├── scripts/compare_apks.ps1        # Reproducible-Build-Vergleich
+├── scripts/compare_apks.ps1        # Reproducible-Build-Vergleich (Windows/pwsh)
+├── scripts/compare_apks.sh         # … (WSL/Linux)
 ├── CHANGELOG.md / LICENSE (MIT) / SECURITY.md / CONTRIBUTING.md
 ```
 
