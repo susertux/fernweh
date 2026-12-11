@@ -44,8 +44,8 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
     v1.7-unstable.1–3 = 8–10, nächster Tag z. B. `v1.7` = vc 11) und übergibt beides per
     `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle.
   - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
-    kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der alte `unstable`-Branch
-    existiert noch auf GitHub, wird aber nicht mehr benutzt (keine Workflow-Trigger mehr darauf).
+    kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
+    `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
 - **Release-Routine bei jedem Tag `v*`:** Tag pushen → CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
   `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1`,
