@@ -49,6 +49,12 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         WidgetScheduler.cancel(context)
     }
 
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        for (id in appWidgetIds) {
+            TripStorage.clearWidgetTrip(context, id)
+        }
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             ACTION_TICK -> {
@@ -113,11 +119,16 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_countdown)
 
-            val trip = TripStorage.getNextTrip(context)
+            val now = System.currentTimeMillis()
+            // Fest zugeordnete Reise dieses Widgets, sonst die nächste anstehende.
+            val trip = TripStorage.pickTripForWidget(
+                TripStorage.getTrips(context),
+                TripStorage.getWidgetTripId(context, appWidgetId),
+                now
+            )
             val name = trip?.name?.ifBlank { context.getString(R.string.default_trip) }
                 ?: context.getString(R.string.default_trip)
             val departure = trip?.departureMillis ?: 0L
-            val now = System.currentTimeMillis()
 
             // Kleine Widgets zeigen nur den Countdown (Tage), ohne Bild.
             val compact = isCompact(manager.getAppWidgetOptions(appWidgetId))
@@ -127,30 +138,58 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_trip_name, context.getString(R.string.widget_no_trip))
                 views.setTextViewText(R.id.widget_countdown, context.getString(R.string.widget_tap_to_setup))
                 views.setTextViewText(R.id.widget_date, "")
-            } else if (departure <= now) {
-                views.setTextViewText(R.id.widget_trip_name, name)
-                views.setTextViewText(R.id.widget_countdown, context.getString(R.string.widget_go))
-                views.setTextViewText(
-                    R.id.widget_date,
-                    context.getString(R.string.widget_departure, formatDateTime(departure))
-                )
             } else {
-                val remaining = Countdown.remaining(departure, now)
-                val daysText = context.resources.getQuantityString(
-                    R.plurals.days, remaining.days.toInt(), remaining.days
-                )
-                views.setTextViewText(R.id.widget_trip_name, name)
-                views.setTextViewText(
-                    R.id.widget_countdown,
-                    if (compact) context.getString(R.string.widget_countdown_days_format, daysText)
-                    else context.getString(
-                        R.string.widget_countdown_format, daysText, remaining.hours, remaining.minutes
-                    )
-                )
-                views.setTextViewText(
-                    R.id.widget_date,
-                    context.getString(R.string.widget_departure, formatDateTime(departure))
-                )
+                // Optionaler Rückflug: vor Ort Countdown bis Rückflug, danach Count-Up.
+                val returnTrip = trip?.returnMillis?.takeIf { it > departure }
+                when {
+                    now < departure -> {
+                        views.setTextViewText(R.id.widget_trip_name, name)
+                        views.setTextViewText(
+                            R.id.widget_countdown,
+                            countdownText(context, Countdown.remaining(departure, now), compact)
+                        )
+                        views.setTextViewText(
+                            R.id.widget_date,
+                            context.getString(R.string.widget_departure, formatDateTime(departure))
+                        )
+                    }
+                    returnTrip != null && now < returnTrip -> {
+                        views.setTextViewText(R.id.widget_trip_name, name)
+                        views.setTextViewText(
+                            R.id.widget_countdown,
+                            countdownText(context, Countdown.remaining(returnTrip, now), compact)
+                        )
+                        views.setTextViewText(
+                            R.id.widget_date,
+                            context.getString(R.string.widget_return, formatDateTime(returnTrip))
+                        )
+                    }
+                    else -> {
+                        // Reise läuft (bzw. ist vorbei): Count-Up seit Abflug/Rückflug.
+                        val start = returnTrip ?: departure
+                        val since = Countdown.remaining(now, start)
+                        val dateLabel = if (returnTrip != null) R.string.widget_return
+                            else R.string.widget_departure
+                        val sinceLabel = if (returnTrip != null) R.string.widget_since_back
+                            else R.string.widget_since_trip
+                        views.setTextViewText(R.id.widget_trip_name, name)
+                        if (since.days < 1L) {
+                            views.setTextViewText(R.id.widget_countdown, context.getString(R.string.widget_go))
+                        } else {
+                            val sinceText = context.resources.getQuantityString(
+                                R.plurals.days_since, since.days.toInt(), since.days
+                            )
+                            views.setTextViewText(
+                                R.id.widget_countdown,
+                                context.getString(sinceLabel, sinceText)
+                            )
+                        }
+                        views.setTextViewText(
+                            R.id.widget_date,
+                            context.getString(dateLabel, formatDateTime(start))
+                        )
+                    }
+                }
             }
 
             val imageFile = trip?.takeIf { it.hasImage }?.let { TripStorage.backgroundFile(context, it.id) }
@@ -175,6 +214,24 @@ class CountdownWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
 
             manager.updateAppWidget(appWidgetId, views)
+        }
+
+        private fun countdownText(
+            context: Context,
+            remaining: Countdown.Remaining,
+            compact: Boolean
+        ): String {
+            val daysText = context.resources.getQuantityString(
+                R.plurals.days, remaining.days.toInt(), remaining.days
+            )
+            return if (compact) {
+                context.getString(R.string.widget_countdown_days_format, daysText)
+            } else {
+                context.getString(
+                    R.string.widget_countdown_format,
+                    daysText, remaining.hours, remaining.minutes
+                )
+            }
         }
 
         private fun formatDateTime(millis: Long): String =

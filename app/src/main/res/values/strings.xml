@@ -6,6 +6,9 @@
     <string name="trip_list_item">%1$s\n%2$s</string>
     <string name="btn_new_trip">+ Neue Reise</string>
     <string name="btn_pick_datetime">Abflugdatum &amp; -uhrzeit wählen</string>
+    <string name="btn_pick_return">Rückflugdatum &amp; -uhrzeit wählen (optional)</string>
+    <string name="no_return">Kein Rückflug hinterlegt</string>
+    <string name="error_return_before_departure">Rückflug muss nach dem Abflug liegen</string>
     <string name="btn_pick_image">Hintergrundbild wählen</string>
     <string name="btn_save">Speichern</string>
     <string name="btn_update">Aktualisieren</string>
@@ -36,6 +39,13 @@
     <string name="widget_tap_to_setup">In der App einrichten</string>
     <string name="widget_go">Los geht\'s!</string>
     <string name="widget_departure">Abflug: %1$s</string>
+    <string name="widget_return">Rückflug: %1$s</string>
+    <string name="widget_since_trip">Seit %1$s unterwegs</string>
+    <string name="widget_since_back">Seit %1$s zurück</string>
+    <string name="widget_config_title">Widget einrichten</string>
+    <string name="widget_config_choose">Welche Reise soll dieses Widget zeigen?</string>
+    <string name="widget_config_auto">Automatisch: nächste anstehende Reise</string>
+    <string name="btn_apply">Übernehmen</string>
     <string name="widget_countdown_format">Noch %1$s · %2$02d:%3$02d</string>
     <string name="widget_countdown_days_format">Noch %1$s</string>
     <string name="widget_bg_desc">Hintergrundbild des Reiseziels</string>
@@ -47,5 +57,9 @@
     <plurals name="days">
         <item quantity="one">%d Tag</item>
         <item quantity="other">%d Tage</item>
+    </plurals>
+    <plurals name="days_since">
+        <item quantity="one">seit %d Tag</item>
+        <item quantity="other">seit %d Tagen</item>
     </plurals>
 </resources>

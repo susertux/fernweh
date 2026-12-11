@@ -14,6 +14,8 @@ data class Trip(
     val name: String,
     val departureMillis: Long,
     val hasImage: Boolean = false,
+    /** Optionaler Rückflug (Millisekunden); 0 = nicht gesetzt. */
+    val returnMillis: Long = 0L,
     /** Erinnerung: Tage vor Abflug ([NOTIFY_OFF] = aus, 0 = am Abflugtag). */
     val notifyDaysBefore: Int = Trip.NOTIFY_OFF
 ) {
@@ -116,6 +118,7 @@ object TripStorage {
                     .put("name", t.name)
                     .put("departure_millis", t.departureMillis)
                     .put("has_image", t.hasImage)
+                    .put("return_millis", t.returnMillis)
                     .put("notify_days_before", t.notifyDaysBefore)
             )
         }
@@ -132,6 +135,7 @@ object TripStorage {
                 o.getString("name"),
                 o.getLong("departure_millis"),
                 o.optBoolean("has_image", false),
+                o.optLong("return_millis", 0L),
                 o.optInt("notify_days_before", Trip.NOTIFY_OFF)
             )
         }
@@ -147,6 +151,47 @@ object TripStorage {
     fun deleteTrip(context: Context, id: Long) {
         saveTrips(context, getTrips(context).filterNot { it.id == id })
         backgroundFile(context, id).delete()
+        clearWidgetMappingsForTrip(context, id)
+    }
+
+    // --- Widget-Zuordnung: welche Reise ein bestimmtes Widget zeigt -----------
+
+    private const val WIDGET_PREFS = "widget_settings"
+
+    private fun widgetPrefs(context: Context) =
+        context.getSharedPreferences(WIDGET_PREFS, Context.MODE_PRIVATE)
+
+    /** Merkt, welche Reise ein Widget fest anzeigen soll (0 = automatisch die nächste). */
+    fun setWidgetTrip(context: Context, widgetId: Int, tripId: Long) {
+        widgetPrefs(context).edit { putLong("trip_$widgetId", tripId) }
+    }
+
+    /** 0, wenn das Widget automatisch die nächste Reise zeigt. */
+    fun getWidgetTripId(context: Context, widgetId: Int): Long =
+        widgetPrefs(context).getLong("trip_$widgetId", 0L)
+
+    fun clearWidgetTrip(context: Context, widgetId: Int) {
+        widgetPrefs(context).edit { remove("trip_$widgetId") }
+    }
+
+    /** Entfernt alle Widget-Zuordnungen auf eine gelöschte Reise. */
+    fun clearWidgetMappingsForTrip(context: Context, tripId: Long) {
+        val p = widgetPrefs(context)
+        val keys = p.all.filter { it.value == tripId }.keys
+        if (keys.isNotEmpty()) {
+            p.edit { keys.forEach { remove(it) } }
+        }
+    }
+
+    /**
+     * Reise für ein Widget: die fest zugeordnete, falls sie noch existiert,
+     * sonst die nächste anstehende (reine Logik, testbar ohne Android-Laufzeit).
+     */
+    internal fun pickTripForWidget(trips: List<Trip>, preferredId: Long, now: Long): Trip? {
+        if (preferredId != 0L) {
+            trips.firstOrNull { it.id == preferredId }?.let { return it }
+        }
+        return pickNextTrip(trips, now)
     }
 
     /**

@@ -28,6 +28,18 @@ class CountdownTest {
     }
 
     @Test
+    fun `vertauschte Argumente ergeben Count-Up seit einem Zeitpunkt`() {
+        // Count-Up: vergangene Zeit seit Abflug = remaining(now, abflug)
+        val departure = 1_700_000_000_000L
+        val now = departure + TimeUnit.DAYS.toMillis(3) +
+            TimeUnit.HOURS.toMillis(4) + TimeUnit.MINUTES.toMillis(9)
+        val r = Countdown.remaining(now, departure)
+        assertEquals(3L, r.days)
+        assertEquals(4L, r.hours)
+        assertEquals(9L, r.minutes)
+    }
+
+    @Test
     fun `rundet Minuten ab`() {
         val now = 0L
         // 1 Tag, 0 h, 0 min plus 30 Sekunden -> 1 Tag, 0 h, 0 min
