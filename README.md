@@ -138,7 +138,7 @@ Ein Branch (`main`), **eine App**. Releases entstehen ausschließlich durch Tags
 - **GitHub-Repo-Einstellungen**: `main` per Branch-Protection geschützt (PR-Pflicht, Status-Check
   `CI / build` aus `.github/workflows/ci.yml` muss grün sein, kein Force-Push/Löschen); Ruleset
   „Protect release tags v*" sperrt Löschen/Umbenennen von `v*`-Tags; Default-Branch ist `main`.
-  Der ehemalige `unstable`-Branch wird nicht mehr benutzt (keine Workflow-Trigger mehr darauf).
+  Der ehemalige `unstable`-Branch wurde gelöscht — Releases laufen nur noch über Tags auf `main`.
 
 ### Reproducible Build
 
