@@ -9,7 +9,9 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.Build
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.io.File
@@ -63,6 +65,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                     ComponentName(context, CountdownWidgetProvider::class.java)
                 )
                 updateWidgets(context, ids)
+                TripListWidgetProvider.updateAll(context)
                 if (ids.isNotEmpty()) {
                     WidgetScheduler.scheduleNext(context)
                 }
@@ -131,8 +134,22 @@ class CountdownWidgetProvider : AppWidgetProvider() {
             val departure = trip?.departureMillis ?: 0L
 
             // Kleine Widgets zeigen nur den Countdown (Tage), ohne Bild.
-            val compact = isCompact(manager.getAppWidgetOptions(appWidgetId))
+            val options = manager.getAppWidgetOptions(appWidgetId)
+            val compact = isCompact(options)
             applyCompactVisibility(views, compact)
+
+            // Flache Widgets bekommen kleinere Schrift.
+            val maxHeightDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) ?: 0
+            val small = maxHeightDp in 1..139
+            views.setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_SP, if (small) 20f else 28f)
+            views.setTextViewTextSize(R.id.widget_trip_name, TypedValue.COMPLEX_UNIT_SP, if (small) 13f else 15f)
+            views.setTextViewTextSize(R.id.widget_date, TypedValue.COMPLEX_UNIT_SP, if (small) 11f else 12f)
+
+            // Abgerundete Ecken ab API 31 (Outline kommt vom Hintergrund-Drawable).
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2) {
+                views.setInt(R.id.widget_root, "setClipToOutline", 1)
+                views.setInt(R.id.widget_bg, "setClipToOutline", 1)
+            }
 
             if (departure <= 0L) {
                 views.setTextViewText(R.id.widget_trip_name, context.getString(R.string.widget_no_trip))
@@ -212,6 +229,15 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+            // Tap auf den Reiseziel-Namen öffnet direkt die Bearbeitung dieser Reise.
+            val editTrip = PendingIntent.getActivity(
+                context,
+                1,
+                Intent(context, MainActivity::class.java)
+                    .putExtra(MainActivity.EXTRA_TRIP_ID, trip?.id ?: 0L),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_trip_name, editTrip)
 
             manager.updateAppWidget(appWidgetId, views)
         }

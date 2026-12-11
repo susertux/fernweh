@@ -19,4 +19,17 @@ object Countdown {
             minutes = TimeUnit.MILLISECONDS.toMinutes(diff) % 60
         )
     }
+
+    /** Widget-Phase einer Reise (reine Logik, testbar). */
+    enum class Phase { UPCOMING, ON_SITE, DEPARTED }
+
+    /**
+     * Phase zum Zeitpunkt [now]: UPCOMING vor Abflug, ON_SITE zwischen Abflug
+     * und Rückflug (falls gesetzt), sonst DEPARTED.
+     */
+    fun phase(departureMillis: Long, returnMillis: Long, nowMillis: Long): Phase {
+        if (nowMillis < departureMillis) return Phase.UPCOMING
+        if (returnMillis > departureMillis && nowMillis < returnMillis) return Phase.ON_SITE
+        return Phase.DEPARTED
+    }
 }

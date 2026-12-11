@@ -40,6 +40,22 @@ class CountdownTest {
     }
 
     @Test
+    fun `phase UPCOMING vor Abflug`() {
+        assertEquals(Countdown.Phase.UPCOMING, Countdown.phase(departureMillis = 1000L, returnMillis = 5000L, nowMillis = 999L))
+    }
+
+    @Test
+    fun `phase ON_SITE zwischen Abflug und Rückflug`() {
+        assertEquals(Countdown.Phase.ON_SITE, Countdown.phase(departureMillis = 1000L, returnMillis = 5000L, nowMillis = 3000L))
+    }
+
+    @Test
+    fun `phase DEPARTED nach Rückflug bzw ohne Rückflug nach Abflug`() {
+        assertEquals(Countdown.Phase.DEPARTED, Countdown.phase(1000L, 5000L, 5000L))
+        assertEquals(Countdown.Phase.DEPARTED, Countdown.phase(1000L, 0L, 1001L))
+    }
+
+    @Test
     fun `rundet Minuten ab`() {
         val now = 0L
         // 1 Tag, 0 h, 0 min plus 30 Sekunden -> 1 Tag, 0 h, 0 min
