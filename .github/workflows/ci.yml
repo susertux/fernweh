@@ -1,4 +1,4 @@
-# PR-/Merge-CI: bei jedem Pull Request auf main/unstable und jedem Push auf main
+# PR-/Merge-CI: bei jedem Pull Request auf main und jedem Push auf main
 # baut die App und fuehrt Tests + Lint aus. Branch-Protection auf main verlangt
 # diesen Check ("CI / build") als green.
 name: CI
@@ -10,7 +10,6 @@ on:
   pull_request:
     branches:
       - 'main'
-      - 'unstable'
 
 permissions:
   contents: read

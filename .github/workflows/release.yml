@@ -1,9 +1,14 @@
-# Release-Schema (stable / unstable):
-#   - main (stable): Tag `vX.Y` pushen -> signierte Release-APK/AAB als GitHub Release (stable).
-#   - unstable: Push auf Branch `unstable` -> CI taggt den Commit mit `v<versionName>`
-#     (versionName aus app/build.gradle.kts, Schema `X.Y-unstable.N`) und legt ein
-#     GitHub **Pre-Release** an. versionCode laeuft global monoton weiter (letzter stable v1.6 = vc 7).
-#   v1.6 ist Release Nr. 1 des Schemas; Zaehlung laeuft weiter: v1.7, v1.8, ... bzw. v1.7-unstable.1, .2, ...
+# Release-Schema (vereinfacht): ein Branch `main`, Releases nur ueber Tags.
+#   - Tag `vX.Y` auf `main` pushen  -> GitHub Release (stable),   versionName = X.Y
+#   - Tag `vX.Y-unstable.N` pushen -> GitHub Pre-Release,        versionName = X.Y-unstable.N
+#   versionCode = (Anzahl aller v*-Tags) + 1 — das Ruleset "Protect release tags v*" sperrt
+#   Loeschen/Umbenennen von Tags, die Zahl waechst damit automatisch monoton
+#   (Historie: v1.1=2 ... v1.6=7, v1.7-unstable.1-3 = 8-10, naechster Tag z. B. v1.7 = vc 11).
+#   node-semver validiert den Tag (zweigliedrig vX.Y wird zum Validieren auf vX.Y.0 aufgefuellt)
+#   und erkennt am Praefix, ob es ein Pre-Release ist.
+#   versionName/versionCode werden NICHT mehr manuell in app/build.gradle.kts gepflegt,
+#   sondern hier aus dem Tag bestimmt und per -PreleaseVersionName/-PreleaseVersionCode
+#   an Gradle uebergeben (in build.gradle.kts steht nur noch der lokale Fallback).
 #
 # Einmalig einrichten: In den Repo-Secrets hinterlegen:
 #   KEYSTORE_BASE64   = base64-Inhalt von keystore/fernweh-release.jks
@@ -15,8 +20,6 @@ name: Release
 
 on:
   push:
-    branches:
-      - 'unstable'
     tags:
       - 'v*'
 
@@ -28,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # volle Historie + alle Tags fuer die versionCode-Ermittlung
 
       - uses: actions/setup-java@v4
         with:
@@ -39,6 +44,26 @@ jobs:
       # build-tools 37.0.0) laedt AGP dann automatisch herunter.
       - name: Android-SDK-Lizenzen akzeptieren
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+
+      - name: Version aus Tag ermitteln (node-semver)
+        id: ver
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/semverlib" semver > /dev/null 2>&1
+          NODE_PATH="$RUNNER_TEMP/semverlib/node_modules" node -e '
+            const semver = require("semver");
+            const { execSync } = require("child_process");
+            const tag = process.env.TAG;
+            const v = tag.replace(/^v/, "");
+            const full = /^\d+\.\d+\.\d+/.test(v) ? v : v.replace(/^(\d+\.\d+)/, "$1.0");
+            if (!semver.valid(full)) { console.error("Tag ist keine gueltige semver-Version: " + tag); process.exit(1); }
+            const tagCount = execSync("git tag --list").toString().split("\n").filter(t => t.startsWith("v")).length;
+            console.log("name=" + tag);
+            console.log("versionName=" + v);
+            console.log("versionCode=" + (tagCount + 1));
+            console.log("prerelease=" + (semver.prerelease(full) !== null));
+          ' >> "$GITHUB_OUTPUT"
 
       - name: Keystore aus Secret dekodieren
         env:
@@ -52,31 +77,17 @@ jobs:
           printf 'storeFile=keystore/fernweh-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" "${{ secrets.KEY_PASSWORD }}" > keystore.properties
 
-      - name: Release bauen (APK + AAB)
-        run: sh gradlew :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease --console=plain
-
-      - name: Tag/Release-Name ermitteln
-        id: ver
+      - name: Release bauen (APK + AAB) mit Version aus dem Tag
         run: |
-          if [[ "${{ github.ref }}" == "refs/heads/unstable" ]]; then
-            VN=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
-            echo "tag=v${VN}" >> "$GITHUB_OUTPUT"
-            echo "name=v${VN} (unstable)" >> "$GITHUB_OUTPUT"
-            echo "prerelease=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
-            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
-            if [[ "${{ github.ref_name }}" == *-unstable* ]]; then
-              echo "prerelease=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "prerelease=false" >> "$GITHUB_OUTPUT"
-            fi
-          fi
+          sh gradlew :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease \
+            -PreleaseVersionName="${{ steps.ver.outputs.versionName }}" \
+            -PreleaseVersionCode="${{ steps.ver.outputs.versionCode }}" \
+            --console=plain
 
-      - name: GitHub Release mit APK- und AAB-Asset erstellen
+      - name: GitHub Release erstellen
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.ver.outputs.tag }}
+          tag_name: ${{ github.ref_name }}
           name: ${{ steps.ver.outputs.name }}
           prerelease: ${{ steps.ver.outputs.prerelease }}
           files: |

@@ -24,7 +24,8 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - Release-Signing liest `keystore.properties` (gitignored!) + `keystore/*.jks`
   (gitignored). Für eigene Releases eigenes Keystore via keytool anlegen und die
   Properties anpassen. Ohne keystore.properties schlägt `assembleRelease` fehl.
-- Version zentral in `app/build.gradle.kts` (`versionCode`/`versionName`) pflegen.
+- Version: produktiv aus dem Git-Tag (s. Release-Schema); in `app/build.gradle.kts` steht nur
+  noch der lokale Fallback für Debug-Builds (`releaseVersionCode`/`releaseVersionName` per `-P` überschreibbar).
 
 - JDK 17+ nötig (21 vorhanden). Android SDK via `local.properties` (`sdk.dir`),
   Platform `android-37.2` + Build-Tools `37.0.0` müssen installiert sein.
@@ -34,15 +35,17 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Countdown-Logik,
   TripStorage-JSON). Änderungen am Widget-Verhalten zusätzlich manuell auf dem
   Emulator prüfen (AVD `Pixel8Pro`, siehe README).
-- **Release-Schema (stable / unstable), seit Dez 2026:** `main` = stable, `unstable` = unstable.
-  Gleiche applicationId; `versionCode` läuft global monoton über beide Branches (Updates!).
-  **v1.6 ist der stabile Release Nr. 1** des Schemas (Tag `v1.6` auf `main`, versionCode 7);
-  unstable baut Pre-Releases der nächsten Version (`v1.7-unstable.N`), nächster stabiler Tag `v1.7`.
-  - Stable: Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
-  - Unstable: Push auf `unstable` → CI taggt mit `v<versionName>` (Schema `X.Y-unstable.N`,
-    versionName manuell in `app/build.gradle.kts` pflegen) und legt ein **Pre-Release** an.
+- **Release-Schema (vereinfacht, seit Dez 2026):** ein Branch `main`, Releases ausschließlich über Tags.
+  - Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
+  - Tag `vX.Y-unstable.N` pushen → **Pre-Release** (`prerelease=true`; node-semver erkennt das Präfix).
+  - `versionName`/`versionCode` werden **nicht mehr manuell gepflegt**: `release.yml` liest den Tag
+    mit node-semver, setzt `versionName = X.Y[-unstable.N]` und `versionCode = Anzahl v*-Tags + 1`
+    (Ruleset schützt `v*`-Tags vor Löschen → automatisch monoton; Historie: v1.1=2 … v1.6=7,
+    v1.7-unstable.1–3 = 8–10, nächster Tag z. B. `v1.7` = vc 11) und übergibt beides per
+    `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle.
   - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
-    kein Force-Push); `unstable` frei; Ruleset schützt `v*`-Tags vor Löschen/Umbenennen.
+    kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der alte `unstable`-Branch
+    existiert noch auf GitHub, wird aber nicht mehr benutzt (keine Workflow-Trigger mehr darauf).
 - **Release-Routine bei jedem Tag `v*`:** Tag pushen → CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
   `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1`,
