@@ -9,6 +9,7 @@
         android:id="@+id/widget_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/widget_bg_default"
         android:contentDescription="@string/widget_bg_desc"
         android:scaleType="centerCrop"
         android:src="@drawable/widget_bg_default" />

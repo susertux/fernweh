@@ -19,10 +19,37 @@ import android.os.Build
 object TripNotifications {
     const val CHANNEL_ID = "trip_reminders"
     const val ACTION_FIRE = "dev.susertux.fernweh.ACTION_FIRE_NOTIFICATION"
+    const val ACTION_SNOOZE = "dev.susertux.fernweh.ACTION_SNOOZE_NOTIFICATION"
     const val EXTRA_TRIP_ID = "trip_id"
 
     private const val REQUEST_CODE = 8484
+    private const val SNOOZE_REQUEST_CODE = 8485
     const val DAY_MILLIS = 86_400_000L
+
+    /** Snooze-Alarm für eine Reise auf [triggerAt] setzen (eigener PendingIntent). */
+    fun snooze(context: Context, tripId: Long, triggerAt: Long) {
+        val appContext = context.applicationContext
+        val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pendingIntent = snoozePendingIntent(appContext, tripId, PendingIntent.FLAG_UPDATE_CURRENT) ?: return
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms() ->
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+            else ->
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
+        }
+    }
+
+    private fun snoozePendingIntent(context: Context, tripId: Long, flags: Int): PendingIntent? {
+        val intent = Intent(context, TripNotificationReceiver::class.java)
+            .setAction(ACTION_SNOOZE)
+            .putExtra(EXTRA_TRIP_ID, tripId)
+        return PendingIntent.getBroadcast(
+            context,
+            SNOOZE_REQUEST_CODE,
+            intent,
+            flags or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
 
     /** Trigger-Zeitpunkt einer Reise (Abflug minus X Tage) oder null, wenn aus. */
     fun triggerAt(trip: Trip): Long? =

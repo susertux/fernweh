@@ -3,13 +3,13 @@ package com.example.reisecountdown
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.view.Gravity
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -70,6 +70,23 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    private val pickImport =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri == null) return@registerForActivityResult
+            try {
+                val json = contentResolver.openInputStream(uri)?.use {
+                    it.readBytes().toString(Charsets.UTF_8)
+                } ?: return@registerForActivityResult
+                val trips = TripStorage.fromJson(json)
+                TripStorage.saveTrips(this, trips)
+                afterChange(getString(R.string.import_ok, trips.size))
+            } catch (e: Exception) {
+                textStatus.text = getString(R.string.import_error, e.message ?: "")
+            }
+        }
+
+    private var lastDeletedTrip: Trip? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // targetSdk 35+ erzwingt edge-to-edge: Content hinter System bars zeichnen,
@@ -118,8 +135,49 @@ class MainActivity : ComponentActivity() {
         }
         btnSave.setOnClickListener { saveTrip() }
         btnCancel.setOnClickListener { hideForm() }
+        findViewById<Button>(R.id.btn_export).setOnClickListener { exportTrips() }
+        findViewById<Button>(R.id.btn_import).setOnClickListener { pickImport.launch("*/*") }
+        // „Rückgängig“ nach dem Löschen einer Reise.
+        textStatus.setOnClickListener {
+            val trip = lastDeletedTrip
+            if (trip != null) {
+                lastDeletedTrip = null
+                TripStorage.addOrUpdateTrip(this, trip)
+                afterChange(getString(R.string.saved))
+            }
+        }
 
         requestNotificationPermissionIfNeeded()
+        handleTripExtra(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleTripExtra(intent)
+    }
+
+    /** EXTRA_TRIP_ID (z. B. aus dem Listen-Widget) öffnet direkt die Bearbeitung. */
+    private fun handleTripExtra(intent: Intent) {
+        val id = intent.getLongExtra(EXTRA_TRIP_ID, 0L)
+        if (id != 0L) {
+            intent.removeExtra(EXTRA_TRIP_ID)
+            TripStorage.getTrips(this).find { it.id == id }?.let { startEdit(it) }
+        }
+    }
+
+    private fun exportTrips() {
+        val json = TripStorage.toJson(TripStorage.getTrips(this))
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+            putExtra(Intent.EXTRA_TEXT, json)
+        }
+        startActivity(Intent.createChooser(send, getString(R.string.export_chooser_title)))
+    }
+
+    companion object {
+        const val EXTRA_TRIP_ID = "dev.susertux.fernweh.EXTRA_TRIP_ID"
     }
 
     /** POST_NOTIFICATIONS braucht ab Android 13 eine Laufzeit-Freigabe. */
@@ -322,34 +380,29 @@ class MainActivity : ComponentActivity() {
         listContainer.removeAllViews()
         tripsEmpty.visibility = if (trips.isEmpty()) View.VISIBLE else View.GONE
         for (trip in trips) {
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, 16, 0, 16)
-                isClickable = true
-                isFocusable = true
-                setOnClickListener { startEdit(trip) }
+            val row = layoutInflater.inflate(R.layout.trip_list_item, listContainer, false)
+            row.findViewById<TextView>(R.id.trip_name).text =
+                trip.name.ifBlank { getString(R.string.default_trip) }
+            row.findViewById<TextView>(R.id.trip_date).text = dateTimeFormat.format(trip.departureMillis)
+            val thumb = row.findViewById<ImageView>(R.id.trip_thumb)
+            val imageFile = TripStorage.backgroundFile(this, trip.id)
+            if (trip.hasImage && imageFile.exists()) {
+                thumb.setImageBitmap(BitmapFactory.decodeFile(imageFile.absolutePath))
+                thumb.visibility = View.VISIBLE
+            } else {
+                thumb.visibility = View.GONE
             }
-            val label = TextView(this).apply {
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                text = getString(
-                    R.string.trip_list_item,
-                    trip.name.ifBlank { getString(R.string.default_trip) },
-                    dateTimeFormat.format(trip.departureMillis)
-                )
-                textSize = 16f
-            }
-            val delete = Button(this).apply {
-                text = getString(R.string.btn_delete)
-                setOnClickListener {
-                    TripStorage.deleteTrip(this@MainActivity, trip.id)
-                    if (editingTripId == trip.id) hideForm()
-                    afterChange(getString(R.string.trip_deleted))
-                }
-            }
-            row.addView(label)
-            row.addView(delete)
+            row.setOnClickListener { startEdit(trip) }
+            row.findViewById<Button>(R.id.trip_delete).setOnClickListener { deleteTrip(trip) }
             listContainer.addView(row)
         }
+    }
+
+    private fun deleteTrip(trip: Trip) {
+        TripStorage.deleteTrip(this, trip.id)
+        if (editingTripId == trip.id) hideForm()
+        lastDeletedTrip = trip
+        afterChange(getString(R.string.trip_deleted))
+        textStatus.text = getString(R.string.trip_deleted_undo)
     }
 }
