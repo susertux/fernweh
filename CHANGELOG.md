@@ -1,5 +1,15 @@
 # Changelog — Fernweh
 
+## v1.8 — 2026-12-11 (versionCode 13)
+- Optionales **Rückflugdatum** pro Reise (Formular + Validierung); Widget zeigt vor Ort Countdown bis Rückflug („Rückflug: …“), danach Count-Up „Seit X Tagen zurück“
+- Ohne Rückflug: nach Abflug erst „Los geht's!“ (24 h), dann Count-Up „Seit X Tagen unterwegs“
+- **Config-Dialog beim Widget-Platzieren** (`WidgetConfigActivity`, `android:configure`): feste Reise pro Widget-ID wählbar — mehrere Widgets = mehrere Reisen
+- Demo-Reise „Mallorca 2099“ jetzt mit Rückflug 08.05.2099, 18:00 Uhr
+- `Trip`-Modell um `returnMillis` (JSON rückwärtskompatibel via `optLong`); Unit-Tests 15/15 grün (Count-Up, `pickTripForWidget`, JSON-Legacy)
+- Test-Workflow: manueller Widget-Test am **echten Gerät** per adb mit signierter Release-APK (AVD-Emulator auf Windows-Host bootet nicht zuverlässig); Release-Routine: Gerätetest vor jedem Tag `v*`
+- Obtainium: Updates nur mit gleichem Keystore signieren; nie Debug-APK über die Obtainium-Installation; Vorab-Test über Pre-Release-Tag (`v1.8-unstable.1` = vc 12, getestet, dann `v1.8` = vc 13)
+- Reproducible Build verifiziert: Tag-Clone `813d3c0` vs. CI-Asset — 53/53 ZIP-Einträge bit-identical
+
 ## v1.6 — 2026-12-10 (versionCode 7)
 - **Demo-Reise ab erstem Start**: „Mallorca 2099" (Abflug 01.05.2099, 07:00 Uhr lokal,
   Erinnerung 3 Tage vorher) mit Mallorca-Flagge als Widget-Hintergrund
