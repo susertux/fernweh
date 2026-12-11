@@ -115,39 +115,30 @@ aktiv. Aktuelle Version: **1.6 (versionCode 7)** — Versionshistorie siehe [CHA
 Verteilung: FOSS-only (GitHub Releases + Obtainium) — Google Play bewusst verworfen (siehe Roadmap);
 Sideload per `adb install -r` oder durch Öffnen der APK auf dem Gerät.
 
-### Release-Schema (stable / unstable)
+### Release-Schema (Tags auf `main`)
 
-Zwei Branches, **eine App** (gleiche applicationId — unstable ersetzt stable per Update, daher
-`versionCode` global monoton über beide Branches):
+Ein Branch (`main`), **eine App**. Releases entstehen ausschließlich durch Tags auf `main`:
 
-| Branch | Auslöser | Release | Tag-Schema |
+| Tag | Release | versionName | versionCode |
 |---|---|---|---|
-| `main` (stable) | Tag `vX.Y` pushen | GitHub **Release** (stable) | `v1.6`, `v1.7`, … |
-| `unstable` | Push auf den Branch | GitHub **Pre-Release** (unstable) | `v1.7-unstable.1`, `v1.7-unstable.2`, … |
+| `vX.Y` | GitHub **Release** (stable) | `X.Y` | Anzahl v*-Tags + 1 |
+| `vX.Y-unstable.N` | GitHub **Pre-Release** | `X.Y-unstable.N` | Anzahl v*-Tags + 1 |
 
-- **v1.6 ist der stabile Release Nr. 1** dieses Schemas (Tag `v1.6` auf `main`, versionCode 7).
-  Die unstable-Serie arbeitet auf die **nächste** Version hin (`v1.7-unstable.N`); wird sie
-  reif, landet sie als stabiler Tag `v1.7` auf `main`.
-- Auf `unstable` wird `versionName` in `app/build.gradle.kts` manuell gepflegt
-  (`1.7-unstable.1`, dann `versionCode` jeweils +1 — nie kleiner als letzter stable/unstable-Build).
-- CI liest `versionName` aus `app/build.gradle.kts`, taggt den Push und legt das Pre-Release an
-  (APK + AAB, signiert — `.github/workflows/release.yml`).
-  **CI-Guard**: Auf `unstable` muss `versionName` auf `-unstable.N` enden, sonst schlägt der Build
-  fehl — so kann ein unstable-Push nie einen bestehenden stable-Tag (z. B. `v1.6`) überschreiben.
-- Obtainium: stable-App auf „latest release", unstable-App auf „pre-release" stellen.
-- **GitHub-Repo-Einstellungen dazu**: `main` per Branch-Protection geschützt (PR-Pflicht, Status-Check
-  `CI / build` aus `.github/workflows/ci.yml` muss grün sein, kein Force-Push/Löschen); `unstable`
-  bewusst ungeschützt (direkte Pushes → Pre-Release-CI); Ruleset „Protect release tags v*" sperrt
-  Löschen/Umbenennen von `v*`-Tags; Default-Branch ist `main`.
-
-Beispiel-Zählung (versionCode global monoton):
-
-| Release | Wo | Tag | versionCode |
-|---|---|---|---|
-| **v1.6 — stabil, Release Nr. 1** | `main` | `v1.6` | 7 |
-| v1.7-unstable.1 | `unstable` | `v1.7-unstable.1` (Pre-Release) | 8 |
-| v1.7-unstable.2 | `unstable` | `v1.7-unstable.2` (Pre-Release) | 9 |
-| v1.7 — stabil | `main` | `v1.7` | 10 |
+- `versionName`/`versionCode` werden **nicht manuell gepflegt**: `release.yml` liest den Tag mit
+  node-semver (Validierung; zweigliedriges `vX.Y` wird intern als `X.Y.0` geprüft, Präfix-Erkennung
+  für Pre-Releases), leitet `versionCode = Anzahl v*-Tags + 1` ab und übergibt beides per
+  `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle. In `app/build.gradle.kts` steht nur noch
+  der lokale Fallback für Debug-Builds.
+- `versionCode` ist automatisch monoton: Das Ruleset „Protect release tags v*" sperrt Löschen/
+  Umbenennen von `v*`-Tags, die Tag-Anzahl wächst also nur.
+- **Beispiel-Zählung:** v1.1=2 … v1.6=7 (stabil), v1.7-unstable.1–3=8–10 (Pre-Releases),
+  nächster Tag z. B. `v1.7` = versionCode 11.
+- Obtainium: stable-App auf „latest release"; für Vorab-Tests einen `vX.Y-unstable.N`-Tag pushen
+  und die App auf „pre-release" stellen.
+- **GitHub-Repo-Einstellungen**: `main` per Branch-Protection geschützt (PR-Pflicht, Status-Check
+  `CI / build` aus `.github/workflows/ci.yml` muss grün sein, kein Force-Push/Löschen); Ruleset
+  „Protect release tags v*" sperrt Löschen/Umbenennen von `v*`-Tags; Default-Branch ist `main`.
+  Der ehemalige `unstable`-Branch wird nicht mehr benutzt (keine Workflow-Trigger mehr darauf).
 
 ### Reproducible Build
 
@@ -267,9 +258,9 @@ Fernweh/
 
 ## Roadmap / Offene Punkte
 
-- **Erledigt — Nummerierung**: v1.6 ist der **stabile** Release Nr. 1 (Tag `v1.6` auf `main`);
-  unstable baut `v1.7-unstable.N` (Pre-Releases), nächster stabiler Release `v1.7`. Beispiel-Tabelle
-  siehe „Release-Schema" oben.
+- **Erledigt — Release-Schema vereinfacht**: Releases nur noch über Tags auf `main`
+  (`vX.Y` = stable, `vX.Y-unstable.N` = Pre-Release); `versionCode` automatisch aus der
+  Tag-Anzahl (node-semver in CI). Details siehe „Release-Schema" oben.
 
 - **Verteilung — FOSS-only (Endstand)**: **Google Play bewusst verworfen** (Dez 2026) — die Pflicht
   für neue Privatkonten (Closed Test mit ≥12 Testern über 14 Tage vor Production) ist der Aufwand

@@ -14,8 +14,10 @@ android {
         applicationId = "dev.susertux.fernweh"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.6"
+        // Fallback fuer lokale Builds. Produktiv setzt die Release-CI die Version aus dem
+        // Git-Tag via -PreleaseVersionName/-PreleaseVersionCode (siehe .github/workflows/release.yml).
+        versionCode = (project.findProperty("releaseVersionCode") as String?)?.toIntOrNull() ?: 11
+        versionName = (project.findProperty("releaseVersionName") as String?) ?: "1.7"
     }
 
     // Signing nur mit lokaler keystore.properties (gitignored). Ohne sie (z. B. auf
