@@ -209,12 +209,9 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                 }
             }
 
-            val imageFile = trip?.takeIf { it.hasImage }?.let { TripStorage.backgroundFile(context, it.id) }
-            val bitmap = if (imageFile != null && imageFile.exists()) {
-                decodeScaled(imageFile, MAX_WIDGET_IMAGE)
-            } else {
-                null
-            }
+            // Eigenes Foto hat Vorrang, sonst Länderflagge (assets/flags), sonst Default.
+            val bitmap = trip?.let { TripStorage.loadBackground(context, it) }
+                ?.let { decodeScaled(it, MAX_WIDGET_IMAGE) }
             if (bitmap != null) {
                 views.setImageViewBitmap(R.id.widget_bg, bitmap)
             } else {
@@ -263,16 +260,16 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         private fun formatDateTime(millis: Long): String =
             SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale.GERMANY).format(millis)
 
-        private fun decodeScaled(file: File, maxSize: Int): Bitmap? {
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(file.absolutePath, bounds)
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-            var sample = 1
-            while (bounds.outWidth / sample > maxSize || bounds.outHeight / sample > maxSize) {
-                sample *= 2
-            }
-            val options = BitmapFactory.Options().apply { inSampleSize = sample }
-            return BitmapFactory.decodeFile(file.absolutePath, options)
+        private fun decodeScaled(src: Bitmap, maxSize: Int): Bitmap {
+            val largest = maxOf(src.width, src.height)
+            if (largest <= maxSize) return src
+            val scale = largest.toFloat() / maxSize
+            return Bitmap.createScaledBitmap(
+                src,
+                (src.width / scale).toInt().coerceAtLeast(1),
+                (src.height / scale).toInt().coerceAtLeast(1),
+                true
+            )
         }
     }
 }

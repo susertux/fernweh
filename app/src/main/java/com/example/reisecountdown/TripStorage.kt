@@ -17,7 +17,9 @@ data class Trip(
     /** Optionaler Rückflug (Millisekunden); 0 = nicht gesetzt. */
     val returnMillis: Long = 0L,
     /** Erinnerung: Tage vor Abflug ([NOTIFY_OFF] = aus, 0 = am Abflugtag). */
-    val notifyDaysBefore: Int = Trip.NOTIFY_OFF
+    val notifyDaysBefore: Int = Trip.NOTIFY_OFF,
+    /** ISO-3166 alpha-2 Ländercode ("" = keins); Flagge als Hintergrund-Fallback. */
+    val countryCode: String = ""
 ) {
     companion object {
         const val NOTIFY_OFF = -1
@@ -66,7 +68,8 @@ object TripStorage {
             DEMO_TRIP_ID, "Mallorca 2099", departure,
             hasImage = true,
             returnMillis = returnTrip,
-            notifyDaysBefore = 3
+            notifyDaysBefore = 3,
+            countryCode = "es"
         )
         val target = backgroundFile(context, DEMO_TRIP_ID)
         if (!target.exists()) {
@@ -84,6 +87,27 @@ object TripStorage {
     /** Hintergrundbild einer bestimmten Reise. */
     fun backgroundFile(context: Context, tripId: Long): File =
         File(context.filesDir, "trip_bg_$tripId.jpg")
+
+    /**
+     * Hintergrund-Bitmap einer Reise: eigenes Foto (Datei) hat Vorrang, sonst
+     * die Länderflagge aus `assets/flags/<code>.png`, sonst null (Default im Layout).
+     */
+    fun loadBackground(context: Context, trip: Trip): android.graphics.Bitmap? {
+        if (trip.hasImage) {
+            val f = backgroundFile(context, trip.id)
+            if (f.exists()) {
+                android.graphics.BitmapFactory.decodeFile(f.absolutePath)?.let { return it }
+            }
+        }
+        if (trip.countryCode.isNotBlank()) {
+            return runCatching {
+                context.assets.open("flags/${trip.countryCode.lowercase()}.png").use { input ->
+                    android.graphics.BitmapFactory.decodeStream(input)
+                }
+            }.getOrNull()
+        }
+        return null
+    }
 
     fun getTrips(context: Context): List<Trip> {
         ensureDemoTrip(context)
@@ -130,6 +154,7 @@ object TripStorage {
                     .put("has_image", t.hasImage)
                     .put("return_millis", t.returnMillis)
                     .put("notify_days_before", t.notifyDaysBefore)
+                    .put("country_code", t.countryCode)
             )
         }
         return arr.toString()
@@ -146,7 +171,8 @@ object TripStorage {
                 o.getLong("departure_millis"),
                 o.optBoolean("has_image", false),
                 o.optLong("return_millis", 0L),
-                o.optInt("notify_days_before", Trip.NOTIFY_OFF)
+                o.optInt("notify_days_before", Trip.NOTIFY_OFF),
+                o.optString("country_code", "")
             )
         }
     }

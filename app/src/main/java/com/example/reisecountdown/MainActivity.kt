@@ -54,6 +54,10 @@ class MainActivity : ComponentActivity() {
     private val notifyDaysValues by lazy {
         resources.getIntArray(R.array.notify_days_values)
     }
+    private lateinit var spinnerCountry: Spinner
+    private val countryCodes by lazy {
+        resources.getStringArray(R.array.country_codes)
+    }
 
     private val requestNotificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -110,6 +114,12 @@ class MainActivity : ComponentActivity() {
         listContainer = findViewById(R.id.list_container)
         tripsEmpty = findViewById(R.id.trips_empty)
         spinnerNotify = findViewById(R.id.spinner_notify)
+        spinnerCountry = findViewById(R.id.spinner_country)
+        spinnerCountry.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            resources.getStringArray(R.array.country_names)
+        ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
 
         spinnerNotify.adapter = ArrayAdapter(
             this,
@@ -230,6 +240,7 @@ class MainActivity : ComponentActivity() {
         updateDateTimeText()
         updateReturnText()
         setNotifySelection(Trip.NOTIFY_OFF)
+        spinnerCountry.setSelection(0)
         btnSave.text = getString(R.string.btn_save)
         showForm()
     }
@@ -242,6 +253,8 @@ class MainActivity : ComponentActivity() {
         updateDateTimeText()
         updateReturnText()
         setNotifySelection(trip.notifyDaysBefore)
+        val countryIdx = countryCodes.indexOf(trip.countryCode)
+        spinnerCountry.setSelection(if (countryIdx >= 0) countryIdx else 0)
         btnSave.text = getString(R.string.btn_update)
         textStatus.text = ""
         showForm()
@@ -386,14 +399,18 @@ class MainActivity : ComponentActivity() {
             return
         }
         val name = inputName.text.toString().trim()
+        // Eigenes Foto hat Vorrang (hasImage = Datei existiert); ohne Foto
+        // greift beim Rendern die Länderflagge (assets/flags/<code>.png).
         val hasImage = TripStorage.backgroundFile(this, id).exists()
+        val countryCode = countryCodes.getOrElse(spinnerCountry.selectedItemPosition) { "" }
         TripStorage.addOrUpdateTrip(
             this,
             Trip(
                 id, name, departureMillis,
                 hasImage = hasImage,
                 returnMillis = returnMillis,
-                notifyDaysBefore = selectedNotifyDays()
+                notifyDaysBefore = selectedNotifyDays(),
+                countryCode = countryCode
             )
         )
         afterChange(getString(R.string.saved))

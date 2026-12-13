@@ -8,7 +8,7 @@ import org.junit.Test
 
 class TripStorageTest {
 
-    private val trip1 = Trip(1, "Mallorca 2027", 1_800_000_000_000, hasImage = true, returnMillis = 1_810_000_000_000, notifyDaysBefore = 2)
+    private val trip1 = Trip(1, "Mallorca 2027", 1_800_000_000_000, hasImage = true, returnMillis = 1_810_000_000_000, notifyDaysBefore = 2, countryCode = "es")
     private val trip2 = Trip(2, "Städtereise", 1_700_000_000_000, hasImage = false, notifyDaysBefore = Trip.NOTIFY_OFF)
 
     @Test
@@ -24,6 +24,21 @@ class TripStorageTest {
         val legacyJson = """[{"id":7,"name":"Alt","departure_millis":123456789,"has_image":true}]"""
         val restored = TripStorage.fromJson(legacyJson)
         assertEquals(listOf(Trip(7, "Alt", 123456789, hasImage = true, notifyDaysBefore = Trip.NOTIFY_OFF)), restored)
+    }
+
+    @Test
+    fun `JSON ohne country_code liest leer`() {
+        // Format vor Flaggen-Feature: ohne country_code
+        val legacyJson = """[{"id":7,"name":"Alt","departure_millis":123456789,"has_image":false,"return_millis":0,"notify_days_before":-1}]"""
+        val restored = TripStorage.fromJson(legacyJson)
+        assertEquals("", restored[0].countryCode)
+    }
+
+    @Test
+    fun `JSON exportiert country_code immer`() {
+        val json = TripStorage.toJson(listOf(trip1, trip2))
+        assertTrue(json.contains("\"country_code\":\"es\""))
+        assertTrue(json.contains("\"country_code\":\"\""))
     }
 
     @Test
