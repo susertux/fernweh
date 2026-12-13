@@ -100,10 +100,17 @@ object TripStorage {
             }
         }
         if (trip.countryCode.isNotBlank()) {
+            val code = trip.countryCode.lowercase()
             return runCatching {
-                context.assets.open("flags/${trip.countryCode.lowercase()}.png").use { input ->
-                    android.graphics.BitmapFactory.decodeStream(input)
+                // .png zuerst, dann .jpg/.gif (einige Regionsflaggen als JPEG)
+                for (ext in listOf("png", "jpg", "gif")) {
+                    runCatching {
+                        context.assets.open("flags/$code.$ext").use { input ->
+                            android.graphics.BitmapFactory.decodeStream(input)
+                        }
+                    }.getOrNull()?.let { return it }
                 }
+                null
             }.getOrNull()
         }
         return null
