@@ -260,6 +260,10 @@ Fernweh/
 
 ## Roadmap / Offene Punkte
 
+- **Rundreise-/Kreuzfahrt-tauglich (Zwischenziele)**: pro Reise eine Liste von
+  Zwischenzielen mit Datum/Uhrzeit (z. B. Kanaren: Hinflug 20.11. 10:50, Einschiffung
+  21.11., Ausschiffung 28.11., Rückflug 02.12. 16:25). Widget zeigt dann das nächste
+  Zwischenziel statt nur „Abflug“ — Countdown/Count-Up je Zwischenstopp.
 - **Verteilung — FOSS-only (Endstand)**: kein Google Play; **GitHub Releases + Obtainium**.
   CI baut zusätzlich das **AAB** (`app-release.aab`) als Release-Asset mit.
 - Release-Schema, Versionshistorie und alle „Erledigt“-Details siehe [CHANGELOG.md](CHANGELOG.md).
