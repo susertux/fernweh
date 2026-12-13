@@ -66,6 +66,11 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   bzw. `scripts/compare_apks.sh` (WSL/Linux), erwartet: bit-identical) → Ergebnis in README
   „Reproducible Build" dokumentieren
   (Verifiziert-Liste + Footer).
+- **GitHub-Cleanup (regelmäßig, z. B. nach jedem stable Release):** alte Pre-Release-Einträge
+  löschen (`gh release delete vX.Y-unstable.N --yes`, nur den neuesten behalten) und alte
+  Workflow-Runs aufräumen (`gh api repos/susertux/fernweh/actions/runs` → alle bis auf die
+  letzten ~10 per `DELETE .../actions/runs/<id>`). **Tags nie löschen** (Ruleset schützt sie;
+  `versionCode` zählt sie). Releases: stable v1.1…latest + neuestes unstable behalten.
 
 ## Umgebungs-Check (regelmäßig durchführen, nur stable)
 
