@@ -337,10 +337,10 @@ Kosovo (`xk`) und die vier UK-Länder (`gb-eng`, `gb-nir`, `gb-sct`, `gb-wls`).
 Dazu die „Other flags“ (Organisationen/Regionen) aus
 [lipis/flag-icons](https://flagicons.lipis.dev/) (MIT-Lizenz, SVGs via jsDelivr,
 lokal nach PNG 320×240 konvertiert): EU (`eu`), UN (`un`), NATO, Arabische Liga,
-ASEAN, Afrikanische Union, EAC, CEFTA sowie Regionen wie Katalonien (`es-ct`),
-Kurdistan (`iq-kr`), Azoren (`pt-20`), die spanischen Regionen (ISO 3166-2:ES —
-`es-ib` Balearen, `es-cn` Kanaren, `es-an` Andalusien u. a., SVGs von Wikimedia
-Commons, lokal nach PNG konvertiert) u. a.
+ASEAN, Afrikanische Union, EAC, CEFTA sowie **alle ~266 Regionen von
+[nationalflaggen.de](https://www.nationalflaggen.de/flaggen/regionen)** (Spanien
+mit ISO-Codes `es-*`, alle übrigen als `nf-<slug>`: Bundesländer, US-Bundesstaaten,
+Provinzen u. a.; Bilder als JPEG von nationalflaggen.de).
 flagcdn.com bittet um einen Backlink auf [flagpedia.net](https://flagpedia.net/).
 
 ---

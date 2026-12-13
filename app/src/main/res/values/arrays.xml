@@ -11,11 +11,17 @@
     </integer-array>
     <string-array name="country_codes">
         <item></item>
+        <item>nf-aargau</item>
+        <item>nf-aborigines</item>
         <item>af</item>
         <item>afu</item>
         <item>eg</item>
+        <item>nf-alabama</item>
+        <item>nf-alaska</item>
         <item>al</item>
+        <item>nf-alberta</item>
         <item>dz</item>
+        <item>nf-amazonas</item>
         <item>as</item>
         <item>vi</item>
         <item>um</item>
@@ -25,10 +31,19 @@
         <item>ai</item>
         <item>aq</item>
         <item>ag</item>
+        <item>nf-antwerpen</item>
+        <item>nf-anzoategui</item>
+        <item>nf-appenzell-ausserrhoden</item>
+        <item>nf-appenzell-innerrhoden</item>
+        <item>nf-apure</item>
         <item>gq</item>
+        <item>nf-aquitanien-aquitaine</item>
         <item>arab</item>
         <item>es-ar</item>
+        <item>nf-aragua</item>
         <item>ar</item>
+        <item>nf-arizona</item>
+        <item>nf-arkansas</item>
         <item>am</item>
         <item>aw</item>
         <item>sh-ac</item>
@@ -37,82 +52,145 @@
         <item>es-as</item>
         <item>et</item>
         <item>au</item>
+        <item>nf-australisches-hauptstadtterritorium-australian-capital-territory</item>
+        <item>nf-auvergne</item>
         <item>pt-20</item>
+        <item>nf-baden-wurttemberg</item>
         <item>bs</item>
         <item>bh</item>
         <item>es-ib</item>
         <item>bd</item>
         <item>bb</item>
+        <item>nf-barinas</item>
+        <item>nf-basel-land</item>
+        <item>nf-basel-stadt</item>
         <item>es-pv</item>
+        <item>nf-basse-normandie</item>
+        <item>nf-bayern</item>
         <item>by</item>
         <item>be</item>
         <item>bz</item>
         <item>bj</item>
+        <item>nf-berlin</item>
         <item>bm</item>
+        <item>nf-bern</item>
         <item>bt</item>
         <item>bo</item>
+        <item>nf-bolivar</item>
         <item>bq-bo</item>
         <item>bq</item>
         <item>ba</item>
         <item>bw</item>
         <item>bv</item>
+        <item>nf-brandenburg</item>
         <item>br</item>
+        <item>nf-bremen</item>
+        <item>nf-bretagne</item>
+        <item>nf-britisch-kolumbien</item>
         <item>vg</item>
         <item>io</item>
         <item>bn</item>
         <item>bg</item>
+        <item>nf-burgenland</item>
+        <item>nf-burgenland-dienstflagge</item>
+        <item>nf-burgund-bourgogne</item>
         <item>bf</item>
         <item>bi</item>
         <item>cv</item>
+        <item>nf-carabobo</item>
         <item>cefta</item>
+        <item>nf-centre</item>
+        <item>nf-champagne-ardenne</item>
+        <item>nf-charkiw</item>
+        <item>nf-cherson</item>
         <item>cl</item>
         <item>cn</item>
+        <item>nf-chmelnyzkyj</item>
+        <item>nf-cojedes</item>
+        <item>nf-colorado</item>
+        <item>nf-connecticut</item>
         <item>ck</item>
         <item>cr</item>
         <item>cw</item>
         <item>ci</item>
         <item>dk</item>
+        <item>nf-delaware</item>
+        <item>nf-delta-amacuro</item>
         <item>de</item>
+        <item>nf-dnipropetrowsk</item>
         <item>dm</item>
         <item>do</item>
+        <item>nf-donezk</item>
+        <item>nf-drenthe</item>
         <item>dj</item>
         <item>ec</item>
+        <item>nf-el-hierro</item>
         <item>sv</item>
+        <item>nf-elsass-alsace</item>
         <item>gb-eng</item>
+        <item>nf-england</item>
         <item>er</item>
+        <item>nf-ermland-masuren-warminsko-mazurskie</item>
         <item>ee</item>
         <item>sz</item>
         <item>eu</item>
         <item>es-ex</item>
+        <item>nf-falcon</item>
         <item>fk</item>
         <item>fo</item>
         <item>fj</item>
         <item>fi</item>
+        <item>nf-flamisch-brabant</item>
+        <item>nf-flevoland</item>
+        <item>nf-florida</item>
+        <item>nf-franche-comte</item>
         <item>fr</item>
         <item>gf</item>
         <item>pf</item>
         <item>tf</item>
+        <item>nf-freiburg</item>
+        <item>nf-friesland-fryslan</item>
+        <item>nf-fuerteventura</item>
         <item>ga</item>
         <item>es-ga</item>
         <item>gm</item>
+        <item>nf-gelderland</item>
+        <item>nf-genf-geneve</item>
+        <item>nf-georgia</item>
         <item>ge</item>
         <item>gh</item>
         <item>gi</item>
+        <item>nf-glarus</item>
+        <item>nf-gran-canaria</item>
+        <item>nf-graubunden-grischun</item>
         <item>gd</item>
         <item>gr</item>
+        <item>nf-groningen</item>
         <item>gl</item>
+        <item>nf-grosspolen-wielkopolskie</item>
         <item>gp</item>
+        <item>nf-guadeloupe</item>
         <item>gu</item>
         <item>gt</item>
         <item>gg</item>
         <item>gn</item>
         <item>gw</item>
         <item>gy</item>
+        <item>nf-guarico</item>
         <item>ht</item>
+        <item>nf-hamburg</item>
+        <item>nf-hawaii</item>
         <item>hm</item>
+        <item>nf-heiligkreuz-swietokrzyskie</item>
+        <item>nf-hessen</item>
         <item>hn</item>
+        <item>nf-ibiza</item>
+        <item>nf-idaho</item>
+        <item>nf-illinois</item>
+        <item>nf-indiana</item>
         <item>in</item>
         <item>id</item>
+        <item>nf-iowa</item>
         <item>iq</item>
         <item>ir</item>
         <item>ie</item>
@@ -120,116 +198,235 @@
         <item>im</item>
         <item>il</item>
         <item>it</item>
+        <item>nf-iwano-frankiwsk</item>
         <item>jm</item>
         <item>jp</item>
         <item>ye</item>
         <item>je</item>
         <item>jo</item>
+        <item>nf-jura</item>
         <item>ky</item>
+        <item>nf-kalifornien</item>
         <item>kh</item>
         <item>cm</item>
         <item>ca</item>
         <item>es-cn</item>
+        <item>nf-kansas</item>
         <item>es-cb</item>
+        <item>nf-karnten</item>
+        <item>nf-karnten-dienstflagge</item>
+        <item>nf-karpatenvorland-podkarpackie</item>
         <item>kz</item>
-        <item>es-cl</item>
         <item>es-cm</item>
+        <item>es-cl</item>
         <item>es-ct</item>
         <item>qa</item>
         <item>ke</item>
+        <item>nf-kentucky</item>
+        <item>nf-kiew</item>
         <item>kg</item>
         <item>ki</item>
+        <item>nf-kirowohrad</item>
+        <item>nf-kleinpolen-malopolskie</item>
         <item>cc</item>
         <item>co</item>
         <item>km</item>
         <item>cg</item>
         <item>cd</item>
+        <item>nf-korsika</item>
         <item>xk</item>
+        <item>nf-krim</item>
         <item>hr</item>
         <item>cu</item>
+        <item>nf-kujawien-pommern-kujawsko-pomorskie</item>
         <item>iq-kr</item>
         <item>kw</item>
+        <item>nf-la-gomera</item>
+        <item>nf-la-palma</item>
         <item>es-ri</item>
+        <item>nf-languedoc-roussillon</item>
+        <item>nf-lanzarote</item>
         <item>la</item>
+        <item>nf-lara</item>
+        <item>nf-latium</item>
+        <item>nf-lebus-lubuskie</item>
         <item>ls</item>
         <item>lv</item>
         <item>lb</item>
         <item>lr</item>
         <item>ly</item>
         <item>li</item>
+        <item>nf-limburg</item>
+        <item>nf-limousin</item>
         <item>lt</item>
+        <item>nf-lodsch-lodzkie</item>
+        <item>nf-lombardei</item>
+        <item>nf-lothringen-lorraine</item>
+        <item>nf-louisiana</item>
+        <item>nf-lublin-lubelskie</item>
+        <item>nf-luhansk</item>
+        <item>nf-luttich</item>
         <item>lu</item>
+        <item>nf-luzern</item>
+        <item>nf-lwiw</item>
         <item>mg</item>
         <item>pt-30</item>
         <item>es-md</item>
+        <item>nf-maine</item>
         <item>mw</item>
         <item>my</item>
         <item>mv</item>
         <item>ml</item>
+        <item>nf-mallorca</item>
         <item>mt</item>
+        <item>nf-manitoba</item>
         <item>ma</item>
         <item>mh</item>
         <item>mq</item>
+        <item>nf-martinique</item>
+        <item>nf-maryland</item>
+        <item>nf-masowien-mazowieckie</item>
+        <item>nf-massachusetts</item>
         <item>mr</item>
         <item>mu</item>
         <item>yt</item>
-        <item>es-ml</item>
+        <item>nf-mayotte</item>
+        <item>nf-mecklenburg-vorpommern</item>
+        <item>nf-menorca</item>
         <item>mx</item>
+        <item>nf-michigan</item>
+        <item>nf-midi-pyrenees</item>
         <item>fm</item>
+        <item>nf-minnesota</item>
+        <item>nf-miranda</item>
+        <item>nf-mississippi</item>
+        <item>nf-missouri</item>
         <item>mc</item>
+        <item>nf-monagas</item>
         <item>mn</item>
+        <item>nf-montana</item>
         <item>me</item>
         <item>ms</item>
         <item>mz</item>
         <item>es-mu</item>
         <item>mm</item>
+        <item>nf-mykolajiw</item>
+        <item>nf-merida</item>
         <item>na</item>
+        <item>nf-namur</item>
         <item>nato</item>
         <item>nr</item>
         <item>es-na</item>
+        <item>nf-nebraska</item>
         <item>np</item>
+        <item>nf-neubraunschweig</item>
+        <item>nf-neuenburg-neuchatel</item>
+        <item>nf-neufundland-und-labrador</item>
         <item>nc</item>
+        <item>nf-neuschottland</item>
         <item>nz</item>
+        <item>nf-neusudwales-new-south-wales</item>
+        <item>nf-nevada</item>
+        <item>nf-new-hampshire</item>
+        <item>nf-new-jersey</item>
+        <item>nf-new-mexico</item>
+        <item>nf-new-york</item>
         <item>ni</item>
+        <item>nf-nidwalden</item>
         <item>nl</item>
+        <item>nf-niederosterreich</item>
+        <item>nf-niederosterreich-dienstflagge</item>
+        <item>nf-niedersachsen</item>
         <item>ne</item>
         <item>ng</item>
         <item>nu</item>
+        <item>nf-nord-dakota-north-dakota</item>
+        <item>nf-nord-pas-de-calais</item>
+        <item>nf-nordbrabant</item>
+        <item>nf-nordholland-noord-holland</item>
         <item>gb-nir</item>
+        <item>nf-nordirland</item>
         <item>kp</item>
         <item>mp</item>
         <item>mk</item>
+        <item>nf-nordrhein-westfalen</item>
+        <item>nf-nordterritorium-northern-territory</item>
+        <item>nf-nordwest-territorien</item>
         <item>nf</item>
         <item>no</item>
+        <item>nf-nueva-esparta</item>
+        <item>nf-nunavut</item>
+        <item>nf-obere-normandie-haute-normandie</item>
+        <item>nf-oberosterreich</item>
+        <item>nf-oberosterreich-dienstflagge</item>
+        <item>nf-obwalden</item>
+        <item>nf-odessa</item>
+        <item>nf-ohio</item>
+        <item>nf-oklahoma</item>
         <item>om</item>
+        <item>nf-ontario</item>
+        <item>nf-oppeln-opolskie</item>
+        <item>nf-oregon</item>
         <item>eac</item>
         <item>at</item>
+        <item>nf-ostflandern</item>
+        <item>nf-overijssel</item>
         <item>pk</item>
         <item>ps</item>
         <item>pw</item>
         <item>pa</item>
         <item>pg</item>
         <item>py</item>
+        <item>nf-pays-de-la-loire</item>
+        <item>nf-pennsylvania</item>
         <item>pe</item>
         <item>ph</item>
+        <item>nf-picardie</item>
         <item>pn</item>
+        <item>nf-podlachien-podlaskie</item>
+        <item>nf-poitou-charentes</item>
         <item>pl</item>
+        <item>nf-poltawa</item>
+        <item>nf-pommern-pomorskie</item>
         <item>pt</item>
+        <item>nf-portuguesa</item>
         <item>pr</item>
+        <item>nf-queensland</item>
+        <item>nf-quebec</item>
         <item>md</item>
+        <item>nf-rheinland-pfalz</item>
+        <item>nf-rhode-island</item>
+        <item>nf-rhone-alpes</item>
+        <item>nf-riwne</item>
         <item>rw</item>
         <item>ro</item>
         <item>ru</item>
         <item>re</item>
+        <item>nf-reunion</item>
+        <item>nf-saarland</item>
         <item>bq-se</item>
+        <item>nf-sachsen</item>
+        <item>nf-sachsen-anhalt</item>
         <item>sb</item>
+        <item>nf-salzburg-bundesland</item>
+        <item>nf-salzburg-dienstflagge</item>
         <item>zm</item>
         <item>ws</item>
         <item>sm</item>
+        <item>nf-sankt-gallen</item>
+        <item>nf-saporischschja</item>
+        <item>nf-sardinien</item>
+        <item>nf-saskatchewan</item>
         <item>sa</item>
+        <item>nf-schaffhausen</item>
+        <item>nf-schlesien-slaskie</item>
+        <item>nf-schleswig-holstein</item>
         <item>gb-sct</item>
+        <item>nf-schottland</item>
         <item>se</item>
         <item>ch</item>
+        <item>nf-schwyz</item>
+        <item>nf-schytomyr</item>
         <item>sn</item>
         <item>rs</item>
         <item>sc</item>
@@ -239,6 +436,7 @@
         <item>sx</item>
         <item>sk</item>
         <item>si</item>
+        <item>nf-solothurn</item>
         <item>so</item>
         <item>hk</item>
         <item>mo</item>
@@ -253,26 +451,48 @@
         <item>mf</item>
         <item>pm</item>
         <item>vc</item>
+        <item>nf-steiermark</item>
+        <item>nf-steiermark-dienstflagge</item>
+        <item>nf-sucre</item>
         <item>za</item>
         <item>sd</item>
+        <item>nf-sudaustralien-south-australia</item>
         <item>gs</item>
+        <item>nf-sudholland-zuid-holland</item>
         <item>kr</item>
         <item>ss</item>
+        <item>nf-sumy</item>
         <item>sr</item>
         <item>sy</item>
         <item>st</item>
         <item>tj</item>
         <item>tw</item>
         <item>tz</item>
+        <item>nf-tasmanien</item>
+        <item>nf-teneriffa</item>
+        <item>nf-tennessee</item>
+        <item>nf-ternopil</item>
+        <item>nf-tessin-ticino</item>
+        <item>nf-texas</item>
         <item>th</item>
+        <item>nf-thurgau</item>
+        <item>nf-thuringen</item>
         <item>tl</item>
+        <item>nf-tirol</item>
+        <item>nf-tirol-dienstflagge</item>
         <item>tg</item>
         <item>tk</item>
         <item>to</item>
+        <item>nf-torres-strait-inseln</item>
+        <item>nf-transkarpatien</item>
         <item>tt</item>
         <item>sh-ta</item>
+        <item>nf-trujillo</item>
         <item>td</item>
         <item>cz</item>
+        <item>nf-tscherkassy</item>
+        <item>nf-tschernihiw</item>
+        <item>nf-tscherniwzi</item>
         <item>tn</item>
         <item>tr</item>
         <item>tm</item>
@@ -281,32 +501,66 @@
         <item>ug</item>
         <item>ua</item>
         <item>hu</item>
+        <item>nf-uri</item>
         <item>uy</item>
         <item>uz</item>
+        <item>nf-utah</item>
+        <item>nf-utrecht</item>
         <item>es-vc</item>
         <item>vu</item>
+        <item>nf-vargas</item>
         <item>va</item>
         <item>ve</item>
         <item>ae</item>
         <item>us</item>
         <item>gb</item>
         <item>un</item>
+        <item>nf-vermont</item>
+        <item>nf-victoria</item>
         <item>vn</item>
+        <item>nf-virginia</item>
+        <item>nf-vorarlberg</item>
+        <item>nf-vorarlberg-dienstflagge</item>
         <item>gb-wls</item>
+        <item>nf-wales</item>
         <item>wf</item>
+        <item>nf-wallonisch-brabant</item>
+        <item>nf-washington</item>
         <item>cx</item>
+        <item>nf-westaustralien-western-australia</item>
+        <item>nf-westflandern</item>
+        <item>nf-westpommern-zachodniopomorskie</item>
         <item>eh</item>
+        <item>nf-wien-bundesland</item>
+        <item>nf-wien-dienstflagge</item>
+        <item>nf-winnyzja</item>
+        <item>nf-wisconsin</item>
+        <item>nf-wolhynien</item>
+        <item>nf-wyoming</item>
+        <item>nf-yaracuy</item>
+        <item>nf-yukon-territorium</item>
+        <item>nf-zeeland-seeland</item>
         <item>cf</item>
+        <item>nf-zug</item>
+        <item>nf-zulia</item>
+        <item>nf-zurich</item>
         <item>cy</item>
         <item>ax</item>
+        <item>nf-ile-de-france</item>
     </string-array>
     <string-array name="country_names">
         <item>Kein Land</item>
+        <item>Aargau</item>
+        <item>Aborigines</item>
         <item>Afghanistan</item>
         <item>Afrikanische Union</item>
         <item>Ägypten</item>
+        <item>Alabama</item>
+        <item>Alaska</item>
         <item>Albanien</item>
+        <item>Alberta</item>
         <item>Algerien</item>
+        <item>Amazonas</item>
         <item>Amerikanisch-Samoa</item>
         <item>Amerikanische Jungferninseln</item>
         <item>Amerikanische Überseeinseln</item>
@@ -316,10 +570,19 @@
         <item>Anguilla</item>
         <item>Antarktis</item>
         <item>Antigua und Barbuda</item>
+        <item>Antwerpen</item>
+        <item>Anzoátegui</item>
+        <item>Appenzell-Ausserrhoden</item>
+        <item>Appenzell-Innerrhoden</item>
+        <item>Apure</item>
         <item>Äquatorialguinea</item>
+        <item>Aquitanien (Aquitaine)</item>
         <item>Arabische Liga</item>
         <item>Aragonien</item>
+        <item>Aragua</item>
         <item>Argentinien</item>
+        <item>Arizona</item>
+        <item>Arkansas</item>
         <item>Armenien</item>
         <item>Aruba</item>
         <item>Ascension</item>
@@ -328,70 +591,123 @@
         <item>Asturien</item>
         <item>Äthiopien</item>
         <item>Australien</item>
+        <item>Australisches Hauptstadtterritorium (Australian Capital Territory)</item>
+        <item>Auvergne</item>
         <item>Azoren</item>
+        <item>Baden-Württemberg</item>
         <item>Bahamas</item>
         <item>Bahrain</item>
         <item>Balearische Inseln</item>
         <item>Bangladesch</item>
         <item>Barbados</item>
+        <item>Barinas</item>
+        <item>Basel-Land</item>
+        <item>Basel-Stadt</item>
         <item>Baskenland</item>
+        <item>Basse-Normandie</item>
+        <item>Bayern</item>
         <item>Belarus</item>
         <item>Belgien</item>
         <item>Belize</item>
         <item>Benin</item>
+        <item>Berlin</item>
         <item>Bermuda</item>
+        <item>Bern</item>
         <item>Bhutan</item>
         <item>Bolivien</item>
+        <item>Bolívar</item>
         <item>Bonaire</item>
         <item>Bonaire, Sint Eustatius und Saba</item>
         <item>Bosnien und Herzegowina</item>
         <item>Botsuana</item>
         <item>Bouvetinsel</item>
+        <item>Brandenburg</item>
         <item>Brasilien</item>
+        <item>Bremen</item>
+        <item>Bretagne</item>
+        <item>Britisch Kolumbien</item>
         <item>Britische Jungferninseln</item>
         <item>Britisches Territorium im Indischen Ozean</item>
         <item>Brunei Darussalam</item>
         <item>Bulgarien</item>
+        <item>Burgenland</item>
+        <item>Burgenland (Dienstflagge)</item>
+        <item>Burgund (Bourgogne)</item>
         <item>Burkina Faso</item>
         <item>Burundi</item>
         <item>Cabo Verde</item>
+        <item>Carabobo</item>
         <item>CEFTA</item>
+        <item>Centre</item>
+        <item>Champagne-Ardenne</item>
+        <item>Charkiw</item>
+        <item>Cherson</item>
         <item>Chile</item>
         <item>China</item>
+        <item>Chmelnyzkyj</item>
+        <item>Cojedes</item>
+        <item>Colorado</item>
+        <item>Connecticut</item>
         <item>Cookinseln</item>
         <item>Costa Rica</item>
         <item>Curaçao</item>
         <item>Côte d’Ivoire</item>
         <item>Dänemark</item>
+        <item>Delaware</item>
+        <item>Delta Amacuro</item>
         <item>Deutschland</item>
+        <item>Dnipropetrowsk</item>
         <item>Dominica</item>
         <item>Dominikanische Republik</item>
+        <item>Donezk</item>
+        <item>Drenthe</item>
         <item>Dschibuti</item>
         <item>Ecuador</item>
+        <item>El Hierro</item>
         <item>El Salvador</item>
+        <item>Elsass (Alsace)</item>
+        <item>England</item>
         <item>England</item>
         <item>Eritrea</item>
+        <item>Ermland-Masuren (Warmińsko-Mazurskie)</item>
         <item>Estland</item>
         <item>Eswatini</item>
         <item>Europäische Union</item>
         <item>Extremadura</item>
+        <item>Falcón</item>
         <item>Falklandinseln</item>
         <item>Färöer</item>
         <item>Fidschi</item>
         <item>Finnland</item>
+        <item>Flämisch-Brabant</item>
+        <item>Flevoland</item>
+        <item>Florida</item>
+        <item>Franche-Comté</item>
         <item>Frankreich</item>
         <item>Französisch-Guayana</item>
         <item>Französisch-Polynesien</item>
         <item>Französische Süd- und Antarktisgebiete</item>
+        <item>Freiburg</item>
+        <item>Friesland (Fryslân)</item>
+        <item>Fuerteventura</item>
         <item>Gabun</item>
         <item>Galicien</item>
         <item>Gambia</item>
+        <item>Gelderland</item>
+        <item>Genf / Genève</item>
+        <item>Georgia</item>
         <item>Georgien</item>
         <item>Ghana</item>
         <item>Gibraltar</item>
+        <item>Glarus</item>
+        <item>Gran Canaria</item>
+        <item>Graubünden / Grischun</item>
         <item>Grenada</item>
         <item>Griechenland</item>
+        <item>Groningen</item>
         <item>Grönland</item>
+        <item>Großpolen (Wielkopolskie)</item>
+        <item>Guadeloupe</item>
         <item>Guadeloupe</item>
         <item>Guam</item>
         <item>Guatemala</item>
@@ -399,11 +715,21 @@
         <item>Guinea</item>
         <item>Guinea-Bissau</item>
         <item>Guyana</item>
+        <item>Guárico</item>
         <item>Haiti</item>
+        <item>Hamburg</item>
+        <item>Hawaii</item>
         <item>Heard und McDonaldinseln</item>
+        <item>Heiligkreuz (Świętokrzyskie)</item>
+        <item>Hessen</item>
         <item>Honduras</item>
+        <item>Ibiza</item>
+        <item>Idaho</item>
+        <item>Illinois</item>
+        <item>Indiana</item>
         <item>Indien</item>
         <item>Indonesien</item>
+        <item>Iowa</item>
         <item>Irak</item>
         <item>Iran</item>
         <item>Irland</item>
@@ -411,116 +737,235 @@
         <item>Isle of Man</item>
         <item>Israel</item>
         <item>Italien</item>
+        <item>Iwano-Frankiwsk</item>
         <item>Jamaika</item>
         <item>Japan</item>
         <item>Jemen</item>
         <item>Jersey</item>
         <item>Jordanien</item>
+        <item>Jura</item>
         <item>Kaimaninseln</item>
+        <item>Kalifornien</item>
         <item>Kambodscha</item>
         <item>Kamerun</item>
         <item>Kanada</item>
         <item>Kanarische Inseln</item>
+        <item>Kansas</item>
         <item>Kantabrien</item>
+        <item>Kärnten</item>
+        <item>Kärnten (Dienstflagge)</item>
+        <item>Karpatenvorland (Podkarpackie)</item>
         <item>Kasachstan</item>
-        <item>Kastilien und León</item>
         <item>Kastilien-La Mancha</item>
+        <item>Kastilien-León</item>
         <item>Katalonien</item>
         <item>Katar</item>
         <item>Kenia</item>
+        <item>Kentucky</item>
+        <item>Kiew</item>
         <item>Kirgisistan</item>
         <item>Kiribati</item>
+        <item>Kirowohrad</item>
+        <item>Kleinpolen (Małopolskie)</item>
         <item>Kokosinseln</item>
         <item>Kolumbien</item>
         <item>Komoren</item>
         <item>Kongo-Brazzaville</item>
         <item>Kongo-Kinshasa</item>
+        <item>Korsika</item>
         <item>Kosovo</item>
+        <item>Krim</item>
         <item>Kroatien</item>
         <item>Kuba</item>
+        <item>Kujawien-Pommern (Kujawsko-Pomorskie)</item>
         <item>Kurdistan (Region)</item>
         <item>Kuwait</item>
+        <item>La Gomera</item>
+        <item>La Palma</item>
         <item>La Rioja</item>
+        <item>Languedoc-Roussillon</item>
+        <item>Lanzarote</item>
         <item>Laos</item>
+        <item>Lara</item>
+        <item>Latium</item>
+        <item>Lebus (Lubuskie)</item>
         <item>Lesotho</item>
         <item>Lettland</item>
         <item>Libanon</item>
         <item>Liberia</item>
         <item>Libyen</item>
         <item>Liechtenstein</item>
+        <item>Limburg</item>
+        <item>Limousin</item>
         <item>Litauen</item>
+        <item>Lodsch (Łódzkie)</item>
+        <item>Lombardei</item>
+        <item>Lothringen (Lorraine)</item>
+        <item>Louisiana</item>
+        <item>Lublin (Lubelskie)</item>
+        <item>Luhansk</item>
+        <item>Lüttich</item>
         <item>Luxemburg</item>
+        <item>Luzern</item>
+        <item>Lwiw</item>
         <item>Madagaskar</item>
         <item>Madeira</item>
         <item>Madrid</item>
+        <item>Maine</item>
         <item>Malawi</item>
         <item>Malaysia</item>
         <item>Malediven</item>
         <item>Mali</item>
+        <item>Mallorca</item>
         <item>Malta</item>
+        <item>Manitoba</item>
         <item>Marokko</item>
         <item>Marshallinseln</item>
         <item>Martinique</item>
+        <item>Martinique</item>
+        <item>Maryland</item>
+        <item>Masowien (Mazowieckie)</item>
+        <item>Massachusetts</item>
         <item>Mauretanien</item>
         <item>Mauritius</item>
         <item>Mayotte</item>
-        <item>Melilla</item>
+        <item>Mayotte</item>
+        <item>Mecklenburg-Vorpommern</item>
+        <item>Menorca</item>
         <item>Mexiko</item>
+        <item>Michigan</item>
+        <item>Midi-Pyrénées</item>
         <item>Mikronesien</item>
+        <item>Minnesota</item>
+        <item>Miranda</item>
+        <item>Mississippi</item>
+        <item>Missouri</item>
         <item>Monaco</item>
+        <item>Monagas</item>
         <item>Mongolei</item>
+        <item>Montana</item>
         <item>Montenegro</item>
         <item>Montserrat</item>
         <item>Mosambik</item>
         <item>Murcia</item>
         <item>Myanmar</item>
+        <item>Mykolajiw</item>
+        <item>Mérida</item>
         <item>Namibia</item>
+        <item>Namur</item>
         <item>NATO</item>
         <item>Nauru</item>
         <item>Navarra</item>
+        <item>Nebraska</item>
         <item>Nepal</item>
+        <item>Neubraunschweig</item>
+        <item>Neuenburg / Neuchatel</item>
+        <item>Neufundland und Labrador</item>
         <item>Neukaledonien</item>
+        <item>Neuschottland</item>
         <item>Neuseeland</item>
+        <item>Neusüdwales (New South Wales)</item>
+        <item>Nevada</item>
+        <item>New Hampshire</item>
+        <item>New Jersey</item>
+        <item>New Mexico</item>
+        <item>New York</item>
         <item>Nicaragua</item>
+        <item>Nidwalden</item>
         <item>Niederlande</item>
+        <item>Niederösterreich</item>
+        <item>Niederösterreich (Dienstflagge)</item>
+        <item>Niedersachsen</item>
         <item>Niger</item>
         <item>Nigeria</item>
         <item>Niue</item>
+        <item>Nord Dakota (North Dakota)</item>
+        <item>Nord-Pas-de-Calais</item>
+        <item>Nordbrabant</item>
+        <item>Nordholland (Noord-Holland)</item>
+        <item>Nordirland</item>
         <item>Nordirland</item>
         <item>Nordkorea</item>
         <item>Nördliche Marianen</item>
         <item>Nordmazedonien</item>
+        <item>Nordrhein-Westfalen</item>
+        <item>Nordterritorium (Northern Territory)</item>
+        <item>Nordwest Territorien</item>
         <item>Norfolkinsel</item>
         <item>Norwegen</item>
+        <item>Nueva Esparta</item>
+        <item>Nunavut</item>
+        <item>Obere Normandie (Haute-Normandie)</item>
+        <item>Oberösterreich</item>
+        <item>Oberösterreich (Dienstflagge)</item>
+        <item>Obwalden</item>
+        <item>Odessa</item>
+        <item>Ohio</item>
+        <item>Oklahoma</item>
         <item>Oman</item>
+        <item>Ontario</item>
+        <item>Oppeln (Opolskie)</item>
+        <item>Oregon</item>
         <item>Ostafrikanische Gemeinschaft</item>
         <item>Österreich</item>
+        <item>Ostflandern</item>
+        <item>Overijssel</item>
         <item>Pakistan</item>
         <item>Palästinensische Autonomiegebiete</item>
         <item>Palau</item>
         <item>Panama</item>
         <item>Papua-Neuguinea</item>
         <item>Paraguay</item>
+        <item>Pays de la Loire</item>
+        <item>Pennsylvania</item>
         <item>Peru</item>
         <item>Philippinen</item>
+        <item>Picardie</item>
         <item>Pitcairninseln</item>
+        <item>Podlachien (Podlaskie)</item>
+        <item>Poitou-Charentes</item>
         <item>Polen</item>
+        <item>Poltawa</item>
+        <item>Pommern (Pomorskie)</item>
         <item>Portugal</item>
+        <item>Portuguesa</item>
         <item>Puerto Rico</item>
+        <item>Queensland</item>
+        <item>Québec</item>
         <item>Republik Moldau</item>
+        <item>Rheinland-Pfalz</item>
+        <item>Rhode Island</item>
+        <item>Rhône-Alpes</item>
+        <item>Riwne</item>
         <item>Ruanda</item>
         <item>Rumänien</item>
         <item>Russland</item>
         <item>Réunion</item>
+        <item>Réunion</item>
+        <item>Saarland</item>
         <item>Saba</item>
+        <item>Sachsen</item>
+        <item>Sachsen-Anhalt</item>
         <item>Salomonen</item>
+        <item>Salzburg (Bundesland)</item>
+        <item>Salzburg (Dienstflagge)</item>
         <item>Sambia</item>
         <item>Samoa</item>
         <item>San Marino</item>
+        <item>Sankt Gallen</item>
+        <item>Saporischschja</item>
+        <item>Sardinien</item>
+        <item>Saskatchewan</item>
         <item>Saudi-Arabien</item>
+        <item>Schaffhausen</item>
+        <item>Schlesien (Śląskie)</item>
+        <item>Schleswig-Holstein</item>
+        <item>Schottland</item>
         <item>Schottland</item>
         <item>Schweden</item>
         <item>Schweiz</item>
+        <item>Schwyz</item>
+        <item>Schytomyr</item>
         <item>Senegal</item>
         <item>Serbien</item>
         <item>Seychellen</item>
@@ -530,6 +975,7 @@
         <item>Sint Maarten</item>
         <item>Slowakei</item>
         <item>Slowenien</item>
+        <item>Solothurn</item>
         <item>Somalia</item>
         <item>Sonderverwaltungsregion Hongkong</item>
         <item>Sonderverwaltungsregion Macau</item>
@@ -544,26 +990,48 @@
         <item>St. Martin</item>
         <item>St. Pierre und Miquelon</item>
         <item>St. Vincent und die Grenadinen</item>
+        <item>Steiermark</item>
+        <item>Steiermark (Dienstflagge)</item>
+        <item>Sucre</item>
         <item>Südafrika</item>
         <item>Sudan</item>
+        <item>Südaustralien (South Australia)</item>
         <item>Südgeorgien und die Südlichen Sandwichinseln</item>
+        <item>Südholland (Zuid-Holland)</item>
         <item>Südkorea</item>
         <item>Südsudan</item>
+        <item>Sumy</item>
         <item>Suriname</item>
         <item>Syrien</item>
         <item>São Tomé und Príncipe</item>
         <item>Tadschikistan</item>
         <item>Taiwan</item>
         <item>Tansania</item>
+        <item>Tasmanien</item>
+        <item>Teneriffa</item>
+        <item>Tennessee</item>
+        <item>Ternopil</item>
+        <item>Tessin / Ticino</item>
+        <item>Texas</item>
         <item>Thailand</item>
+        <item>Thurgau</item>
+        <item>Thüringen</item>
         <item>Timor-Leste</item>
+        <item>Tirol</item>
+        <item>Tirol (Dienstflagge)</item>
         <item>Togo</item>
         <item>Tokelau</item>
         <item>Tonga</item>
+        <item>Torres Strait Inseln</item>
+        <item>Transkarpatien</item>
         <item>Trinidad und Tobago</item>
         <item>Tristan da Cunha</item>
+        <item>Trujillo</item>
         <item>Tschad</item>
         <item>Tschechien</item>
+        <item>Tscherkassy</item>
+        <item>Tschernihiw</item>
+        <item>Tscherniwzi</item>
         <item>Tunesien</item>
         <item>Türkei</item>
         <item>Turkmenistan</item>
@@ -572,23 +1040,51 @@
         <item>Uganda</item>
         <item>Ukraine</item>
         <item>Ungarn</item>
+        <item>Uri</item>
         <item>Uruguay</item>
         <item>Usbekistan</item>
-        <item>Valencianische Gemeinschaft</item>
+        <item>Utah</item>
+        <item>Utrecht</item>
+        <item>Valencia</item>
         <item>Vanuatu</item>
+        <item>Vargas</item>
         <item>Vatikanstadt</item>
         <item>Venezuela</item>
         <item>Vereinigte Arabische Emirate</item>
         <item>Vereinigte Staaten</item>
         <item>Vereinigtes Königreich</item>
         <item>Vereinte Nationen</item>
+        <item>Vermont</item>
+        <item>Victoria</item>
         <item>Vietnam</item>
+        <item>Virginia</item>
+        <item>Vorarlberg</item>
+        <item>Vorarlberg (Dienstflagge)</item>
+        <item>Wales</item>
         <item>Wales</item>
         <item>Wallis und Futuna</item>
+        <item>Wallonisch-Brabant</item>
+        <item>Washington</item>
         <item>Weihnachtsinsel</item>
+        <item>Westaustralien (Western Australia)</item>
+        <item>Westflandern</item>
+        <item>Westpommern (Zachodniopomorskie)</item>
         <item>Westsahara</item>
+        <item>Wien (Bundesland)</item>
+        <item>Wien (Dienstflagge)</item>
+        <item>Winnyzja</item>
+        <item>Wisconsin</item>
+        <item>Wolhynien</item>
+        <item>Wyoming</item>
+        <item>Yaracuy</item>
+        <item>Yukon Territorium</item>
+        <item>Zeeland (Seeland)</item>
         <item>Zentralafrikanische Republik</item>
+        <item>Zug</item>
+        <item>Zulia</item>
+        <item>Zürich</item>
         <item>Zypern</item>
         <item>Ålandinseln</item>
+        <item>Île-de-France</item>
     </string-array>
 </resources>
