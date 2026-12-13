@@ -18,6 +18,7 @@
         <item>as</item>
         <item>vi</item>
         <item>um</item>
+        <item>es-an</item>
         <item>ad</item>
         <item>ao</item>
         <item>ai</item>
@@ -25,6 +26,7 @@
         <item>ag</item>
         <item>gq</item>
         <item>arab</item>
+        <item>es-ar</item>
         <item>ar</item>
         <item>am</item>
         <item>aw</item>
@@ -36,6 +38,7 @@
         <item>pt-20</item>
         <item>bs</item>
         <item>bh</item>
+        <item>es-ib</item>
         <item>bd</item>
         <item>bb</item>
         <item>es-pv</item>
@@ -123,7 +126,11 @@
         <item>kh</item>
         <item>cm</item>
         <item>ca</item>
+        <item>es-cn</item>
+        <item>es-cb</item>
         <item>kz</item>
+        <item>es-cl</item>
+        <item>es-cm</item>
         <item>es-ct</item>
         <item>qa</item>
         <item></item>
@@ -162,6 +169,7 @@
         <item>mr</item>
         <item>mu</item>
         <item>yt</item>
+        <item>es-ml</item>
         <item>mx</item>
         <item>fm</item>
         <item>mc</item>
@@ -173,6 +181,7 @@
         <item>na</item>
         <item>nato</item>
         <item>nr</item>
+        <item>es-na</item>
         <item>np</item>
         <item>nc</item>
         <item>nz</item>
@@ -269,6 +278,7 @@
         <item>hu</item>
         <item>uy</item>
         <item>uz</item>
+        <item>es-vc</item>
         <item>vu</item>
         <item>va</item>
         <item>ve</item>
@@ -294,6 +304,7 @@
         <item>Amerikanisch-Samoa</item>
         <item>Amerikanische Jungferninseln</item>
         <item>Amerikanische Überseeinseln</item>
+        <item>Andalusien</item>
         <item>Andorra</item>
         <item>Angola</item>
         <item>Anguilla</item>
@@ -301,6 +312,7 @@
         <item>Antigua und Barbuda</item>
         <item>Äquatorialguinea</item>
         <item>Arabische Liga</item>
+        <item>Aragonien</item>
         <item>Argentinien</item>
         <item>Armenien</item>
         <item>Aruba</item>
@@ -312,6 +324,7 @@
         <item>Azoren</item>
         <item>Bahamas</item>
         <item>Bahrain</item>
+        <item>Balearische Inseln</item>
         <item>Bangladesch</item>
         <item>Barbados</item>
         <item>Baskenland</item>
@@ -399,7 +412,11 @@
         <item>Kambodscha</item>
         <item>Kamerun</item>
         <item>Kanada</item>
+        <item>Kanarische Inseln</item>
+        <item>Kantabrien</item>
         <item>Kasachstan</item>
+        <item>Kastilien und León</item>
+        <item>Kastilien-La Mancha</item>
         <item>Katalonien</item>
         <item>Katar</item>
         <item>Kein Land</item>
@@ -438,6 +455,7 @@
         <item>Mauretanien</item>
         <item>Mauritius</item>
         <item>Mayotte</item>
+        <item>Melilla</item>
         <item>Mexiko</item>
         <item>Mikronesien</item>
         <item>Monaco</item>
@@ -449,6 +467,7 @@
         <item>Namibia</item>
         <item>NATO</item>
         <item>Nauru</item>
+        <item>Navarra</item>
         <item>Nepal</item>
         <item>Neukaledonien</item>
         <item>Neuseeland</item>
@@ -545,6 +564,7 @@
         <item>Ungarn</item>
         <item>Uruguay</item>
         <item>Usbekistan</item>
+        <item>Valencianische Gemeinschaft</item>
         <item>Vanuatu</item>
         <item>Vatikanstadt</item>
         <item>Venezuela</item>

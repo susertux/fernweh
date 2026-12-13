@@ -69,7 +69,7 @@ object TripStorage {
             hasImage = true,
             returnMillis = returnTrip,
             notifyDaysBefore = 3,
-            countryCode = "es"
+            countryCode = "es-ib" // Balearische Inseln (Mallorca)
         )
         val target = backgroundFile(context, DEMO_TRIP_ID)
         if (!target.exists()) {
