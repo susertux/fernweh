@@ -6,3 +6,9 @@ Lizenz:  Public Domain — freie Nutzung, auch kommerziell, ohne Attribution.
 
 flagcdn.com bittet um einen Backlink auf https://flagpedia.net/ (siehe README.md).
 Heruntergeladen am 2026-12-13.
+
+Zusätzlich „Other flags“ (Organisationen/Regionen: eu, un, nato, arab, asean, afu,
+eac, cefta, es-ct, es-ga, es-pv, iq-kr, pt-20, pt-30, bq-bo, bq-se, sh-ac, sh-hl,
+sh-ta): SVGs von lipis/flag-icons (https://flagicons.lipis.dev/, MIT-Lizenz,
+https://github.com/lipis/flag-icons/blob/main/LICENSE) via jsDelivr, lokal mit
+rsvg-convert nach PNG 320x240 konvertiert. Lizenz: MIT — dieser Vermerk genügt.

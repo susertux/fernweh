@@ -10,10 +10,9 @@
         <item>7</item>
     </integer-array>
     <string-array name="country_codes">
-        <item></item>
         <item>af</item>
+        <item>afu</item>
         <item>eg</item>
-        <item>ax</item>
         <item>al</item>
         <item>dz</item>
         <item>as</item>
@@ -25,16 +24,21 @@
         <item>aq</item>
         <item>ag</item>
         <item>gq</item>
+        <item>arab</item>
         <item>ar</item>
         <item>am</item>
         <item>aw</item>
+        <item>sh-ac</item>
+        <item>asean</item>
         <item>az</item>
         <item>et</item>
         <item>au</item>
+        <item>pt-20</item>
         <item>bs</item>
         <item>bh</item>
         <item>bd</item>
         <item>bb</item>
+        <item>es-pv</item>
         <item>by</item>
         <item>be</item>
         <item>bz</item>
@@ -42,6 +46,7 @@
         <item>bm</item>
         <item>bt</item>
         <item>bo</item>
+        <item>bq-bo</item>
         <item>bq</item>
         <item>ba</item>
         <item>bw</item>
@@ -54,6 +59,7 @@
         <item>bf</item>
         <item>bi</item>
         <item>cv</item>
+        <item>cefta</item>
         <item>cl</item>
         <item>cn</item>
         <item>ck</item>
@@ -71,6 +77,7 @@
         <item>er</item>
         <item>ee</item>
         <item>sz</item>
+        <item>eu</item>
         <item>fk</item>
         <item>fo</item>
         <item>fj</item>
@@ -80,6 +87,7 @@
         <item>pf</item>
         <item>tf</item>
         <item>ga</item>
+        <item>es-ga</item>
         <item>gm</item>
         <item>ge</item>
         <item>gh</item>
@@ -116,7 +124,9 @@
         <item>cm</item>
         <item>ca</item>
         <item>kz</item>
+        <item>es-ct</item>
         <item>qa</item>
+        <item></item>
         <item>ke</item>
         <item>kg</item>
         <item>ki</item>
@@ -128,6 +138,7 @@
         <item>xk</item>
         <item>hr</item>
         <item>cu</item>
+        <item>iq-kr</item>
         <item>kw</item>
         <item>la</item>
         <item>ls</item>
@@ -139,6 +150,7 @@
         <item>lt</item>
         <item>lu</item>
         <item>mg</item>
+        <item>pt-30</item>
         <item>mw</item>
         <item>my</item>
         <item>mv</item>
@@ -159,6 +171,7 @@
         <item>mz</item>
         <item>mm</item>
         <item>na</item>
+        <item>nato</item>
         <item>nr</item>
         <item>np</item>
         <item>nc</item>
@@ -175,6 +188,7 @@
         <item>nf</item>
         <item>no</item>
         <item>om</item>
+        <item>eac</item>
         <item>at</item>
         <item>pk</item>
         <item>ps</item>
@@ -193,6 +207,7 @@
         <item>ro</item>
         <item>ru</item>
         <item>re</item>
+        <item>bq-se</item>
         <item>sb</item>
         <item>zm</item>
         <item>ws</item>
@@ -218,6 +233,7 @@
         <item>lk</item>
         <item>bl</item>
         <item>sh</item>
+        <item>sh-hl</item>
         <item>kn</item>
         <item>lc</item>
         <item>mf</item>
@@ -240,6 +256,7 @@
         <item>tk</item>
         <item>to</item>
         <item>tt</item>
+        <item>sh-ta</item>
         <item>td</item>
         <item>cz</item>
         <item>tn</item>
@@ -258,6 +275,7 @@
         <item>ae</item>
         <item>us</item>
         <item>gb</item>
+        <item>un</item>
         <item>vn</item>
         <item>gb-wls</item>
         <item>wf</item>
@@ -265,12 +283,12 @@
         <item>eh</item>
         <item>cf</item>
         <item>cy</item>
+        <item>ax</item>
     </string-array>
     <string-array name="country_names">
-        <item>Kein Land</item>
         <item>Afghanistan</item>
+        <item>Afrikanische Union</item>
         <item>Ägypten</item>
-        <item>Ålandinseln</item>
         <item>Albanien</item>
         <item>Algerien</item>
         <item>Amerikanisch-Samoa</item>
@@ -282,16 +300,21 @@
         <item>Antarktis</item>
         <item>Antigua und Barbuda</item>
         <item>Äquatorialguinea</item>
+        <item>Arabische Liga</item>
         <item>Argentinien</item>
         <item>Armenien</item>
         <item>Aruba</item>
+        <item>Ascension</item>
+        <item>ASEAN</item>
         <item>Aserbaidschan</item>
         <item>Äthiopien</item>
         <item>Australien</item>
+        <item>Azoren</item>
         <item>Bahamas</item>
         <item>Bahrain</item>
         <item>Bangladesch</item>
         <item>Barbados</item>
+        <item>Baskenland</item>
         <item>Belarus</item>
         <item>Belgien</item>
         <item>Belize</item>
@@ -299,6 +322,7 @@
         <item>Bermuda</item>
         <item>Bhutan</item>
         <item>Bolivien</item>
+        <item>Bonaire</item>
         <item>Bonaire, Sint Eustatius und Saba</item>
         <item>Bosnien und Herzegowina</item>
         <item>Botsuana</item>
@@ -311,6 +335,7 @@
         <item>Burkina Faso</item>
         <item>Burundi</item>
         <item>Cabo Verde</item>
+        <item>CEFTA</item>
         <item>Chile</item>
         <item>China</item>
         <item>Cookinseln</item>
@@ -328,6 +353,7 @@
         <item>Eritrea</item>
         <item>Estland</item>
         <item>Eswatini</item>
+        <item>Europäische Union</item>
         <item>Falklandinseln</item>
         <item>Färöer</item>
         <item>Fidschi</item>
@@ -337,6 +363,7 @@
         <item>Französisch-Polynesien</item>
         <item>Französische Süd- und Antarktisgebiete</item>
         <item>Gabun</item>
+        <item>Galicien</item>
         <item>Gambia</item>
         <item>Georgien</item>
         <item>Ghana</item>
@@ -373,7 +400,9 @@
         <item>Kamerun</item>
         <item>Kanada</item>
         <item>Kasachstan</item>
+        <item>Katalonien</item>
         <item>Katar</item>
+        <item>Kein Land</item>
         <item>Kenia</item>
         <item>Kirgisistan</item>
         <item>Kiribati</item>
@@ -385,6 +414,7 @@
         <item>Kosovo</item>
         <item>Kroatien</item>
         <item>Kuba</item>
+        <item>Kurdistan (Region)</item>
         <item>Kuwait</item>
         <item>Laos</item>
         <item>Lesotho</item>
@@ -396,6 +426,7 @@
         <item>Litauen</item>
         <item>Luxemburg</item>
         <item>Madagaskar</item>
+        <item>Madeira</item>
         <item>Malawi</item>
         <item>Malaysia</item>
         <item>Malediven</item>
@@ -416,6 +447,7 @@
         <item>Mosambik</item>
         <item>Myanmar</item>
         <item>Namibia</item>
+        <item>NATO</item>
         <item>Nauru</item>
         <item>Nepal</item>
         <item>Neukaledonien</item>
@@ -432,6 +464,7 @@
         <item>Norfolkinsel</item>
         <item>Norwegen</item>
         <item>Oman</item>
+        <item>Ostafrikanische Gemeinschaft</item>
         <item>Österreich</item>
         <item>Pakistan</item>
         <item>Palästinensische Autonomiegebiete</item>
@@ -450,6 +483,7 @@
         <item>Rumänien</item>
         <item>Russland</item>
         <item>Réunion</item>
+        <item>Saba</item>
         <item>Salomonen</item>
         <item>Sambia</item>
         <item>Samoa</item>
@@ -475,6 +509,7 @@
         <item>Sri Lanka</item>
         <item>St. Barthélemy</item>
         <item>St. Helena</item>
+        <item>St. Helena</item>
         <item>St. Kitts und Nevis</item>
         <item>St. Lucia</item>
         <item>St. Martin</item>
@@ -497,6 +532,7 @@
         <item>Tokelau</item>
         <item>Tonga</item>
         <item>Trinidad und Tobago</item>
+        <item>Tristan da Cunha</item>
         <item>Tschad</item>
         <item>Tschechien</item>
         <item>Tunesien</item>
@@ -515,6 +551,7 @@
         <item>Vereinigte Arabische Emirate</item>
         <item>Vereinigte Staaten</item>
         <item>Vereinigtes Königreich</item>
+        <item>Vereinte Nationen</item>
         <item>Vietnam</item>
         <item>Wales</item>
         <item>Wallis und Futuna</item>
@@ -522,5 +559,6 @@
         <item>Westsahara</item>
         <item>Zentralafrikanische Republik</item>
         <item>Zypern</item>
+        <item>Ålandinseln</item>
     </string-array>
 </resources>
