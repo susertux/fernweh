@@ -77,7 +77,7 @@ Verbindliche Regeln für Agents/Sessions: [AGENTS.md](AGENTS.md).
 
 ## Screenshots
 
-Screenshots oben in der Bildreihe (Phone, Android 17, echtes Gerät; ältere Shots noch AVD Pixel8Pro; Demo-Reise
+Screenshots oben in der Bildreihe (Phone, Android 17, echtes Gerät; Demo-Reise
 „Mallorca 2099" mit Flaggen-Hintergrund) — alle 10 Shots (Phone + Tablet) in
 `assets/store/screenshots/phone/` und `.../tablet/`.
 
@@ -184,8 +184,7 @@ der Signing-Block ist kein ZIP-Eintrag und wird bewusst ausgenommen.
 ### Test am echten Gerät (adb)
 
 Manuelle Widget-Tests laufen auf einem **echten Gerät** (USB-Debugging oder WLAN-adb,
-von Windows und WSL aus per `adb` erreichbar). Der AVD-Emulator auf dem Windows-Host
-bootet hier nicht zuverlässig (WHPX-Boot hängt) und wird deshalb nicht mehr verwendet.
+per `adb` erreichbar).
 
 ```powershell
 adb devices                                            # echtes Gerät muss gelistet sein

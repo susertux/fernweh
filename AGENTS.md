@@ -42,8 +42,7 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
 - Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Windows) bzw.
   `./gradlew :app:testDebugUnitTest` (WSL/Linux) — Countdown-Logik,
   TripStorage-JSON. Änderungen am Widget-Verhalten zusätzlich manuell auf einem
-  **echten Gerät** per adb prüfen (siehe „Test am echten Gerät" unten) — der
-  AVD-Emulator bootet auf dem Windows-Host in dieser Umgebung nicht zuverlässig.
+  **echten Gerät** per adb prüfen (siehe „Test am echten Gerät" unten).
 - **Release-Schema (vereinfacht, seit Dez 2026):** ein Branch `main`, Releases ausschließlich über Tags.
   - Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
   - Tag `vX.Y-unstable.N` pushen → **Pre-Release** (`prerelease=true`; node-semver erkennt das Präfix).
@@ -146,12 +145,10 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 | `app/src/main/res/xml/widget_info.xml` | AppWidget-Provider-Metadaten |
 | `app/src/main/AndroidManifest.xml` | Permissions, Activity, Receiver |
 
-## Test am echten Gerät (adb) — Standard seit Dez 2026
+## Test am echten Gerät (adb)
 
-Der AVD-Emulator auf dem Windows-Host bootet in dieser Umgebung nicht zuverlässig
-(WHPX-Boot hängt, RAM unter der AVD-Empfehlung) — alle manuellen Widget-Tests laufen
-daher auf einem **echten Gerät** (USB-Debugging oder WLAN-adb, von Windows und WSL
-aus per `adb` erreichbar):
+Alle manuellen Widget-Tests laufen auf einem **echten Gerät** (USB-Debugging oder
+WLAN-adb, von Windows und WSL aus per `adb` erreichbar):
 
 ```powershell
 # Windows (PowerShell) bzw. WSL/Linux
