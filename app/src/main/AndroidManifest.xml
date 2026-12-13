@@ -30,10 +30,14 @@
             </intent-filter>
         </activity>
 
-        <!-- Konfigurations-Dialog beim Platzieren eines Widgets (Reise wählbar). -->
+        <!-- Konfigurations-Dialog beim Platzieren eines Widgets (Reise wählbar).
+             exported=true nötig: Der AppWidgetHost des Launchers (Systemprozess)
+             startet die Activity mit APPWIDGET_CONFIGURE — bei exported=false
+             schlägt der Start mit ActivityNotFoundException fehl und das Widget
+             wird verworfen. Die Action ist auf das System beschränkt. -->
         <activity
             android:name=".WidgetConfigActivity"
-            android:exported="false"
+            android:exported="true"
             android:theme="@android:style/Theme.Material.Light.Dialog">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
