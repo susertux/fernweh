@@ -10,6 +10,7 @@
         <item>7</item>
     </integer-array>
     <string-array name="country_codes">
+        <item></item>
         <item>af</item>
         <item>afu</item>
         <item>eg</item>
@@ -135,7 +136,6 @@
         <item>es-cm</item>
         <item>es-ct</item>
         <item>qa</item>
-        <item></item>
         <item>ke</item>
         <item>kg</item>
         <item>ki</item>
@@ -301,6 +301,7 @@
         <item>ax</item>
     </string-array>
     <string-array name="country_names">
+        <item>Kein Land</item>
         <item>Afghanistan</item>
         <item>Afrikanische Union</item>
         <item>Ägypten</item>
@@ -426,7 +427,6 @@
         <item>Kastilien-La Mancha</item>
         <item>Katalonien</item>
         <item>Katar</item>
-        <item>Kein Land</item>
         <item>Kenia</item>
         <item>Kirgisistan</item>
         <item>Kiribati</item>

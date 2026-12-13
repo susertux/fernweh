@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
+import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -49,14 +50,18 @@ class MainActivity : ComponentActivity() {
     private var returnMillis: Long = 0L
     private var editingTripId: Long? = null
     private var pendingImageTripId: Long? = null
+    private var selectedCountryCode: String = ""
 
     private lateinit var spinnerNotify: Spinner
     private val notifyDaysValues by lazy {
         resources.getIntArray(R.array.notify_days_values)
     }
-    private lateinit var spinnerCountry: Spinner
+    private lateinit var spinnerCountry: AutoCompleteTextView
     private val countryCodes by lazy {
         resources.getStringArray(R.array.country_codes)
+    }
+    private val countryNames by lazy {
+        resources.getStringArray(R.array.country_names)
     }
 
     private val requestNotificationPermission =
@@ -115,11 +120,18 @@ class MainActivity : ComponentActivity() {
         tripsEmpty = findViewById(R.id.trips_empty)
         spinnerNotify = findViewById(R.id.spinner_notify)
         spinnerCountry = findViewById(R.id.spinner_country)
-        spinnerCountry.adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_item,
-            resources.getStringArray(R.array.country_names)
-        ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+        spinnerCountry.setAdapter(
+            ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, countryNames)
+        )
+        spinnerCountry.setOnItemClickListener { _, _, position, _ ->
+            // Position bezieht sich auf die gefilterte Liste -> Code über den Text lösen
+            val name = spinnerCountry.text.toString()
+            val idx = countryNames.indexOf(name)
+            selectedCountryCode = if (idx >= 0) countryCodes[idx] else ""
+        }
+        spinnerCountry.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) spinnerCountry.setText(countryNameFor(selectedCountryCode))
+        }
 
         spinnerNotify.adapter = ArrayAdapter(
             this,
@@ -240,7 +252,8 @@ class MainActivity : ComponentActivity() {
         updateDateTimeText()
         updateReturnText()
         setNotifySelection(Trip.NOTIFY_OFF)
-        spinnerCountry.setSelection(0)
+        selectedCountryCode = ""
+        spinnerCountry.setText(countryNames[0])
         btnSave.text = getString(R.string.btn_save)
         showForm()
     }
@@ -253,8 +266,8 @@ class MainActivity : ComponentActivity() {
         updateDateTimeText()
         updateReturnText()
         setNotifySelection(trip.notifyDaysBefore)
-        val countryIdx = countryCodes.indexOf(trip.countryCode)
-        spinnerCountry.setSelection(if (countryIdx >= 0) countryIdx else 0)
+        selectedCountryCode = trip.countryCode
+        spinnerCountry.setText(countryNameFor(trip.countryCode))
         btnSave.text = getString(R.string.btn_update)
         textStatus.text = ""
         showForm()
@@ -267,6 +280,11 @@ class MainActivity : ComponentActivity() {
 
     private fun selectedNotifyDays(): Int =
         notifyDaysValues.getOrElse(spinnerNotify.selectedItemPosition) { Trip.NOTIFY_OFF }
+
+    private fun countryNameFor(code: String): String {
+        val idx = countryCodes.indexOf(code)
+        return if (idx >= 0) countryNames[idx] else countryNames[0]
+    }
 
     private fun showForm() {
         formContainer.visibility = View.VISIBLE
@@ -402,7 +420,10 @@ class MainActivity : ComponentActivity() {
         // Eigenes Foto hat Vorrang (hasImage = Datei existiert); ohne Foto
         // greift beim Rendern die Länderflagge (assets/flags/<code>.png).
         val hasImage = TripStorage.backgroundFile(this, id).exists()
-        val countryCode = countryCodes.getOrElse(spinnerCountry.selectedItemPosition) { "" }
+        // Text gegen die Namensliste matchen (AutoComplete-Position ist gefiltert)
+        val countryName = spinnerCountry.text.toString()
+        val countryIdx = countryNames.indexOf(countryName)
+        val countryCode = if (countryIdx >= 0) countryCodes[countryIdx] else ""
         TripStorage.addOrUpdateTrip(
             this,
             Trip(
