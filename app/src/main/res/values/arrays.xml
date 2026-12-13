@@ -10,141 +10,141 @@
         <item>7</item>
     </integer-array>
     <string-array name="country_codes">
-        <item></item>
-        <item>at</item>
+        <item>eg</item>
+        <item>ar</item>
+        <item>au</item>
         <item>be</item>
+        <item>br</item>
         <item>bg</item>
-        <item>hr</item>
-        <item>cy</item>
-        <item>cz</item>
+        <item>cl</item>
+        <item>cn</item>
+        <item>cr</item>
         <item>dk</item>
+        <item>de</item>
+        <item>do</item>
         <item>ee</item>
         <item>fi</item>
         <item>fr</item>
-        <item>de</item>
         <item>gr</item>
-        <item>hu</item>
-        <item>is</item>
+        <item>in</item>
+        <item>id</item>
         <item>ie</item>
+        <item>is</item>
+        <item>il</item>
         <item>it</item>
+        <item>jp</item>
+        <item>jo</item>
+        <item>ca</item>
+        <item>qa</item>
+        <item></item>
+        <item>co</item>
+        <item>hr</item>
+        <item>cu</item>
         <item>lv</item>
         <item>lt</item>
         <item>lu</item>
         <item>mt</item>
+        <item>ma</item>
+        <item>mx</item>
+        <item>my</item>
+        <item>nz</item>
         <item>nl</item>
         <item>no</item>
+        <item>om</item>
+        <item>at</item>
+        <item>pe</item>
+        <item>ph</item>
         <item>pl</item>
         <item>pt</item>
         <item>ro</item>
+        <item>sa</item>
+        <item>se</item>
+        <item>ch</item>
+        <item>sg</item>
         <item>sk</item>
         <item>si</item>
         <item>es</item>
-        <item>se</item>
-        <item>ch</item>
-        <item>gb</item>
-        <item>ua</item>
-        <item>tr</item>
-        <item>ae</item>
-        <item>sa</item>
-        <item>qa</item>
-        <item>om</item>
-        <item>jo</item>
-        <item>il</item>
-        <item>eg</item>
-        <item>ma</item>
-        <item>tn</item>
         <item>za</item>
-        <item>us</item>
-        <item>ca</item>
-        <item>mx</item>
-        <item>cu</item>
-        <item>do</item>
-        <item>cr</item>
-        <item>br</item>
-        <item>ar</item>
-        <item>cl</item>
-        <item>pe</item>
-        <item>co</item>
-        <item>in</item>
-        <item>th</item>
-        <item>vn</item>
-        <item>my</item>
-        <item>sg</item>
-        <item>id</item>
-        <item>ph</item>
-        <item>jp</item>
         <item>kr</item>
-        <item>cn</item>
-        <item>au</item>
-        <item>nz</item>
+        <item>th</item>
+        <item>cz</item>
+        <item>tn</item>
+        <item>tr</item>
+        <item>ua</item>
+        <item>hu</item>
+        <item>us</item>
+        <item>ae</item>
+        <item>gb</item>
+        <item>vn</item>
+        <item>cy</item>
     </string-array>
     <string-array name="country_names">
-        <item>Kein Land</item>
-        <item>Österreich</item>
+        <item>Ägypten</item>
+        <item>Argentinien</item>
+        <item>Australien</item>
         <item>Belgien</item>
+        <item>Brasilien</item>
         <item>Bulgarien</item>
-        <item>Kroatien</item>
-        <item>Zypern</item>
-        <item>Tschechien</item>
+        <item>Chile</item>
+        <item>China</item>
+        <item>Costa Rica</item>
         <item>Dänemark</item>
+        <item>Deutschland</item>
+        <item>Dominikanische Republik</item>
         <item>Estland</item>
         <item>Finnland</item>
         <item>Frankreich</item>
-        <item>Deutschland</item>
         <item>Griechenland</item>
-        <item>Ungarn</item>
-        <item>Island</item>
+        <item>Indien</item>
+        <item>Indonesien</item>
         <item>Irland</item>
+        <item>Island</item>
+        <item>Israel</item>
         <item>Italien</item>
+        <item>Japan</item>
+        <item>Jordanien</item>
+        <item>Kanada</item>
+        <item>Katar</item>
+        <item>Kein Land</item>
+        <item>Kolumbien</item>
+        <item>Kroatien</item>
+        <item>Kuba</item>
         <item>Lettland</item>
         <item>Litauen</item>
         <item>Luxemburg</item>
         <item>Malta</item>
+        <item>Marokko</item>
+        <item>Mexiko</item>
+        <item>Myanmar</item>
+        <item>Neuseeland</item>
         <item>Niederlande</item>
         <item>Norwegen</item>
+        <item>Oman</item>
+        <item>Österreich</item>
+        <item>Peru</item>
+        <item>Philippinen</item>
         <item>Polen</item>
         <item>Portugal</item>
         <item>Rumänien</item>
+        <item>Saudi-Arabien</item>
+        <item>Schweden</item>
+        <item>Schweiz</item>
+        <item>Singapur</item>
         <item>Slowakei</item>
         <item>Slowenien</item>
         <item>Spanien</item>
-        <item>Schweden</item>
-        <item>Schweiz</item>
-        <item>Vereinigtes Königreich</item>
-        <item>Ukraine</item>
-        <item>Türkei</item>
-        <item>Vereinigte Arabische Emirate</item>
-        <item>Saudi-Arabien</item>
-        <item>Katar</item>
-        <item>Oman</item>
-        <item>Jordanien</item>
-        <item>Israel</item>
-        <item>Ägypten</item>
-        <item>Marokko</item>
-        <item>Tunesien</item>
         <item>Südafrika</item>
-        <item>USA</item>
-        <item>Kanada</item>
-        <item>Mexiko</item>
-        <item>Kuba</item>
-        <item>Dominikanische Republik</item>
-        <item>Costa Rica</item>
-        <item>Brasilien</item>
-        <item>Argentinien</item>
-        <item>Chile</item>
-        <item>Peru</item>
-        <item>Kolumbien</item>
-        <item>Indien</item>
-        <item>Thailand</item>
-        <item>Vietnam</item>
-        <item>Myanmar</item>
-        <item>Singapur</item>
-        <item>Indonesien</item>
-        <item>Philippinen</item>
-        <item>Japan</item>
         <item>Südkorea</item>
-        <item>China</item>
-        <item>Australien</item>
-        <item>Neuseeland</item>
+        <item>Thailand</item>
+        <item>Tschechien</item>
+        <item>Tunesien</item>
+        <item>Türkei</item>
+        <item>Ukraine</item>
+        <item>Ungarn</item>
+        <item>USA</item>
+        <item>Vereinigte Arabische Emirate</item>
+        <item>Vereinigtes Königreich</item>
+        <item>Vietnam</item>
+        <item>Zypern</item>
     </string-array>
 </resources>
