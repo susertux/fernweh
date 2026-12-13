@@ -329,9 +329,11 @@ die nur FOSS-Lizenzen akzeptieren.)
 ### Bildquellen (Länderflaggen)
 
 Die Flaggen in `app/src/main/assets/flags/` stammen von
-[flagcdn.com](https://flagcdn.com/) (Format `w320/<iso-code>.png`), die Bilder
+[flagcdn.com](https://flagcdn.com/) (Format `w320/<code>.png`), die Bilder
 basieren auf [Wikimedia Commons](https://commons.wikimedia.org/) und sind
 **Public Domain** — freie Nutzung auch kommerziell, ohne Attribution.
+Abgedeckt sind alle 249 ISO-3166-1-Länder plus die flagcdn-Sonderfälle
+Kosovo (`xk`) und die vier UK-Länder (`gb-eng`, `gb-nir`, `gb-sct`, `gb-wls`).
 flagcdn.com bittet um einen Backlink auf [flagpedia.net](https://flagpedia.net/).
 
 ---

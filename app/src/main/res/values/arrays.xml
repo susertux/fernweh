@@ -67,6 +67,7 @@
         <item>dj</item>
         <item>ec</item>
         <item>sv</item>
+        <item>gb-eng</item>
         <item>er</item>
         <item>ee</item>
         <item>sz</item>
@@ -124,6 +125,7 @@
         <item>km</item>
         <item>cg</item>
         <item>cd</item>
+        <item>xk</item>
         <item>hr</item>
         <item>cu</item>
         <item>kw</item>
@@ -166,6 +168,7 @@
         <item>ne</item>
         <item>ng</item>
         <item>nu</item>
+        <item>gb-nir</item>
         <item>kp</item>
         <item>mp</item>
         <item>mk</item>
@@ -195,6 +198,7 @@
         <item>ws</item>
         <item>sm</item>
         <item>sa</item>
+        <item>gb-sct</item>
         <item>se</item>
         <item>ch</item>
         <item>sn</item>
@@ -255,6 +259,7 @@
         <item>us</item>
         <item>gb</item>
         <item>vn</item>
+        <item>gb-wls</item>
         <item>wf</item>
         <item>cx</item>
         <item>eh</item>
@@ -319,6 +324,7 @@
         <item>Dschibuti</item>
         <item>Ecuador</item>
         <item>El Salvador</item>
+        <item>England</item>
         <item>Eritrea</item>
         <item>Estland</item>
         <item>Eswatini</item>
@@ -376,6 +382,7 @@
         <item>Komoren</item>
         <item>Kongo-Brazzaville</item>
         <item>Kongo-Kinshasa</item>
+        <item>Kosovo</item>
         <item>Kroatien</item>
         <item>Kuba</item>
         <item>Kuwait</item>
@@ -418,6 +425,7 @@
         <item>Niger</item>
         <item>Nigeria</item>
         <item>Niue</item>
+        <item>Nordirland</item>
         <item>Nordkorea</item>
         <item>Nördliche Marianen</item>
         <item>Nordmazedonien</item>
@@ -447,6 +455,7 @@
         <item>Samoa</item>
         <item>San Marino</item>
         <item>Saudi-Arabien</item>
+        <item>Schottland</item>
         <item>Schweden</item>
         <item>Schweiz</item>
         <item>Senegal</item>
@@ -507,6 +516,7 @@
         <item>Vereinigte Staaten</item>
         <item>Vereinigtes Königreich</item>
         <item>Vietnam</item>
+        <item>Wales</item>
         <item>Wallis und Futuna</item>
         <item>Weihnachtsinsel</item>
         <item>Westsahara</item>
