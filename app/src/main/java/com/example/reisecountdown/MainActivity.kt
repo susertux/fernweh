@@ -166,14 +166,46 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Exportiert die Reiseliste als JSON-Datei direkt nach Download/. */
     private fun exportTrips() {
         val json = TripStorage.toJson(TripStorage.getTrips(this))
-        val send = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
-            putExtra(Intent.EXTRA_TEXT, json)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                val name = "fernweh-reisen-${
+                    SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(java.util.Date())
+                }.json"
+                val values = android.content.ContentValues().apply {
+                    put(android.provider.MediaStore.Downloads.DISPLAY_NAME, name)
+                    put(android.provider.MediaStore.Downloads.MIME_TYPE, "application/json")
+                    put(
+                        android.provider.MediaStore.Downloads.RELATIVE_PATH,
+                        android.os.Environment.DIRECTORY_DOWNLOADS
+                    )
+                    put(android.provider.MediaStore.Downloads.IS_PENDING, 1)
+                }
+                val uri = contentResolver.insert(
+                    android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values
+                ) ?: throw IllegalStateException("insert failed")
+                contentResolver.openOutputStream(uri).use { out ->
+                    out?.write(json.toByteArray(Charsets.UTF_8))
+                        ?: throw IllegalStateException("no stream")
+                }
+                values.clear()
+                values.put(android.provider.MediaStore.Downloads.IS_PENDING, 0)
+                contentResolver.update(uri, values, null, null)
+                afterChange(getString(R.string.export_saved, "Download/$name"))
+            } catch (e: Exception) {
+                afterChange(getString(R.string.export_failed, e.message ?: "?"))
+            }
+        } else {
+            // Android < 10: kein MediaStore.Downloads — Fallback Teilen-Dialog.
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+                putExtra(Intent.EXTRA_TEXT, json)
+            }
+            startActivity(Intent.createChooser(send, getString(R.string.export_chooser_title)))
         }
-        startActivity(Intent.createChooser(send, getString(R.string.export_chooser_title)))
     }
 
     companion object {

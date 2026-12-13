@@ -57,6 +57,8 @@
     <string name="btn_export">Liste exportieren</string>
     <string name="btn_import">Liste importieren</string>
     <string name="export_chooser_title">Reiseliste teilen</string>
+    <string name="export_saved">Exportiert: %1$s</string>
+    <string name="export_failed">Export fehlgeschlagen: %1$s</string>
     <string name="import_error">Import fehlgeschlagen: %1$s</string>
     <string name="import_ok">%1$d Reisen importiert</string>
     <string name="trip_deleted_undo">Reise gelöscht — Rückgängig</string>
