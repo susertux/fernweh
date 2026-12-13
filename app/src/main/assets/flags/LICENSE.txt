@@ -1,0 +1,8 @@
+Länderflaggen in diesem Ordner (w320/<ISO-3166-alpha-2>.png)
+
+Quelle:  https://flagcdn.com/  (flagcdn.com)
+Basis:   Wikimedia Commons (https://commons.wikimedia.org/)
+Lizenz:  Public Domain — freie Nutzung, auch kommerziell, ohne Attribution.
+
+flagcdn.com bittet um einen Backlink auf https://flagpedia.net/ (siehe README.md).
+Heruntergeladen am 2026-12-13.
