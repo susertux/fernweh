@@ -25,6 +25,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # Gradle-Dependencies cachen — vermeidet 429-Fehler von Maven Central bei
+      # jedem Run (Deps werden sonst jedes Mal neu geladen).
+      - name: Gradle-Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/gradle-wrapper.properties', '**/*.gradle.kts', '**/gradle.properties', '**/libs.versions.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - name: Android-SDK-Lizenzen akzeptieren
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
 
