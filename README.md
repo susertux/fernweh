@@ -153,10 +153,12 @@ gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
 - `.gitattributes` erzwingt LF-Zeilenenden auf allen OS (kein CRLF-Drift)
 - AGP pinnt ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
 
-**Verifiziert** (v1.3–v1.9, jeweils lokaler Build aus Tag-Clone vs. CI-Release-Asset):
+**Verifiziert** (v1.3–v1.9-unstable.18, jeweils lokaler Build aus Tag-Clone vs. CI-Release-Asset):
 alle ZIP-Einträge der Release-APK sind **bit-identical** — v1.9: 596/596 Einträge
 (Tag-Clone `76eb6a8`, lokal gebaut mit `-PreleaseVersionName=1.9 -PreleaseVersionCode=28`
-wie in CI). Details pro Release im [CHANGELOG.md](CHANGELOG.md). Einzige Ausnahme:
+wie in CI), v1.9-unstable.18: 597/597 Einträge (Tag-Clone `5fafd20`, lokal gebaut mit
+`-PreleaseVersionName=1.9-unstable.18 -PreleaseVersionCode=32` wie in CI).
+Details pro Release im [CHANGELOG.md](CHANGELOG.md). Einzige Ausnahme:
 der APK-Signing-Block (V2) variiert byte-weise; das Zertifikat ist identisch
 (gleicher Keystore), daher sind signierte Updates über die Release-Assets
 uneingeschränkt möglich.
