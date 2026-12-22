@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.widget.RemoteViews
 
 /**
@@ -55,9 +56,12 @@ class TripListWidgetProvider : AppWidgetProvider() {
             if (ids.isEmpty()) return
             for (id in ids) {
                 val views = RemoteViews(appContext.packageName, R.layout.widget_list)
-                val serviceIntent = Intent(appContext, WidgetListService::class.java)
-                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-                views.setRemoteAdapter(R.id.widget_list, serviceIntent)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    // Ab API 31: Zeilen direkt als RemoteCollectionItems (RemoteViewsService nicht nötig).
+                    views.setRemoteAdapter(R.id.widget_list, buildCollectionItems(appContext))
+                } else {
+                    setLegacyAdapter(views, appContext, id)
+                }
                 views.setEmptyView(R.id.widget_list, R.id.widget_list_empty)
                 val openApp = PendingIntent.getActivity(
                     appContext,
@@ -68,7 +72,35 @@ class TripListWidgetProvider : AppWidgetProvider() {
                 views.setPendingIntentTemplate(R.id.widget_list, openApp)
                 manager.updateAppWidget(id, views)
             }
-            manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+                notifyLegacy(manager, ids)
+            }
+        }
+
+        /** API 31+: alle Zeilen direkt einbetten. */
+        private fun buildCollectionItems(context: Context): RemoteViews.RemoteCollectionItems {
+            val trips = TripStorage.getTrips(context).sortedBy { it.departureMillis }
+            val builder = RemoteViews.RemoteCollectionItems.Builder()
+                .setViewTypeCount(1)
+                .setHasStableIds(true)
+            for (trip in trips) {
+                builder.addItem(trip.id, WidgetListService.buildItemViews(context, trip))
+            }
+            return builder.build()
+        }
+
+        @Suppress("DEPRECATION")
+        private fun setLegacyAdapter(views: RemoteViews, context: Context, appWidgetId: Int) {
+            val serviceIntent = Intent(context, WidgetListService::class.java)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+            views.setRemoteAdapter(R.id.widget_list, serviceIntent)
+        }
+
+        @Suppress("DEPRECATION")
+        private fun notifyLegacy(manager: AppWidgetManager, ids: IntArray) {
+            for (id in ids) {
+                manager.notifyAppWidgetViewDataChanged(id, R.id.widget_list)
+            }
         }
     }
 }

@@ -30,8 +30,21 @@ class WidgetListService : RemoteViewsService() {
 
         override fun getCount(): Int = trips.size
 
-        override fun getViewAt(position: Int): RemoteViews {
-            val trip = trips[position]
+        override fun getViewAt(position: Int): RemoteViews =
+            buildItemViews(context, trips[position])
+
+        override fun getLoadingView(): RemoteViews? = null
+
+        override fun getViewTypeCount(): Int = 1
+
+        override fun getItemId(position: Int): Long = trips[position].id
+
+        override fun hasStableIds(): Boolean = true
+    }
+
+    companion object {
+        /** Eine Listen-Zeile — wird vom Service (API < 31) und vom Provider (API 31+) genutzt. */
+        fun buildItemViews(context: Context, trip: Trip): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_list_item)
             views.setTextViewText(
                 R.id.widget_item_name,
@@ -45,13 +58,5 @@ class WidgetListService : RemoteViewsService() {
             views.setOnClickFillInIntent(R.id.widget_list_item_root, fillIn)
             return views
         }
-
-        override fun getLoadingView(): RemoteViews? = null
-
-        override fun getViewTypeCount(): Int = 1
-
-        override fun getItemId(position: Int): Long = trips[position].id
-
-        override fun hasStableIds(): Boolean = true
     }
 }
