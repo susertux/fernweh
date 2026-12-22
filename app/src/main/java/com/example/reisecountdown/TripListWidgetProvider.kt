@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.widget.RemoteViews
+import androidx.annotation.RequiresApi
 
 /**
  * Listen-Widget: zeigt alle Reisen als Liste (RemoteViewsService). Tippen auf
@@ -78,6 +79,7 @@ class TripListWidgetProvider : AppWidgetProvider() {
         }
 
         /** API 31+: alle Zeilen direkt einbetten. */
+        @RequiresApi(Build.VERSION_CODES.S)
         private fun buildCollectionItems(context: Context): RemoteViews.RemoteCollectionItems {
             val trips = TripStorage.getTrips(context).sortedBy { it.departureMillis }
             val builder = RemoteViews.RemoteCollectionItems.Builder()
