@@ -46,6 +46,7 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
   Haupt-Repo-Aufnahme) — gleiche App-Signatur, Updates über alle Wege möglich.
   Auf dem Handy öffnet der **F-Droid-Button oben** (fdroid.link-Deep-Link) direkt den
   Dialog „Paketquelle hinzufügen" mit vorausgefülltem Fingerprint.
+  Publish-Prozess und Repo-Doku: [`susertux/fernweh-fdroid`](https://github.com/susertux/fernweh-fdroid).
 - **Wichtig bei Updates**: nur Releases derselben Signatur installieren (siehe Zertifikat oben) —
   wechselt die Signatur, muss die App deinstalliert werden und Reisen/Widget gehen verloren.
   Nie eine Debug-APK über eine bestehende Installation spielen.
