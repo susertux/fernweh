@@ -1,1 +1,0 @@
-New list widget showing all trips at a glance, adaptive text sizing, tap zones on the countdown widget, snooze for the departure reminder, trip cards with undo and export, plus widget label fixes. Countdown to your next trip (days + HH:MM) with destination photo as background — 100% local, no internet permission, no trackers.

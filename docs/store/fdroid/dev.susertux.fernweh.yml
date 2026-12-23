@@ -13,18 +13,13 @@ License: MIT
 AuthorName: susertux
 AuthorWebSite: https://haustein.cc
 WebSite: https://github.com/susertux/fernweh
-Summary: Reise-Countdown als Home-Screen-Widget
-Description: |-
-  Fernweh zeigt auf dem Android-Homescreen einen Countdown bis zur nächsten Reise
-  („Noch X Tage · HH:MM“) inklusive Abflugzeit und Hintergrundbild des Reiseziels.
-  Mehrere Reisen verwaltbar, optionale Rückflug-Anzeige, Abflug-Erinnerung als
-  lokale Notification (konfigurierbar). 100 % lokal: kein INTERNET-Permission,
-  keine Tracker, kein Cloud-Konto nötig.
+# Name/Summary/Description kommen aus dem App-Repo (fastlane/metadata/android/<locale>/
+# in v2.0): title.txt, short_description.txt, full_description.txt — laut Vorrangregel
+# (f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots) dürfen die hier nicht
+# doppelt stehen.
 SourceCode: https://github.com/susertux/fernweh
 IssueTracker: https://github.com/susertux/fernweh/issues
 Changelog: https://github.com/susertux/fernweh/releases
-
-AutoName: Fernweh
 
 RepoType: git
 Repo: https://github.com/susertux/fernweh.git
