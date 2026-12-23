@@ -43,13 +43,13 @@ Stand der Vorbereitung: 2026-12-10 — Assets/Listing komplett, Console-Account 
 - `feature-graphic-1024x500.png` — 1024×500 PNG
 - Screenshots (Emulator, Android 17, 5 pro Gerät — Liste mit Demo-Reise, Formular, ausgefülltes
   Formular, DatePicker, Neustart-Persistenz):
-  - `screenshots/phone/01..05-*.png` — 1344×2992 (AVD Pixel8Pro, Phone 16:9)
-  - `screenshots/tablet/01..05-*.png` — 2560×1600 (AVD PixelTablet, 10"-Tablet — ab April 2027 Pflicht)
+  - `screenshots/phone/01..08-*.png` — 1080×2400 (Redmi Note 10, echtes Gerät, v2.0; 06–08 = Widgets)
+  - Tablet-Shots (2560×1600, ehemals `screenshots/tablet/`) wurden 2026-12 entfernt — bei Bedarf neu aufnehmen
   - EN-Varianten: gleiche Shots genügen (UI ist deutsch; Listing-Texte siehe unten)
-- **Fastlane-Listing** `fastlane/metadata/android/{de-DE,en-US}/`: title (25/26 Zeichen, Limit 30),
-  short_description (61/56, Limit 80), full_description, `images/icon.png` (512×512),
-  `images/featureGraphic.png` (1024×500), `images/phoneScreenshots/` (5× 1344×2992),
-  `images/tenInchScreenshots/` (5× 2560×1600). 7"-Screenshots optional nachreichbar.
+- **Fastlane-Listing** `fastlane/metadata/android/{de-DE,en-US}/`: title (29/28 Zeichen, Limit 30),
+  short_description (58/64, Limit 80), full_description, `images/icon.png` (512×512),
+  `images/featureGraphic.png` (1024×500), `images/phoneScreenshots/` (8× 1080×2400).
+  Tablet-Shots (`tenInchScreenshots/`) entfernt.
 
 ## Store-Listing
 
