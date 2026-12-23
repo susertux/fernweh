@@ -4,7 +4,7 @@
     tools:ignore="UnusedAttribute"
     android:label="@string/widget_label_countdown"
     android:description="@string/widget_desc_countdown"
-    android:configure="com.example.reisecountdown.WidgetConfigActivity"
+    android:configure="dev.susertux.fernweh.WidgetConfigActivity"
     android:initialLayout="@layout/widget_countdown"
     android:minWidth="250dp"
     android:minHeight="110dp"

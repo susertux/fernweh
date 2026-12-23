@@ -86,7 +86,7 @@ Alle PendingIntents verwenden `FLAG_IMMUTABLE` — korrekt. Widget-Tap öffnet e
 3. ~~Alarm nur schedulen, wenn Widget-Instanzen existieren~~ **erledigt** — `updateWidgetsAndSchedule` und der TICK-Handler prüfen `getAppWidgetIds().isNotEmpty()`.
 4. ~~Bitmap-Dekodierung im Provider off-thread; `MAX_WIDGET_IMAGE` 480 px~~ **erledigt** — Rendering auf Single-Thread-Executor, Bitmap max. 480 px.
 5. ~~Kleinfixes~~ **erledigt** — korrekte Fehlermeldung in `saveTrip` (`error_no_form`), KDoc-Drift behoben, Image-Picker-Trip-ID wird beim Öffnen capturt (`pendingImageTripId`), Farben nach `colors.xml` ausgelagert.
-6. ~~Keystore-Passwort stärken~~ **erledigt** — neues Keystore (RSA-4096, Alias `fernweh`) mit 40-stelligem Zufallspasswort; liegt nur lokal in `keystore/fernweh-release.jks` + `keystore.properties` (beide gitignored, nicht im Repo). Keystore-Datei und Passwort extern im Passwort-Manager sichern — ohne Keystore keine signierten Updates möglich. Siehe README „Roadmap".
+6. ~~Keystore-Passwort stärken~~ **erledigt** — neues Keystore (RSA-4096, Alias `fernweh`) mit 40-stelligem Zufallspasswort; liegt nur lokal in `keystore/fernweh-release.jks` + `keystore.properties` (beide gitignored, nicht im Repo). Keystore-Datei und Passwort extern im Passwort-Manager sichern — ohne Keystore keine signierten Updates möglich. Siehe docs/DEVELOPMENT.md „Roadmap".
 
 ---
 

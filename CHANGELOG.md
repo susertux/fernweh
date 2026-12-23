@@ -1,5 +1,35 @@
 # Changelog — Fernweh
 
+## v2.0 — 2026-12-23 (versionCode 33)
+- **Doku aufgeteilt (App geht public)**: README.md ist reine User-Doku (Download/Installation,
+  Funktionen, Nutzung, Datenschutz, Lizenz); alles Technische (Build, Release-Schema,
+  Reproducible Build, adb-Gerätetest, Architektur, Projektstruktur, Roadmap, F-Droid-Status)
+  liegt in `docs/DEVELOPMENT.md`. Querverweise in AGENTS.md/AUDIT.md angepasst.
+- **Namespace-Refactor**: Kotlin-`package`/`namespace` `com.example.reisecountdown` →
+  `dev.susertux.fernweh` (applicationId war bereits `dev.susertux.fernweh`, bleibt unverändert —
+  App-Daten/Reisen bleiben erhalten). Umfasst Source-/Test-Dirs, `package`-Deklarationen,
+  `android:configure` in `widget_info.xml`, ProGuard-Keep-Regeln. **Hinweis**: Widget-ComponentNames
+  ändern sich dadurch — bestehende Widgets nach dem Update neu platzieren.
+- **Versions-Literale als F-Droid-Fallback** (`app/build.gradle.kts`): `releaseVersionCodeFallback` /
+  `releaseVersionNameFallback` (aktuell 28 / „1.9“ = letzter stabiler Tag v1.9). Vor jedem Tag v*
+  per `scripts/set_release_version.sh` aktualisieren und committen (Release-Routine in AGENTS.md);
+  CI bleibt authoritative via `-PreleaseVersionName`/`-PreleaseVersionCode` (Werte identisch).
+  F-Droid liest die Literale per `UpdateCheckData`-Regex (checkupdates führt keinen Gradle-Code aus)
+  und der F-Droid-Build am Tag-Commit produziert exakt den CI-versionCode. Lokal verifiziert:
+  `fdroid lint` clean, `fdroid checkupdates` findet die Version via Regex, `fdroid build
+  dev.susertux.fernweh:28` erfolgreich (unsigned APK, vc-Prüfung bestanden).
+- **Reproducible Build lokal im F-Droid-Sinne bewiesen**: signierter Tag-Clone-Build vs.
+  fdroidserver-Rebuild (unsigned) am selben Commit — 597/597 ZIP-Einträge bit-identical
+  (`scripts/compare_apks.sh`); Referenz-APK verifiziert mit V2-Signatur (Zertifikat =
+  `AllowedAPKSigningKeys`). Metadaten ergänzt um `Binaries:` (GitHub-Release-APK `…/download/v%v/app-release.apk`)
+  → F-Droid veröffentlicht die Upstream-signierte APK nach erfolgreicher Rebuild-Verifikation.
+- **F-Droid-Metadaten vorbereitet**: `docs/store/fdroid/dev.susertux.fernweh.yml`
+  (CurrentVersion 1.9 / vc 27 / Tag-Commit `76eb6a8`) + Einreichungsanleitung
+  `docs/store/fdroid/README.md` (MR-Ziel `gitlab.com/fdroid/fdroiddata`,
+  `metadata/dev.susertux.fernweh.yml`). Unsigned-Build ohne `keystore.properties` war bereits
+  vorgesehen (F-Droid signiert selbst). **MR noch nicht eröffnet** — Verteilung bleibt bis
+  dahin GitHub Releases + Obtainium.
+
 ## v1.8 — 2026-12-11 (versionCode 13)
 - Optionales **Rückflugdatum** pro Reise (Formular + Validierung); Widget zeigt vor Ort Countdown bis Rückflug („Rückflug: …“), danach Count-Up „Seit X Tagen zurück“
 - Ohne Rückflug: nach Abflug erst „Los geht's!“ (24 h), dann Count-Up „Seit X Tagen unterwegs“
