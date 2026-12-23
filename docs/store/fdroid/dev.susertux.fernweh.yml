@@ -32,10 +32,9 @@ Repo: https://github.com/susertux/fernweh.git
 Builds:
   - versionName: 2.0
     versionCode: 33
-    # WICHTIG vor dem MR: auf den Tag-Commit v2.0 auf main ersetzen (enthält die
-    # Versions-Literale releaseVersionCodeFallback = 33 / releaseVersionNameFallback = "2.0";
-    # ältere Commits bauen noch alte versionCodes).
-    commit: 76eb6a8bca504b8e15cf0ea089d265d10cfcd50e
+    # Tag v2.0 auf main — enthält die Versions-Literale
+    # releaseVersionCodeFallback = 33 / releaseVersionNameFallback = "2.0".
+    commit: d53d90332e04487a39508abc22c1649ce7c7b082
     subdir: app
     timeout: 7200
     gradle:

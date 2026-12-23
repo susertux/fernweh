@@ -1,6 +1,8 @@
 # Changelog — Fernweh
 
 ## v2.0 — 2026-12-23 (versionCode 33)
+- Release verifiziert: CI-Run grün, Release-Assets `app-release.apk` + `app-release.aab`; Reproducible Build geprüft — Tag-Clone `d53d903` (lokal `-PreleaseVersionName=2.0 -PreleaseVersionCode=33`) vs. CI-Asset: **597/597 ZIP-Einträge bit-identical**
+- fdroiddata-Metadaten zeigen auf Tag-Commit `d53d903` (vc 33 / 2.0)
 - **Doku aufgeteilt (App geht public)**: README.md ist reine User-Doku (Download/Installation,
   Funktionen, Nutzung, Datenschutz, Lizenz); alles Technische (Build, Release-Schema,
   Reproducible Build, adb-Gerätetest, Architektur, Projektstruktur, Roadmap, F-Droid-Status)
