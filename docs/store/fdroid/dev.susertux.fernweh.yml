@@ -12,8 +12,7 @@ AutoName: Fernweh
 
 RepoType: git
 Repo: https://github.com/susertux/fernweh.git
-Binaries: 
-  https://github.com/susertux/fernweh/releases/download/v%v/app-release.apk
+Binaries: https://github.com/susertux/fernweh/releases/download/v%v/app-release.apk
 
 Builds:
   - versionName: '2.0'
@@ -26,12 +25,11 @@ Builds:
     output: build/outputs/apk/release/app-release-unsigned.apk
     prebuild: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
-AllowedAPKSigningKeys: 
-  221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51
+AllowedAPKSigningKeys: 221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-UpdateCheckData: app/build.gradle.kts|releaseVersionCodeFallback = 
-  (\d+)|app/build.gradle.kts|releaseVersionNameFallback = "([^"]+)"
+UpdateCheckData: app/build.gradle.kts|releaseVersionCodeFallback = (\d+)|app/build.gradle.kts|releaseVersionNameFallback
+  = "([^"]+)"
 CurrentVersion: '2.0'
 CurrentVersionCode: 33
