@@ -4,6 +4,13 @@ Technische Doku (Build, Release-Prozess, Architektur, Tests). Die User-Doku ist 
 [README.md](../README.md) im Repo-Root; verbindliche Regeln für Agents/Sessions stehen in
 [AGENTS.md](../AGENTS.md).
 
+## Herkunft & KI-Transparenz
+
+Fernweh entstand aus eigenem Bedarf (kein werbefreier Reise-Countdown verfügbar) und wurde
+mit KI-Assistenz (Mistral Vibe) umgesetzt — alle KI-Ausgaben wurden vom Autor geprüft,
+getestet und werden selbst gepflegt. Details siehe Abschnitt
+[KI-Transparenz](../README.md#ki-transparenz) im README.
+
 ## Voraussetzungen
 
 - JDK 17+ (getestet mit Temurin 21)
