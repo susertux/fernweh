@@ -8,7 +8,7 @@ plugins {
 // -P-Properties). Werden vor jedem Release-Tag v* per scripts/set_release_version.sh gesetzt
 // und committed — F-Droid liest sie per Regex aus dieser Datei (UpdateCheckData in
 // docs/store/fdroid/dev.susertux.fernweh.yml), daher eigene Variablen mit stabilen Namen.
-val releaseVersionCodeFallback =  34   // letzter stabiler Stand: Tag v2.0.1
+val releaseVersionCodeFallback = 34   // letzter stabiler Stand: Tag v2.0.1
 val releaseVersionNameFallback = "2.0.1"
 
 android {
