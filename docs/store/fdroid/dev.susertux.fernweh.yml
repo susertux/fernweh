@@ -1,61 +1,37 @@
-# F-Droid fdroiddata — Metadaten für Fernweh
-# Einreichen als MR: https://gitlab.com/fdroid/fdroiddata
-# Datei im Ziel-Repo als: metadata/dev.susertux.fernweh.yml
-#
-# Versionierung: Statische Literale in app/build.gradle.kts (releaseVersionCodeFallback /
-# releaseVersionNameFallback), die vor jedem Tag v* per scripts/set_release_version.sh
-# gesetzt und committed werden — identisch zur CI-Ermittlung in release.yml. F-Droid liest
-# sie per UpdateCheckData-Regex aus dieser Datei (checkupdates führt keinen Gradle-Code aus).
-# Release-CI bleibt authoritative via -PreleaseVersionName/-PreleaseVersionCode.
 Categories:
   - Timer
 License: MIT
 AuthorName: susertux
 AuthorWebSite: https://haustein.cc
 WebSite: https://github.com/susertux/fernweh
-# Name/Summary/Description kommen aus dem App-Repo (fastlane/metadata/android/<locale>/
-# in v2.0): title.txt, short_description.txt, full_description.txt — laut Vorrangregel
-# (f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots) dürfen die hier nicht
-# doppelt stehen.
 SourceCode: https://github.com/susertux/fernweh
 IssueTracker: https://github.com/susertux/fernweh/issues
 Changelog: https://github.com/susertux/fernweh/releases
 
+AutoName: Fernweh
+
 RepoType: git
 Repo: https://github.com/susertux/fernweh.git
+Binaries: 
+  https://github.com/susertux/fernweh/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: 2.0
+  - versionName: '2.0'
     versionCode: 33
-    # Tag v2.0 auf main — enthält die Versions-Literale
-    # releaseVersionCodeFallback = 33 / releaseVersionNameFallback = "2.0".
     commit: d53d90332e04487a39508abc22c1649ce7c7b082
-    subdir: app
     timeout: 7200
+    subdir: app
     gradle:
       - yes
-    prebuild:
-      # compileSdk 37.2 (QPR) + build-tools 37.0.0 auf dem F-Droid-Buildserver nachinstallieren
-      - sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
-    # fdroidserver entfernt die Signing-Config aus der Build-Kopie (kein keystore.properties
-    # vorhanden) -> unsigned APK; F-Droid signiert selbst. Task: assembleRelease in subdir app.
     output: build/outputs/apk/release/app-release-unsigned.apk
+    prebuild: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
-AutoUpdateMode: Version v%v
+AllowedAPKSigningKeys: 
+  221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51
+
+AutoUpdateMode: Version
 UpdateCheckMode: Tags
-# checkupdates liest versionCode/versionName per Regex aus app/build.gradle.kts
-# (F-Droid führt Gradle-Code nicht aus). Format: filecode|codeex|filever|verex
-UpdateCheckData: app/build.gradle.kts|releaseVersionCodeFallback = (\d+)|app/build.gradle.kts|releaseVersionNameFallback = "([^"]+)"
-CurrentVersion: 2.0
+UpdateCheckData: app/build.gradle.kts|releaseVersionCodeFallback = 
+  (\d+)|app/build.gradle.kts|releaseVersionNameFallback = "([^"]+)"
+CurrentVersion: '2.0'
 CurrentVersionCode: 33
-
-# Reproducible Builds (f-droid.org/docs/Reproducible_Builds): F-Droid lädt die signierte
-# Upstream-APK vom GitHub-Release und veröffentlicht genau diese, wenn sie abgesehen vom
-# APK-Signing-Block byte-identisch zum eigenen Rebuild ist. Lokal verifiziert: 597/597
-# ZIP-Einträge bit-identical (signierter Tag-Clone-Build vs. fdroidserver-Rebuild unsigned,
-# gleiches Commit); Referenz-APK verifiziert mit V2-Signatur, Zertifikat unten gepinnt.
-Binaries: https://github.com/susertux/fernweh/releases/download/v%v/app-release.apk
-# Zertifikat des GitHub-Release-Keystores (SHA-256, siehe README) — stellt sicher, dass nur
-# mit unserem Key signierte Referenz-APKs akzeptiert werden.
-AllowedAPKSigningKeys:
-  - 221CCF45F1F12CCE90167B6DA759B8D43C31EE2E6AC6D710963D7242CCE54E51
