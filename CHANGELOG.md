@@ -1,5 +1,10 @@
 # Changelog — Fernweh
 
+## v2.0.1 — 2026-12-23 (versionCode 34)
+- Fix für F-Droid `check apk` („Found Dependency metadata", minor): AGP-Dependency-Metadaten im
+  APK-Signing-Block deaktiviert (`android.dependenciesInfo.includeInApk/includeInBundle = false`).
+  fdroidserver-Scanner lokal gegen die Release-APK: keine Findings mehr. Keine funktionalen Änderungen.
+
 ## v2.0 — 2026-12-23 (versionCode 33)
 - Release verifiziert: CI-Run grün, Release-Assets `app-release.apk` + `app-release.aab`; Reproducible Build geprüft — Tag-Clone `d53d903` (lokal `-PreleaseVersionName=2.0 -PreleaseVersionCode=33`) vs. CI-Asset: **597/597 ZIP-Einträge bit-identical**
 - fdroiddata-Metadaten zeigen auf Tag-Commit `d53d903` (vc 33 / 2.0)
