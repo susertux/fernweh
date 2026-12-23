@@ -25,8 +25,8 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 <p align="center">
   <img src="assets/store/screenshots/phone/01-list.png" width="200" alt="Reiseliste">&nbsp;
   <img src="assets/store/screenshots/phone/03-form-filled.png" width="200" alt="Reise bearbeiten">&nbsp;
-  <img src="assets/store/screenshots/phone/06-widget.png" width="200" alt="Countdown-Widget auf dem Homescreen">&nbsp;
-  <img src="assets/store/screenshots/phone/07-beide-widgets.png" width="200" alt="Beide Widgets auf dem Homescreen">
+  <img src="assets/store/screenshots/phone/05-widget.png" width="200" alt="Countdown-Widget auf dem Homescreen">&nbsp;
+  <img src="assets/store/screenshots/phone/06-beide-widgets.png" width="200" alt="Beide Widgets auf dem Homescreen">
 </p>
 
 ## Download & Installation
@@ -79,10 +79,9 @@ Alle Shots von einem echten Gerät (Redmi Note 10, Android 17, v2.0) in
   <img src="assets/store/screenshots/phone/04-datepicker.png" width="176" alt="Datumsauswahl">
 </p>
 <p align="center">
-  <img src="assets/store/screenshots/phone/05-restart.png" width="176" alt="Nach Neustart">&nbsp;
-  <img src="assets/store/screenshots/phone/06-widget.png" width="176" alt="Countdown-Widget auf dem Homescreen">&nbsp;
-  <img src="assets/store/screenshots/phone/07-beide-widgets.png" width="176" alt="Beide Widgets (Countdown + Liste)">&nbsp;
-  <img src="assets/store/screenshots/phone/08-widget-konfig.png" width="176" alt="Config-Dialog beim Widget-Platzieren">
+  <img src="assets/store/screenshots/phone/05-widget.png" width="176" alt="Countdown-Widget auf dem Homescreen">&nbsp;
+  <img src="assets/store/screenshots/phone/06-beide-widgets.png" width="176" alt="Beide Widgets (Countdown + Liste)">&nbsp;
+  <img src="assets/store/screenshots/phone/07-widget-konfig.png" width="176" alt="Config-Dialog beim Widget-Platzieren">
 </p>
 
 **Demo-Reise:** Direkt nach der Installation ist „Mallorca 2099" angelegt
