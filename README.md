@@ -23,15 +23,10 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 `SHA-256: 221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51`
 
 <p align="center">
-  <img src="assets/store/screenshots/phone/01-list.png" width="176" alt="Reiseliste">&nbsp;
-  <img src="assets/store/screenshots/phone/02-form.png" width="176" alt="Neue Reise">&nbsp;
-  <img src="assets/store/screenshots/phone/03-form-filled.png" width="176" alt="Formular ausgefüllt">&nbsp;
-  <img src="assets/store/screenshots/phone/04-datepicker.png" width="176" alt="Datumsauswahl">&nbsp;
-  <img src="assets/store/screenshots/phone/05-restart.png" width="176" alt="Nach Neustart">
-</p>
-
-<p align="center">
-  <img src="assets/store/screenshots/tablet/01-list.png" width="620" alt="Fernweh auf 10\"-Tablet (Android 17)">
+  <img src="assets/store/screenshots/phone/01-list.png" width="200" alt="Reiseliste">&nbsp;
+  <img src="assets/store/screenshots/phone/03-form-filled.png" width="200" alt="Reise bearbeiten">&nbsp;
+  <img src="assets/store/screenshots/phone/06-widget.png" width="200" alt="Countdown-Widget auf dem Homescreen">&nbsp;
+  <img src="assets/store/screenshots/phone/07-beide-widgets.png" width="200" alt="Beide Widgets auf dem Homescreen">
 </p>
 
 ## Download & Installation
@@ -74,11 +69,17 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 
 ## Screenshots
 
-Screenshots oben in der Bildreihe (Phone, Android 17, echtes Gerät; Demo-Reise
-„Mallorca 2099" mit Flaggen-Hintergrund) — alle Shots in
-`assets/store/screenshots/phone/` und `.../tablet/`.
+Alle Shots von einem echten Gerät (Redmi Note 10, Android 17, v2.0) in
+`assets/store/screenshots/phone/`; Demo-Reise „Mallorca 2099" mit Flaggen-Hintergrund.
 
 <p align="center">
+  <img src="assets/store/screenshots/phone/01-list.png" width="176" alt="Reiseliste">&nbsp;
+  <img src="assets/store/screenshots/phone/02-form.png" width="176" alt="Neue Reise">&nbsp;
+  <img src="assets/store/screenshots/phone/03-form-filled.png" width="176" alt="Formular ausgefüllt">&nbsp;
+  <img src="assets/store/screenshots/phone/04-datepicker.png" width="176" alt="Datumsauswahl">
+</p>
+<p align="center">
+  <img src="assets/store/screenshots/phone/05-restart.png" width="176" alt="Nach Neustart">&nbsp;
   <img src="assets/store/screenshots/phone/06-widget.png" width="176" alt="Countdown-Widget auf dem Homescreen">&nbsp;
   <img src="assets/store/screenshots/phone/07-beide-widgets.png" width="176" alt="Beide Widgets (Countdown + Liste)">&nbsp;
   <img src="assets/store/screenshots/phone/08-widget-konfig.png" width="176" alt="Config-Dialog beim Widget-Platzieren">
