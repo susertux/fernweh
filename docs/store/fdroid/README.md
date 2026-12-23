@@ -1,15 +1,27 @@
 # F-Droid-Einreichung — Fernweh (`dev.susertux.fernweh`)
 
-Status: **MR eröffnet** — [fdroiddata !63810](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63810)
-(Fork `susertux/fdroiddata`, Branch `dev.susertux.fernweh`, Commit `691f8c62cb`,
-Datei `metadata/dev.susertux.fernweh.yml`, Ziel `fdroid/fdroiddata:master`).
-MR-Pipeline läuft, mergeable, keine Konflikte. Verteilung bis zum Merge:
-GitHub Releases + Obtainium.
+Status: **MR geschlossen (fix-fertig)** — [fdroiddata !63810](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63810)
+(Fork `susertux/fdroiddata`, Branch `dev.susertux.fernweh`, HEAD `5bba3975`,
+Datei `metadata/dev.susertux.fernweh.yml` + Metadaten-Verzeichnis
+`metadata/dev.susertux.fernweh/{en-US,de-DE}/`, Ziel `fdroid/fdroiddata:master`).
+Maintainer (licaon-kter) hat geschlossen: (1) Metadaten-Struktur fehlte in fdroiddata,
+(2) Bilder sollen in `metadata/dev.susertux.fernweh/en-US/images/` liegen,
+(3) **Policy Quality Punkt 6** — 6 Monate öffentliche Entwicklung erst ab **2027-06-08**
+(Repo öffentlich seit 2026-12-08; keine früheren öffentlichen Spuren, keine anderen
+F-Droid-Apps des Autors, ~100 Release-Downloads). Behebung (1)+(2) ist als Commit
+`5bba3975` auf dem Branch; MR wird nach dem 2027-06-08 (oder bei Anerkennung der
+„some users"-Ausnahme) re-opened — Kommentar mit Begründung liegt auf dem MR.
+Verteilung bis dahin: GitHub Releases + Obtainium.
 
 ## Vorbereitete Dateien
 
 - `dev.susertux.fernweh.yml` — fertige fdroiddata-Metadaten (im Ziel-Repo abzulegen als
   `metadata/dev.susertux.fernweh.yml`)
+- Metadaten-Verzeichnis für fdroiddata: `metadata/dev.susertux.fernweh/{en-US,de-DE}/`
+  mit `title.txt`, `summary.txt`, `description.txt` (fdroiddata-Naming!),
+  `images/icon.png`, `images/featureGraphic.png`, `images/phoneScreenshots/01–07.png`
+  — identisch zu `fastlane/metadata/android/<locale>/` im App-Repo, dort heißen die
+  Textdateien `short_description.txt`/`full_description.txt`
 
 ## Einreicheschritte
 
@@ -97,11 +109,16 @@ Ergebnisse:
 
 ## Noch offen
 
-1. MR !63810 reviewen lassen, auf Merge warten; bei CI-Fehlern Logs lesen und yml korrigieren.
+1. MR !63810 bleibt bis **2027-06-08** geschlossen (Quality Punkt 6: 6 Monate öffentlich
+   entwickelt seit 2026-12-08). Dann re-openen; vorher Fixes auf dem Branch nachziehen, falls
+   sich fdroiddata-Konventionen ändern. CI auf Branch-Push läuft automatisch und validiert
+   auch das Metadaten-Verzeichnis (lint).
 2. Nach dem Merge: ~24–48 h bis zum Erscheinen im F-Droid-Hauptrepo (Build-Zyklus + Signing);
    „Reproducibility Status" auf der App-Seite prüfen.
 3. Künftige Releases: `changelogs/<versionCode>.txt` (fastlane, de+en) ergänzen; Auto-Update
    läuft über `UpdateCheckMode: Tags` + `UpdateCheckData` (Literale sind regex-extrahierbar).
+   Neue Screenshots sowohl in `fastlane/...` (upstream) als auch in fdroiddata
+   (`metadata/dev.susertux.fernweh/<locale>/images/`) ablegen.
 
 ## Hinweise
 
