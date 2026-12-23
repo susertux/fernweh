@@ -114,14 +114,21 @@ pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp
 `unzip` + `sha256sum`) vergleichen zwei APKs pro ZIP-Eintrag (Name + SHA-256);
 der Signing-Block ist kein ZIP-Eintrag und wird bewusst ausgenommen.
 
-### F-Droid (in Vorbereitung)
+### F-Droid
 
-Metadaten + Einreichungsanleitung: [`store/fdroid/`](store/fdroid/) (MR-Ziel
-`gitlab.com/fdroid/fdroiddata`). Lokal bereits verifiziert (fdroidserver 2.4.2, host-mode):
-`fdroid lint` clean, `fdroid checkupdates` liest die Version per `UpdateCheckData`-Regex,
-`fdroid build dev.susertux.fernweh:28` erfolgreich, Rebuild bit-identical zum signierten
-Release (`Binaries:` + `AllowedAPKSigningKeys` in der yml gesetzt). Offen: `commit:` im
-Build-Eintrag auf den Merge-Commit mit den Versions-Literalen setzen, dann MR öffnen.
+Zwei Wege, beide aktiv:
+
+- **Eigenes Repo (live seit 2026-12-23)**: `https://fdroid.haustein.cc/repo` —
+  Repo `susertux/fernweh-fdroid` (Cloudflare Pages, Git-Integration, Output `public/`).
+  Publish pro Release: dort `scripts/publish.sh` laufen lassen, dann committen + pushen
+  (Pages deployed automatisch). Metadaten zieht das Skript frisch aus diesem Repo
+  (`docs/store/fdroid/` + `fastlane/`). Repo-Signing-Key: `~/.fernweh-fdroid/` (extern gesichert).
+- **Hauptrepo**: MR [fdroiddata !63810](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63810)
+  fix-fertig auf Fork-Branch `dev.susertux.fernweh` (HEAD `5bba3975`), geschlossen wegen
+  Policy Quality Punkt 6 (6 Monate öffentliche Entwicklung → frühestens **2027-06-08**).
+  Lokale Verifikation (fdroidserver 2.4.2): `fdroid lint` clean, `checkupdates` per
+  `UpdateCheckData`-Regex, `fdroid build` + Rebuild bit-identical (`Binaries:` +
+  `AllowedAPKSigningKeys`). Status + Historie: [`store/fdroid/README.md`](store/fdroid/README.md).
 
 ### Test am echten Gerät (adb)
 
@@ -189,7 +196,7 @@ Fernweh/
 ├── docs/DEVELOPMENT.md             # diese Doku
 ├── docs/AUDIT.md                   # Security-Audit + Disposition
 ├── docs/privacy.md                 # Datenschutzerklärung
-├── docs/store/fdroid/             # F-Droid-Metadaten (in Vorbereitung) + play.md (verworfen)
+├── docs/store/fdroid/             # F-Droid-Metadaten + Status (Haupt-MR + eigenes Repo) + play.md (verworfen)
 ├── scripts/compare_apks.ps1        # Reproducible-Build-Vergleich (Windows/pwsh)
 ├── scripts/compare_apks.sh         # … (WSL/Linux)
 ├── scripts/set_release_version.sh # Versions-Literale vor dem Tag setzen
@@ -202,7 +209,9 @@ Fernweh/
   Zwischenzielen mit Datum/Uhrzeit (z. B. Kreuzfahrt: Anreise, Einschiffung,
   Landgänge, Ausschiffung, Rückflug). Widget zeigt dann das nächste
   Zwischenziel statt nur „Abflug“ — Countdown/Count-Up je Zwischenstopp.
-- **Verteilung — FOSS-only (Endstand)**: kein Google Play; **GitHub Releases + Obtainium**.
+- **Verteilung — FOSS-only**: kein Google Play; **GitHub Releases + Obtainium +
+  eigenes F-Droid-Repo** (`fdroid.haustein.cc/repo`).
   CI baut zusätzlich das **AAB** (`app-release.aab`) als Release-Asset mit.
-- **F-Droid**: Metadaten vorbereitet (s. o.), MR folgt — siehe `docs/store/fdroid/README.md`.
+- **F-Droid-Hauptrepo**: MR !63810 fix-fertig, Re-Open frühestens 2027-06-08
+  (Quality Punkt 6) — siehe `docs/store/fdroid/README.md`.
 - Release-Schema, Versionshistorie und alle „Erledigt“-Details siehe [CHANGELOG.md](../CHANGELOG.md).

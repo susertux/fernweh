@@ -1,7 +1,7 @@
 # Google Play — Einreichung Fernweh (`dev.susertux.fernweh`)
 
 **Status: VERWORFEN (Dez 2026)** — Google Play bleibt außen vor; Fernweh ist konsequent FOSS
-(GitHub Releases + Obtainium). Begründung: Pflicht für neue Privatkonten, vor Production einen
+(GitHub Releases + Obtainium + eigenes F-Droid-Repo `fdroid.haustein.cc/repo`). Begründung: Pflicht für neue Privatkonten, vor Production einen
 Closed Test mit ≥12 Testern über 14 Tage lückenlos opted-in zu fahren (Play Console Help 14151465)
 — der Aufwand lohnt sich für ein Hobby-Projekt nicht. Diese Datei + `assets/store/` +
 `fastlane/` bleiben als fertige Vorlage liegen, falls Play doch irgendwann kommt.

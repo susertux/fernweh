@@ -26,7 +26,8 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK direkt weitergeben).
+Kein Play-Store-Release — Verteilung: GitHub Releases (Sideload) + Obtainium +
+eigenes F-Droid-Repo `https://fdroid.haustein.cc/repo` (Repo `susertux/fernweh-fdroid`, s. u.).
 
 - Release-Signing liest `keystore.properties` (gitignored!) + `keystore/*.jks`
   (gitignored). Für eigene Releases eigenes Keystore via keytool anlegen und die
@@ -119,6 +120,12 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
   gleichen Keystore** signieren (keystore/ + keystore.properties extern sichern!) — anderer Keystore
   heißt Deinstallation mit Datenverlust. `versionCode` steigt automatisch pro Tag (Tag-Schema oben),
   sonst erkennt Obtainium kein Update.
+- **Eigenes F-Droid-Repo** (live seit 2026-12-23): `https://fdroid.haustein.cc/repo`,
+  Repo `susertux/fernweh-fdroid` (Cloudflare Pages, Git-Integration, Output `public/`).
+  Publish pro Release: im fdroid-Repo `scripts/publish.sh` laufen lassen, dann
+  `git add public && git commit && git push` — Pages deployed automatisch.
+  Repo-Signing-Key liegt unter `~/.fernweh-fdroid/` (NIE committen, extern gesichert).
+  Haupt-Repo-MR !63810 bleibt bis 2027-06-08 geschlossen (Policy Quality Punkt 6).
 - **Widget-Rendering nur mit RemoteViews-kompatiblen Views** (FrameLayout,
   LinearLayout, TextView, ImageView — keine Custom Views, kein RecyclerView).
 - **Reiseliste**: `TripStorage` speichert JSON unter dem Prefs-Key `trips_json`
