@@ -11,7 +11,13 @@ Maintainer (licaon-kter) hat geschlossen: (1) Metadaten-Struktur fehlte in fdroi
 F-Droid-Apps des Autors, ~100 Release-Downloads). Behebung (1)+(2) ist als Commit
 `5bba3975` auf dem Branch; MR wird nach dem 2027-06-08 (oder bei Anerkennung der
 „some users"-Ausnahme) re-opened — Kommentar mit Begründung liegt auf dem MR.
-Verteilung bis dahin: GitHub Releases + Obtainium.
+
+**Eigenes F-Droid-Repo live seit 2026-12-23:** `https://fdroid.haustein.cc/repo`
+(Repo `susertux/fernweh-fdroid`, Cloudflare Pages mit Git-Integration, Publish per
+`scripts/publish.sh` im fdroid-Repo). Am Gerät verifiziert: Repo in F-Droid
+hinzugefügt, Update v2.0 (33, Obtainium) → v2.0.1 (34) über das eigene Repo,
+gleiche Signatur, keine Datenverluste, Widgets rendern weiter. Verteilung damit:
+GitHub Releases + Obtainium + eigenes F-Droid-Repo.
 
 ## Vorbereitete Dateien
 

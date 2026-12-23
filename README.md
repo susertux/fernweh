@@ -38,10 +38,17 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
   Obtainium öffnet sich direkt „App hinzufügen", sonst landet man bei „Obtainium installieren") fügt dieses
   Repo in Obtainium hinzu — neue Releases werden automatisch erkannt und installiert. Direkter Deep-Link
   zum Kopieren: `obtainium://add/https://github.com/susertux/fernweh`
+- **Eigenes F-Droid-Repo**: `https://fdroid.haustein.cc/repo` — in F-Droid unter
+  **Einstellungen → Paketquellen → +** hinzufügen und den Fingerprint bestätigen:
+  `SHA-256: 06:B7:35:F0:29:9A:2A:6B:66:71:7B:9D:9B:F3:9A:2A:05:07:90:4B:A5:39:F1:47:4C:2F:FB:49:58:70:6F:36`.
+  Eigenes, nicht kuratiertes Repo des Autors (überbrückt die Wartezeit auf die
+  Haupt-Repo-Aufnahme) — gleiche App-Signatur, Updates über alle Wege möglich.
 - **Wichtig bei Updates**: nur Releases derselben Signatur installieren (siehe Zertifikat oben) —
   wechselt die Signatur, muss die App deinstalliert werden und Reisen/Widget gehen verloren.
   Nie eine Debug-APK über eine bestehende Installation spielen.
-- **Verteilung ausschließlich FOSS**: GitHub Releases + Obtainium (F-Droid-Einreichung in Vorbereitung) — kein Google Play.
+- **Verteilung ausschließlich FOSS**: GitHub Releases + Obtainium + eigenes F-Droid-Repo
+  (`fdroid.haustein.cc/repo`); Aufnahme ins F-Droid-Hauptrepo beantragt (frühestens 2027-06-08
+  wegen der 6-Monats-Regel) — kein Google Play.
 - Bei sehr alten Versionen (vor v1.5) einmalig deinstallieren und neu einrichten — Details siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Funktionen
