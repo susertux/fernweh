@@ -1,7 +1,9 @@
 # F-Droid-Einreichung — Fernweh (`dev.susertux.fernweh`)
 
-Status: **vorbereitet, noch nicht eingereicht** (MR auf GitLab folgt, sobald ein
-GitLab-Account mit F-Droid-Zugang eingerichtet ist). Verteilung bleibt bis dahin
+Status: **MR eröffnet** — [fdroiddata !63810](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63810)
+(Fork `susertux/fdroiddata`, Branch `dev.susertux.fernweh`, Commit `691f8c62cb`,
+Datei `metadata/dev.susertux.fernweh.yml`, Ziel `fdroid/fdroiddata:master`).
+MR-Pipeline läuft, mergeable, keine Konflikte. Verteilung bis zum Merge:
 GitHub Releases + Obtainium.
 
 ## Vorbereitete Dateien
@@ -95,12 +97,11 @@ Ergebnisse:
 
 ## Noch offen
 
-1. `commit:` im initialen Build-Eintrag auf den Merge-Commit auf `main` setzen, der die
-   Versions-Literale enthält (siehe Kommentar in der yml).
-2. Fork von `gitlab.com/fdroid/fdroiddata`, Branch, Commit „New App: dev.susertux.fernweh",
-   Push, **Merge Request** gegen `fdroid/fdroiddata:master` (braucht GitLab-Account).
-   Danach auto-update via `UpdateCheckMode: Tags` + `UpdateCheckData` (Literale sind
-   regex-extrahierbar — `fdroid checkupdates` findet künftige Tags automatisch).
+1. MR !63810 reviewen lassen, auf Merge warten; bei CI-Fehlern Logs lesen und yml korrigieren.
+2. Nach dem Merge: ~24–48 h bis zum Erscheinen im F-Droid-Hauptrepo (Build-Zyklus + Signing);
+   „Reproducibility Status" auf der App-Seite prüfen.
+3. Künftige Releases: `changelogs/<versionCode>.txt` (fastlane, de+en) ergänzen; Auto-Update
+   läuft über `UpdateCheckMode: Tags` + `UpdateCheckData` (Literale sind regex-extrahierbar).
 
 ## Hinweise
 
