@@ -15,9 +15,9 @@ Repo: https://github.com/susertux/fernweh.git
 Binaries: https://github.com/susertux/fernweh/releases/download/v%v/app-release.apk
 
 Builds:
-  - versionName: '2.0.1'
+  - versionName: 2.0.1
     versionCode: 34
-    commit: d53d90332e04487a39508abc22c1649ce7c7b082
+    commit: 7982525bcc4f9557fade9f0291fc737d42858821
     timeout: 7200
     subdir: app
     gradle:
@@ -29,7 +29,7 @@ AllowedAPKSigningKeys: 221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242c
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-UpdateCheckData: app/build.gradle.kts|releaseVersionCodeFallback = (\d+)|app/build.gradle.kts|releaseVersionNameFallback
-  = "([^"]+)"
-CurrentVersion: '2.0.1'
+UpdateCheckData: app/build.gradle.kts|releaseVersionCodeFallback = *(\d+)|.|releaseVersionNameFallback
+  = *"([^"]+)"
+CurrentVersion: 2.0.1
 CurrentVersionCode: 34
