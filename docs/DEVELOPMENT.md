@@ -1,0 +1,199 @@
+# Fernweh — Entwicklerdokumentation
+
+Technische Doku (Build, Release-Prozess, Architektur, Tests). Die User-Doku ist das
+[README.md](../README.md) im Repo-Root; verbindliche Regeln für Agents/Sessions stehen in
+[AGENTS.md](../AGENTS.md).
+
+## Voraussetzungen
+
+- JDK 17+ (getestet mit Temurin 21)
+- Android SDK mit Platform `android-37.2` und Build-Tools `37.0.0`
+  (Pfad in `local.properties` als `sdk.dir` eintragen, z. B.
+  `sdk.dir=C:\Users\<user>\AppData\Local\Android\Sdk`)
+- Gradle über den Wrapper (`gradlew.bat` / `gradlew`), keine lokale Gradle-Installation nötig
+
+## Build & Installation (lokal)
+
+```powershell
+# Debug-APK bauen
+.\gradlew.bat :app:assembleDebug        # Windows
+./gradlew :app:assembleDebug             # Linux/macOS
+
+# APK liegt dann hier:
+app\build\outputs\apk\debug\app-debug.apk
+
+# Auf Gerät installieren (per adb verbundenes echtes Gerät, siehe „Test am echten Gerät“) —
+# Debug-APK nur auf einem separaten Testgerät; auf dem Obtainium-Gerät nur signierte Release-APKs
+# (gleiche Signatur wie die installierte Version, sonst Datenverlust)
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+### Release-Build (signiert, minifiziert) — zum direkten Teilen
+
+```powershell
+# Keystore liegt unter keystore/fernweh-release.jks, Zugangsdaten in
+# keystore.properties (gitignored — Keystore extern sichern, ohne ihn sind
+# keine App-Updates möglich!)
+.\gradlew.bat :app:assembleRelease   # app/build/outputs/apk/release/app-release.apk
+```
+
+Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
+aktiv. Ohne `keystore.properties` (z. B. auf F-Droid-Buildservern) wird unsigned gebaut.
+Neuester stabiler Release: **v2.0**; Vorab-Versionen als Pre-Releases (`v1.9-unstable.*`) —
+Versionshistorie siehe [CHANGELOG.md](../CHANGELOG.md).
+
+### Release-Schema (Tags auf `main`)
+
+Ein Branch (`main`), **eine App**. Releases entstehen ausschließlich durch Tags auf `main`:
+
+| Tag | Release | versionName | versionCode |
+|---|---|---|---|
+| `vX.Y` | GitHub **Release** (stable) | `X.Y` | Anzahl v*-Tags + 1 |
+| `vX.Y-unstable.N` | GitHub **Pre-Release** | `X.Y-unstable.N` | Anzahl v*-Tags + 1 |
+
+- Vor jedem Tag: `scripts/set_release_version.sh vX.Y[-unstable.N]` ausführen, die
+  Versions-Literale (`releaseVersionCodeFallback`/`releaseVersionNameFallback` in
+  `app/build.gradle.kts`) **committen** und den Tag auf DIESEN Commit setzen (Details in
+  [AGENTS.md](../AGENTS.md) „Release-Routine“). So stimmen die Literale exakt mit der
+  CI-Version überein und F-Droid kann sie per `UpdateCheckData`-Regex auslesen
+  (`docs/store/fdroid/dev.susertux.fernweh.yml`).
+- `release.yml` liest den Tag mit node-semver, setzt `versionCode = Anzahl v*-Tags + 1`
+  und übergibt beides per `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle
+  (CI bleibt authoritative; die Literale sind der Fallback für lokale Builds und F-Droid).
+- `versionCode` ist automatisch monoton, weil ein Ruleset das Löschen/Umbenennen von `v*`-Tags sperrt.
+- Obtainium: stable-App auf „latest release"; für Vorab-Tests `vX.Y-unstable.N`-Tag pushen
+  und die App in Obtainium auf „pre-release" stellen.
+
+### Reproducible Build
+
+**Fernweh ist ein reproduzierbares Build-Projekt:** Gleicher getagter Commit +
+gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
+
+**Was gepinnt ist (alles im Repo):**
+- Gradle 9.9.4 über `gradle/wrapper/gradle-wrapper.properties`
+- AGP 9.5.3 in `build.gradle.kts` (Kotlin-Version folgt daraus)
+- Dependencies mit exakten Versionen in `app/build.gradle.kts`
+- `compileSdk 37` + `compileSdkMinor 2`, `buildToolsVersion 37.0.0`
+- `.gitattributes` erzwingt LF-Zeilenenden auf allen OS (kein CRLF-Drift)
+- AGP pinnt ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
+- AGP bettet die Git-Commit-SHA in `META-INF/version-control-info.textproto` ein —
+  bei Builds desselben Tag-Commits (CI vs. lokaler Clone vs. F-Droid) therefore identisch;
+  `git worktree` genügt nicht (AGP schreibt dort `NO_VALID_GIT_FOUND` statt der SHA)
+
+**Verifiziert:** v1.3–v1.9-unstable.18, jeweils lokaler Build aus Tag-Clone vs. CI-Release-Asset,
+alle ZIP-Einträge **bit-identical** (v1.9: 596/596, Tag-Clone `76eb6a8`, vc 28;
+v1.9-unstable.18: 597/597, Tag-Clone `5fafd20`, vc 32). Zusätzlich lokal im F-Droid-Sinne
+bewiesen: signierter Tag-Clone-Build vs. fdroidserver-Rebuild (unsigned) am selben Commit —
+597/597 ZIP-Einträge identisch. Details pro Release im [CHANGELOG.md](../CHANGELOG.md).
+Einzige Ausnahme: der APK-Signing-Block (V2) variiert byte-weise; das Zertifikat ist
+identisch (gleicher Keystore, SHA-256 siehe README), daher sind signierte Updates über die
+Release-Assets uneingeschränkt möglich.
+
+**Reproduzierbarkeit selbst prüfen:**
+
+```powershell
+# Tag klonen (nicht worktree!), Release-Asset von GitHub holen, lokal bauen, vergleichen
+git clone --branch v1.9 --depth 1 https://github.com/susertux/fernweh.git /tmp/fernweh-v1.9
+# local.properties + keystore.properties + keystore/ in den Clone kopieren (gitignored)
+cd /tmp/fernweh-v1.9; .\gradlew.bat :app:assembleRelease
+gh release download v1.9 --dir /tmp/ci --repo susertux/fernweh
+pwsh scripts/compare_apks.ps1 app/build/outputs/apk/release/app-release.apk /tmp/ci/app-release.apk
+# -> "inhalte bit-identical -> REPRODUZIERBAR" (Exit-Code 0)
+```
+
+`scripts/compare_apks.ps1` (Windows) bzw. `scripts/compare_apks.sh` (WSL/Linux,
+`unzip` + `sha256sum`) vergleichen zwei APKs pro ZIP-Eintrag (Name + SHA-256);
+der Signing-Block ist kein ZIP-Eintrag und wird bewusst ausgenommen.
+
+### F-Droid (in Vorbereitung)
+
+Metadaten + Einreichungsanleitung: [`store/fdroid/`](store/fdroid/) (MR-Ziel
+`gitlab.com/fdroid/fdroiddata`). Lokal bereits verifiziert (fdroidserver 2.4.2, host-mode):
+`fdroid lint` clean, `fdroid checkupdates` liest die Version per `UpdateCheckData`-Regex,
+`fdroid build dev.susertux.fernweh:28` erfolgreich, Rebuild bit-identical zum signierten
+Release (`Binaries:` + `AllowedAPKSigningKeys` in der yml gesetzt). Offen: `commit:` im
+Build-Eintrag auf den Merge-Commit mit den Versions-Literalen setzen, dann MR öffnen.
+
+### Test am echten Gerät (adb)
+
+Manuelle Widget-Tests laufen auf einem **echten Gerät** (USB-Debugging oder WLAN-adb,
+per `adb` erreichbar).
+
+```powershell
+adb devices                                            # echtes Gerät muss gelistet sein
+adb install -r app\build\outputs\apk\release\app-release.apk   # signiert, gleicher Keystore wie Obtainium-Installation
+# App öffnen, Reise(n) anlegen (inkl. optionalem Rückflug), Widget platzieren
+# (long-press → Widgets → „Fernweh“ → Config-Dialog: feste Reise pro Widget wählbar),
+# Countdown / Rückflug-Countdown / Count-Up per Screenshot prüfen
+adb shell run-as dev.susertux.fernweh cat shared_prefs/reise_countdown.xml   # Debug: gespeicherte Reisen
+```
+
+## Technik
+
+- **Stack**: Kotlin, Android Gradle Plugin 9.5.3 (Kotlin built-in, kein separates
+  Kotlin-Gradle-Plugin), Gradle Wrapper 9.9.4
+- **SDK-Level**: `minSdk 26`, `targetSdk 37`, `compileSdk 37` mit `compileSdkMinor 2`
+- **applicationId / namespace**: `dev.susertux.fernweh` (applicationId umgestellt von
+  `com.example.reisecountdown` in v1.5 — neue App-Identität; namespace/package seit Dez 2026
+  ebenfalls `dev.susertux.fernweh`, Refactor für saubere F-Droid-Einreichung.
+  Achtung: Widget-ComponentNames ändern sich dadurch — bestehende Widgets müssen nach dem
+  Update einmal neu platziert werden; App-Daten/Reisen bleiben erhalten)
+- **Widget**: `AppWidgetProvider` mit `RemoteViews` (`res/layout/widget_countdown.xml`),
+  Provider-Info in `res/xml/widget_info.xml` + `widget_info_list.xml` (Listen-Widget)
+- **Aktualisierung**: `WidgetScheduler` — `setExactAndAllowWhileIdle` alle 30 s,
+  Permission `SCHEDULE_EXACT_ALARM`, Fallback über `canScheduleExactAlarms()`;
+  Neustart der Kette über `BOOT_COMPLETED`
+- **Daten**: Reiseliste als JSON in SharedPreferences (`trips_json` in
+  `reise_countdown.xml`, Modell: `Trip(id, name, departureMillis, hasImage,
+  returnMillis, notifyDaysBefore)`); Migration des alten Einzel-Reise-Formats automatisch;
+  Bild je Reise als JPEG (max. 1280 px) im internen Speicher (`files/trip_bg_<id>.jpg`);
+  Widget-Bitmap wird auf max. 480 px skaliert (Binder-Transaktionslimit)
+- **Erinnerung**: `TripNotifications` + `TripNotificationReceiver` — je Reise
+  konfigurierbar (aus / am Abflugtag / 1–3 Tage / 1 Woche vorher, Spinner im
+  Formular); exakter Alarm beim frühesten fälligen Trigger, neu aufgesetzt nach
+  Änderungen, Neustart (`BOOT_COMPLETED`) und beim Posten; `POST_NOTIFICATIONS`
+  wird ab Android 13 zur Laufzeit erfragt
+- **Widget-Varianten**: `onAppWidgetOptionsChanged` — minWidth < 200 dp zeigt nur
+  den Tages-Countdown (ohne Name/Datum/Bild), größere Widgets das volle Layout
+- **Tests**: JUnit (`:app:testDebugUnitTest`) für Countdown-Zerlegung
+  (`Countdown`), Reiseliste-Auswahl und JSON-(De)Serialisierung (`TripStorage`)
+- **Netzwerk**: kein INTERNET-Permission, keine HTTP-Calls; zusätzlich
+  `network_security_config.xml` mit `cleartextTrafficPermitted="false"` (Defense-in-Depth)
+- **UI-Sprache**: Deutsch (`res/values/strings.xml`)
+- **Sicherheit**: Security-Audit mit Disposition in [AUDIT.md](AUDIT.md)
+
+## Projektstruktur
+
+```
+Fernweh/
+├── settings.gradle.kts / build.gradle.kts / gradle.properties / gradlew.bat
+├── .github/workflows/release.yml   # CI: signiertes Release-APK + AAB bei Tag v*
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/ + src/test/       # Kotlin-Quellen + Unit-Tests
+│       └── java/dev/susertux/fernweh/
+│           ├── MainActivity.kt               # Einstellungs-UI
+│           ├── CountdownWidgetProvider.kt    # Widget-Rendering (RemoteViews)
+│           ├── TripListWidgetProvider.kt     # Listen-Widget
+│           ├── WidgetScheduler.kt            # 30-s-Alarm-Kette
+│           └── TripStorage.kt                # SharedPreferences + Bild-Datei
+├── docs/DEVELOPMENT.md             # diese Doku
+├── docs/AUDIT.md                   # Security-Audit + Disposition
+├── docs/privacy.md                 # Datenschutzerklärung
+├── docs/store/fdroid/             # F-Droid-Metadaten (in Vorbereitung) + play.md (verworfen)
+├── scripts/compare_apks.ps1        # Reproducible-Build-Vergleich (Windows/pwsh)
+├── scripts/compare_apks.sh         # … (WSL/Linux)
+├── scripts/set_release_version.sh # Versions-Literale vor dem Tag setzen
+├── CHANGELOG.md / AGENTS.md / LICENSE (MIT) / SECURITY.md / CONTRIBUTING.md
+```
+
+## Roadmap / Offene Punkte
+
+- **Rundreise-/Kreuzfahrt-tauglich (Zwischenziele)**: pro Reise eine Liste von
+  Zwischenzielen mit Datum/Uhrzeit (z. B. Kreuzfahrt: Anreise, Einschiffung,
+  Landgänge, Ausschiffung, Rückflug). Widget zeigt dann das nächste
+  Zwischenziel statt nur „Abflug“ — Countdown/Count-Up je Zwischenstopp.
+- **Verteilung — FOSS-only (Endstand)**: kein Google Play; **GitHub Releases + Obtainium**.
+  CI baut zusätzlich das **AAB** (`app-release.aab`) als Release-Asset mit.
+- **F-Droid**: Metadaten vorbereitet (s. o.), MR folgt — siehe `docs/store/fdroid/README.md`.
+- Release-Schema, Versionshistorie und alle „Erledigt“-Details siehe [CHANGELOG.md](../CHANGELOG.md).

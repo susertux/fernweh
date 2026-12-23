@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-package com.example.reisecountdown
+package dev.susertux.fernweh
 
 import android.app.Activity
 import android.appwidget.AppWidgetManager

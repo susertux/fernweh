@@ -4,8 +4,15 @@ plugins {
     id("com.android.application")
 }
 
+// Versions-Literale als Fallback für lokale Builds und den F-Droid-Buildserver (dort ohne
+// -P-Properties). Werden vor jedem Release-Tag v* per scripts/set_release_version.sh gesetzt
+// und committed — F-Droid liest sie per Regex aus dieser Datei (UpdateCheckData in
+// docs/store/fdroid/dev.susertux.fernweh.yml), daher eigene Variablen mit stabilen Namen.
+val releaseVersionCodeFallback = 33
+val releaseVersionNameFallback = "2.0"
+
 android {
-    namespace = "com.example.reisecountdown"
+    namespace = "dev.susertux.fernweh"
     compileSdk = 37
     compileSdkMinor = 2
     buildToolsVersion = "37.0.0"
@@ -14,10 +21,11 @@ android {
         applicationId = "dev.susertux.fernweh"
         minSdk = 26
         targetSdk = 37
-        // Fallback fuer lokale Builds. Produktiv setzt die Release-CI die Version aus dem
-        // Git-Tag via -PreleaseVersionName/-PreleaseVersionCode (siehe .github/workflows/release.yml).
-        versionCode = (project.findProperty("releaseVersionCode") as String?)?.toIntOrNull() ?: 11
-        versionName = (project.findProperty("releaseVersionName") as String?) ?: "1.7"
+        // Produktiv setzt die Release-CI die Version aus dem Git-Tag via
+        // -PreleaseVersionName/-PreleaseVersionCode (siehe .github/workflows/release.yml) —
+        // identisch zu den Literalen oben. Fallback: lokale Builds + F-Droid-Buildserver.
+        versionCode = (project.findProperty("releaseVersionCode") as String?)?.toIntOrNull() ?: releaseVersionCodeFallback
+        versionName = (project.findProperty("releaseVersionName") as String?) ?: releaseVersionNameFallback
     }
 
     // Signing nur mit lokaler keystore.properties (gitignored). Ohne sie (z. B. auf

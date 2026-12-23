@@ -1,0 +1,1 @@
+Neues Listen-Widget mit allen Reisen auf einen Blick, adaptive Schriftgrößen, Tap-Zonen am Countdown-Widget, Snooze für die Abflug-Erinnerung, Reisekarten mit Undo und Export, dazu Widget-Label-Fixes. Countdown bis zur nächsten Reise (Tage + HH:MM) mit Zielfoto als Hintergrund — 100 % lokal, kein INTERNET-Permission, keine Tracker.

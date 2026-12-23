@@ -54,7 +54,11 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
     kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
     `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
-- **Release-Routine bei jedem Tag `v*`:** vor dem Tag `:app:testDebugUnitTest` grün **und**
+- **Release-Routine bei jedem Tag `v*`:** vor dem Tag zuerst `scripts/set_release_version.sh vX.Y[-unstable.N]`
+  ausführen, die Versions-Literale (`releaseVersionCodeFallback`/`releaseVersionNameFallback` in
+  `app/build.gradle.kts`) **committen** und den Tag auf DIESEN Commit setzen — so stimmen die Literale
+  exakt mit der CI-Version überein und F-Droid kann sie per `UpdateCheckData`-Regex auslesen
+  (`docs/store/fdroid/dev.susertux.fernweh.yml`). Dann `:app:testDebugUnitTest` grün **und**
   manueller Widget-Check am echten Gerät — mit der **signierten Release-APK** (`assembleRelease`,
   Keystore nötig), nie mit der Debug-APK: die Obtainium-Installation ist release-signiert, ein
   Signatur-Wechsel erzwingt Deinstallation (Reisen/Widget-Daten weg). Debug-APK nur auf einem
@@ -63,8 +67,8 @@ Kein Play-Store-Release — Verteilung erfolgt ausschließlich per Sideload (APK
   CI-Release-Asset abwarten →
   Reproducible Build prüfen (echter Tag-Clone, nicht Worktree! lokaler
   `:app:assembleRelease`-Build vs. CI-Asset via `scripts/compare_apks.ps1` (Windows/pwsh)
-  bzw. `scripts/compare_apks.sh` (WSL/Linux), erwartet: bit-identical) → Ergebnis in README
-  „Reproducible Build" dokumentieren
+  bzw. `scripts/compare_apks.sh` (WSL/Linux), erwartet: bit-identical) → Ergebnis in
+  docs/DEVELOPMENT.md „Reproducible Build" dokumentieren
   (Verifiziert-Liste + Footer).
 - **GitHub-Cleanup (regelmäßig, z. B. nach jedem stable Release):** alte Pre-Release-Einträge
   löschen (`gh release delete vX.Y-unstable.N --yes`, nur den neuesten behalten) und alte
@@ -105,9 +109,11 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
   repos/susertux/fernweh/releases/<id> -F draft=true` (kleines `-F`, sonst bleibt draft=false).
 - **applicationId**: `dev.susertux.fernweh` (umgestellt von `com.example.reisecountdown` —
   neue App-Identität: alte Installation vorher deinstallieren, Widget-/Reise-Daten gehen
-  verloren). Kotlin-`package`/`namespace` bleiben bewusst `com.example.reisecountdown`
-  (unabhängig von der applicationId; ProGuard-Keep-Regeln gelten weiter). Custom-Action-
-  Strings und die signature-Permission heißen `dev.susertux.fernweh.*`.
+  verloren). Kotlin-`package`/`namespace` sind seit Dez 2026 ebenfalls `dev.susertux.fernweh`
+  (Refactor für saubere F-Droid-Einreichung; ProGuard-Keep-Regeln entsprechend angepasst).
+  Achtung: Dadurch ändern sich die Widget-ComponentNames — bestehende Widgets müssen nach
+  dem Update einmal neu platziert werden (App-Daten/Reisen bleiben erhalten).
+  Custom-Action-Strings und die signature-Permission heißen `dev.susertux.fernweh.*`.
 - **Obtainium**: Die App landet auf dem Gerät über Obtainium aus den GitHub Releases
   (stable = latest release; `vX.Y-unstable.N`-Tags als pre-release). Release-APKs **immer mit dem
   gleichen Keystore** signieren (keystore/ + keystore.properties extern sichern!) — anderer Keystore
@@ -133,7 +139,7 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 - Pro-Reise-Bild: Datei `files/trip_bg_<tripId>.jpg`, Flag `has_image` im Trip-JSON.
 - `local.properties` ist maschinen-spezifisch → nicht committen (siehe .gitignore).
 - **Reproducible Build**: gleicher Tag-Commit + gepinnte Toolchain => bit-identische
-  APK-Inhalte (verifiziert). Details + Prüf-Skript: README-Abschnitt
+  APK-Inhalte (verifiziert). Details + Prüf-Skript: docs/DEVELOPMENT.md-Abschnitt
   „Reproducible Build" und `scripts/compare_apks.ps1`. Beim Bauen aus dem Git-Checkout
   des Tags bleiben; `.gitattributes` (eol=lf) nicht anfassen.
 
