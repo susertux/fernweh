@@ -75,8 +75,14 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 ## Screenshots
 
 Screenshots oben in der Bildreihe (Phone, Android 17, echtes Gerät; Demo-Reise
-„Mallorca 2099" mit Flaggen-Hintergrund) — alle 10 Shots (Phone + Tablet) in
+„Mallorca 2099" mit Flaggen-Hintergrund) — alle Shots in
 `assets/store/screenshots/phone/` und `.../tablet/`.
+
+<p align="center">
+  <img src="assets/store/screenshots/phone/06-widget.png" width="176" alt="Countdown-Widget auf dem Homescreen">&nbsp;
+  <img src="assets/store/screenshots/phone/07-beide-widgets.png" width="176" alt="Beide Widgets (Countdown + Liste)">&nbsp;
+  <img src="assets/store/screenshots/phone/08-widget-konfig.png" width="176" alt="Config-Dialog beim Widget-Platzieren">
+</p>
 
 **Demo-Reise:** Direkt nach der Installation ist „Mallorca 2099" angelegt
 (Abflug 01.05.2099, 07:00 Uhr; Rückflug 08.05.2099, 18:00 Uhr; Erinnerung 3 Tage vorher; Hintergrund = Mallorca-Flagge).

@@ -36,11 +36,15 @@ Erfüllt gemäß Quick-Start-Guide (<https://f-droid.org/docs/Submitting_to_F-Dr
 - **Nur FOSS-Abhängigkeiten/Build-Tools**: androidx (Apache-2.0), junit, org.json (test);
   Gradle/AGP/Kotlin (Apache-2.0) — kein Firebase/GMS
 - **Autor ist Einreicher** (susertux)
-- **Upstream-Metadaten im App-Repo** (`fastlane/metadata/android/{de-DE,en-US}/`):
-  `short_description.txt` (<80 Zeichen), `full_description.txt`, `images/icon.png`,
-  `phoneScreenshots/`, `tenInchScreenshots/`, `featureGraphic.png`, `title.txt`;
-  Changelogs pro versionCode: `changelogs/27.txt` (v1.9, max. 500 Zeichen).
-  Künftige Releases: `changelogs/<F-Droid-versionCode>.txt` ergänzen (vc = gemergede v*-Tags + 1).
+- **Upstream-Metadaten im App-Repo** (`fastlane/metadata/android/{de-DE,en-US}/`), geprüft gegen
+  f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots: `title.txt` (<50), 
+  `short_description.txt` (<80, kein Punkt am Ende), `full_description.txt` (<4000, HTML erlaubt),
+  `images/icon.png` 512×512, `images/featureGraphic.png` 1024×500, `images/phoneScreenshots/` 
+  (8 frische v2.0-Shots 01–08), `images/tenInchScreenshots/` (Tablet), `changelogs/33.txt` 
+  (<500 Zeichen, de+en; Dateiname = versionCode). Künftige Releases: `changelogs/<vc>.txt` ergänzen.
+  Damit sind auch die „Neues"-Tab-Kriterien erfüllt (Name, Icon, Summary, Description, Lizenz,
+  Changelog, Grafik, Übersetzung de+en). Achtung: `Summary`/`Description`/`AutoName` stehen
+  NICHT mehr in der fdroiddata-yml — laut Vorrangregel gewinnt sonst die yml über den App-Repo-Dateien.
 - **Tag pro Release-Commit**: `v*`-Tags, versionName = Tag ohne „v“
 - **Unsigned-Build**: ohne `keystore.properties` (gitignored, liegt auf dem F-Droid-Buildserver
   nicht vor) baut `:app:assembleRelease` automatisch `app-release-unsigned.apk` — F-Droid
