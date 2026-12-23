@@ -16,7 +16,8 @@ Android-App (Kotlin) mit Home-Screen-Widget, das den Countdown bis zur nächsten
 
 <p align="center">
   <a href="https://github.com/susertux/fernweh/releases/latest"><img src="assets/github-release-badge.svg" alt="Download from GitHub Releases" height="80"></a>&nbsp;&nbsp;
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="assets/obtainium-badge.png" alt="Get it with Obtainium" height="80"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/susertux/fernweh"><img src="assets/obtainium-badge.png" alt="Get it with Obtainium" height="80"></a>&nbsp;&nbsp;
+  <a href="https://fdroid.link/#https://fdroid.haustein.cc/repo?fingerprint=06B735F0299A2A6B66717B9D9BF39A2A0507904BA539F1474C2FFB4958706F36"><img src="assets/fdroid-repo-badge.svg" alt="Add own F-Droid repo" height="80"></a>
 </p>
 
 Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`):
@@ -43,6 +44,8 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
   `SHA-256: 06:B7:35:F0:29:9A:2A:6B:66:71:7B:9D:9B:F3:9A:2A:05:07:90:4B:A5:39:F1:47:4C:2F:FB:49:58:70:6F:36`.
   Eigenes, nicht kuratiertes Repo des Autors (überbrückt die Wartezeit auf die
   Haupt-Repo-Aufnahme) — gleiche App-Signatur, Updates über alle Wege möglich.
+  Auf dem Handy öffnet der **F-Droid-Button oben** (fdroid.link-Deep-Link) direkt den
+  Dialog „Paketquelle hinzufügen" mit vorausgefülltem Fingerprint.
 - **Wichtig bei Updates**: nur Releases derselben Signatur installieren (siehe Zertifikat oben) —
   wechselt die Signatur, muss die App deinstalliert werden und Reisen/Widget gehen verloren.
   Nie eine Debug-APK über eine bestehende Installation spielen.
