@@ -118,6 +118,12 @@ Doku und Build-Automatisierung wurden KI-gestützt erstellt. Alle KI-Ausgaben wu
 vom menschlichen Entwickler geprüft, bearbeitet und getestet (Unit-Tests, Lint, manuelle Läufe auf
 echtem Gerät (Phone + Tablet), Reproducible-Build-Checks).
 
+**Hintergrund:** Ein werbefreier Reise-Countdown fürs Home-Screen-Widget war nicht
+verfügbar — vergleichbare Apps finanzieren sich über Werbung, Tracking oder Konten.
+Fernweh entstand aus diesem eigenen Bedarf. Entwicklung, Code-Verständnis, Tests und
+Releases liegen beim Autor; die KI-Assistenz war dabei Werkzeug und ersetzt keine
+eigene Verantwortung für Wartbarkeit und Qualität.
+
 ## Lizenz
 
 **[MIT License](LICENSE)** (SPDX: `MIT`) — OSI-approoved FOSS-Lizenz: freie Nutzung,
