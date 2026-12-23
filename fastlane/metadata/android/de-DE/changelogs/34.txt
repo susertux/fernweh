@@ -1,0 +1,1 @@
+Fix für F-Droids APK-Scan: AGP-Dependency-Metadaten im APK-Signing-Block deaktiviert (android.dependenciesInfo.includeInApk=false) — die Release-APK enthält keinen „Dependency metadata"-Block mehr. Keine funktionalen Änderungen.

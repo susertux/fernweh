@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Setzt die Versions-Literale in app/build.gradle.kts vor dem Taggen eines Releases.
 #
-# Aufruf: scripts/set_release_version.sh vX.Y[-unstable.N]
+# Aufruf: scripts/set_release_version.sh vX.Y[.Z][-unstable.N]
 #
 # versionCode-Schema identisch zur CI (.github/workflows/release.yml):
 #   vc = (Anzahl aller v*-Tags INKL. des neuen Tags) + 1
@@ -14,7 +14,7 @@
 set -euo pipefail
 
 tag="${1:?Usage: $0 vX.Y[-unstable.N]}"
-[[ "$tag" =~ ^v[0-9]+\.[0-9]+(-unstable\.[0-9]+)?$ ]] || { echo "Tag '$tag' ist kein gueltiges vX.Y[-unstable.N]" >&2; exit 1; }
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?(-unstable\.[0-9]+)?$ ]] || { echo "Tag '$tag' ist kein gueltiges vX.Y[.Z][-unstable.N]" >&2; exit 1; }
 
 name="${tag#v}"
 count=$(git tag --list 'v*' | wc -l)

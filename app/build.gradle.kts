@@ -8,14 +8,21 @@ plugins {
 // -P-Properties). Werden vor jedem Release-Tag v* per scripts/set_release_version.sh gesetzt
 // und committed — F-Droid liest sie per Regex aus dieser Datei (UpdateCheckData in
 // docs/store/fdroid/dev.susertux.fernweh.yml), daher eigene Variablen mit stabilen Namen.
-val releaseVersionCodeFallback = 33
-val releaseVersionNameFallback = "2.0"
+val releaseVersionCodeFallback =  34   // letzter stabiler Stand: Tag v2.0.1
+val releaseVersionNameFallback = "2.0.1"
 
 android {
     namespace = "dev.susertux.fernweh"
     compileSdk = 37
     compileSdkMinor = 2
     buildToolsVersion = "37.0.0"
+
+    // AGP bettet Dependency-Metadaten in den APK-Signing-Block ein — F-Droids
+    // Scanner meldet das als "Found Dependency metadata" (check apk, minor). Deaktivieren.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 
     defaultConfig {
         applicationId = "dev.susertux.fernweh"
