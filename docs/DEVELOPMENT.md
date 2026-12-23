@@ -80,9 +80,11 @@ gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
   bei Builds desselben Tag-Commits (CI vs. lokaler Clone vs. F-Droid) therefore identisch;
   `git worktree` genügt nicht (AGP schreibt dort `NO_VALID_GIT_FOUND` statt der SHA)
 
-**Verifiziert:** v1.3–v1.9-unstable.18, jeweils lokaler Build aus Tag-Clone vs. CI-Release-Asset,
+**Verifiziert:** v1.3–v2.0, jeweils lokaler Build aus Tag-Clone vs. CI-Release-Asset,
 alle ZIP-Einträge **bit-identical** (v1.9: 596/596, Tag-Clone `76eb6a8`, vc 28;
-v1.9-unstable.18: 597/597, Tag-Clone `5fafd20`, vc 32). Zusätzlich lokal im F-Droid-Sinne
+v1.9-unstable.18: 597/597, Tag-Clone `5fafd20`, vc 32; **v2.0: 597/597, Tag-Clone `d53d903`,
+lokal gebaut mit `-PreleaseVersionName=2.0 -PreleaseVersionCode=33` wie in CI, vs. CI-Asset
+vom Tag v2.0** — 2026-12-23). Zusätzlich lokal im F-Droid-Sinne
 bewiesen: signierter Tag-Clone-Build vs. fdroidserver-Rebuild (unsigned) am selben Commit —
 597/597 ZIP-Einträge identisch. Details pro Release im [CHANGELOG.md](../CHANGELOG.md).
 Einzige Ausnahme: der APK-Signing-Block (V2) variiert byte-weise; das Zertifikat ist
