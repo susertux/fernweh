@@ -16,7 +16,10 @@ getestet und werden selbst gepflegt. Details siehe Abschnitt
 - JDK 17+ (getestet mit Temurin 21)
 - Android SDK mit Platform `android-37.2` und Build-Tools `37.0.0`
   (Pfad in `local.properties` als `sdk.dir` eintragen, z. B.
-  `sdk.dir=C:\Users\<user>\AppData\Local\Android\Sdk`)
+  `sdk.dir=C:\Users\<user>\AppData\Local\Android\Sdk`). SDK-Pakete **ausschließlich über
+  das `android` CLI** verwalten (`android sdk list` / `android sdk install` /
+  `android sdk update`), niemals über pip — auch nicht das PyPI-Paket `sdkmanager`
+  (fdroidserver-Deklaration). Details siehe [AGENTS.md](../AGENTS.md) „Umgebungs-Check“
 - Gradle über den Wrapper (`gradlew.bat` / `gradlew`), keine lokale Gradle-Installation nötig
 
 ## Build & Installation (lokal)

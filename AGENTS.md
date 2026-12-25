@@ -86,9 +86,13 @@ Die Entwicklungsumgebung regelmäßig (z. B. monatlich, siehe Agent-Schedule) au
 - AGP: neueste **stable** laut Google Maven
   (`https://dl.google.com/dl/android/maven2/com/android/application/com.android.application.gradle.plugin/maven-metadata.xml`)
   — alpha/beta/rc zählen NICHT als stable (Stand Dez. 2026: 9.5.3 stable, 9.6.0 nur alpha08)
-- SDK-Komponenten: neues **`android` CLI** bevorzugen (`android sdk list [--all] [pattern]`,
-  `android sdk install <pkg>[@<version>]`, `android sdk update`) — `sdkmanager` hängt lokal am
-  Lizenzprompt. Verfügbar vs. installiert: platforms (neueste stable, z. B. android-37.2),
+- SDK-Komponenten: **ausschließlich** über das **`android` CLI** verwalten
+  (`android sdk list [--all] [pattern]`, `android sdk install <pkg>[@<version>]`,
+  `android sdk update`) — `sdkmanager` hängt lokal am Lizenzprompt. **Niemals per pip**
+  installieren oder aktualisieren, auch nicht das PyPI-Paket `sdkmanager`, das fdroidserver
+  als Dependency deklariert: fdroidserver ist hier per `sdk_path` (config.yml) auf das
+  vorhandene SDK konfiguriert, SDK-Pakete kommen ausschließlich über das `android` CLI
+  ins System. Verfügbar vs. installiert: platforms (neueste stable, z. B. android-37.2),
   build-tools, platform-tools, cmdline-tools. Canary/Beta NICHT nehmen (z. B. platform-tools
   37.0.4 ist canary → stable 37.0.3). Manuell entpackte Pakete ohne `package.xml` erkennt
   das CLI nicht — Pakete immer über `android sdk install` einspielen.
