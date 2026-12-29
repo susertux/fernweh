@@ -15,7 +15,7 @@ buildscript {
             classpath("org.bouncycastle:bcpkix-jdk18on:1.87")
             classpath("org.bouncycastle:bcprov-jdk18on:1.87")
             classpath("org.jdom:jdom2:2.0.6.1")
-            classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+            classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
         }
     }
 }
