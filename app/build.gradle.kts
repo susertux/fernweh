@@ -91,7 +91,7 @@ dependencies {
         add("androidLintTool", "com.google.guava:guava:33.8.0-jre")
         add("androidLintTool", "org.apache.commons:commons-lang3:3.22.0")
         add("androidLintTool", "org.apache.httpcomponents:httpclient:4.5.14")
-        add("androidLintTool", "org.bouncycastle:bcpkix-jdk18on:1.85")
+        add("androidLintTool", "org.bouncycastle:bcpkix-jdk18on:1.87")
         add("androidLintTool", "org.bouncycastle:bcprov-jdk18on:1.87")
     }
     implementation("androidx.core:core-ktx:1.20.0")
