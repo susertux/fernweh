@@ -86,6 +86,14 @@ android {
 }
 
 dependencies {
+    constraints {
+        // AGP stellt das Lint-Tool in einer eigenen Konfiguration bereit.
+        add("androidLintTool", "com.google.guava:guava:33.7.2-jre")
+        add("androidLintTool", "org.apache.commons:commons-lang3:3.18.0")
+        add("androidLintTool", "org.apache.httpcomponents:httpclient:4.5.14")
+        add("androidLintTool", "org.bouncycastle:bcpkix-jdk18on:1.85")
+        add("androidLintTool", "org.bouncycastle:bcprov-jdk18on:1.85")
+    }
     implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.activity:activity-ktx:1.13.1")
     testImplementation("junit:junit:4.13.2")

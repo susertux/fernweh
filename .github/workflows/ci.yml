@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0  # volle History fuer den Secret-Scan
 
@@ -28,7 +28,7 @@ jobs:
       - name: Working Tree und History auf Secrets pruefen
         run: scripts/scan_secrets.sh
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17'
@@ -36,7 +36,7 @@ jobs:
       # Gradle-Dependencies cachen — vermeidet 429-Fehler von Maven Central bei
       # jedem Run (Deps werden sonst jedes Mal neu geladen).
       - name: Gradle-Cache
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches

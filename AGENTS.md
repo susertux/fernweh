@@ -40,6 +40,14 @@ eigenes F-Droid-Repo `https://fdroid.haustein.cc/repo` (Repo `susertux/fernweh-f
 - Version-Pins nicht „einfach so" ändern: AGP in `build.gradle.kts` (9.5.3),
   `compileSdk = 37` + `compileSdkMinor = 2` + `buildToolsVersion = "37.0.0"` in
   `app/build.gradle.kts`.
+- Die Security-Constraints in `build.gradle.kts` (`buildscript/classpath`) und
+  `app/build.gradle.kts` (`androidLintTool`) pinnen transitive AGP-/Kotlin-Abhängigkeiten.
+  Nicht entfernen oder Versionen ändern, ohne `buildEnvironment`,
+  Unit-Tests, Debug-/Release-Builds und Lint zu wiederholen; vor einem Release zusätzlich den
+  Reproducible Build prüfen. Die Constraints betreffen nicht den App-Runtime-Classpath.
+- `.github/workflows/codeql.yml` nutzt für Java/Kotlin `build-mode: manual` mit
+  `:app:assembleDebug`. Das GitHub-Default-Setup für CodeQL nicht parallel aktiviert lassen;
+  vor dem Push des Advanced Workflows deaktivieren.
 - Unit-Tests vorhanden: `.\gradlew.bat :app:testDebugUnitTest` (Windows) bzw.
   `./gradlew :app:testDebugUnitTest` (WSL/Linux) — Countdown-Logik,
   TripStorage-JSON. Änderungen am Widget-Verhalten zusätzlich manuell auf einem
@@ -59,6 +67,9 @@ eigenes F-Droid-Repo `https://fdroid.haustein.cc/repo` (Repo `susertux/fernweh-f
     (Ruleset schützt `v*`-Tags vor Löschen → automatisch monoton; Historie: v1.1=2 … v1.6=7,
     v1.7-unstable.1–3 = 8–10, `v1.7` = 11, `v1.8-unstable.1` = 12, `v1.8` = 13) und übergibt beides per
     `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle.
+  - `release.yml` prüft vor dem Build, dass der Tag-Commit ein Vorfahre von `origin/main` ist,
+    und verwendet die Environment `release`. Required Reviewers können in dieser GitHub-Environment
+    eingerichtet werden; externe Schutzänderungen benötigen eine ausdrückliche Freigabe.
   - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
     kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
     `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
