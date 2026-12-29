@@ -49,6 +49,24 @@ CI und Release-Workflow installieren vor Build/Signing gitleaks **8.16.0** und T
 **3.101.0** über `scripts/install_secret_scanners.sh`. Die Linux-x86_64-Archive sind versionsgepinnt
 und werden vor dem Entpacken gegen hinterlegte SHA-256-Hashes geprüft.
 
+## Build-Absicherung und CodeQL
+
+Die Constraints in `build.gradle.kts` (`buildscript/classpath`) und `app/build.gradle.kts`
+(`androidLintTool`) setzen transitive AGP-/Kotlin-Abhängigkeiten auf gepatchte stabile Versionen.
+AGP 9.5.3 ist dabei die neueste stabile AGP-Version; ein separates Kotlin-Plugin wird nicht
+hinzugefügt. Die Constraints betreffen Build- und Lint-Classpaths, nicht den App-Runtime-Classpath. Nach jeder Änderung sind `buildEnvironment`,
+Unit-Tests, Debug-/Release-Builds und Lint zu wiederholen; vor einem Release zusätzlich der
+Reproducible Build.
+
+`.github/dependabot.yml` aktiviert wöchentliche Version-Updates für Gradle und GitHub Actions.
+Actions sind in den Workflows auf vollständige Commit-SHAs gepinnt; die Versions-Tags stehen als
+Kommentar daneben. `semver` ist in der Release-CI auf Version und Integritätswert festgelegt.
+
+`.github/workflows/codeql.yml` analysiert Actions ohne Build und Java/Kotlin mit
+`build-mode: manual` sowie `:app:assembleDebug`. Vor der Aktivierung dieses Advanced Workflows
+muss das GitHub-Default-Setup für CodeQL deaktiviert werden, damit keine doppelten Analysen
+entstehen.
+
 ## Build & Installation (lokal)
 
 ```powershell
@@ -76,7 +94,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
 aktiv. Ohne `keystore.properties` (z. B. auf F-Droid-Buildservern) wird unsigned gebaut.
-Neuester stabiler Release: **v2.0**; Vorab-Versionen als Pre-Releases (`v1.9-unstable.*`) —
+Neuester stabiler Release: **v2.0.1**; Vorab-Versionen als Pre-Releases (`vX.Y-unstable.N`) —
 Versionshistorie siehe [CHANGELOG.md](../CHANGELOG.md).
 
 ### Release-Schema (Tags auf `main`)
@@ -97,6 +115,9 @@ Ein Branch (`main`), **eine App**. Releases entstehen ausschließlich durch Tags
 - `release.yml` liest den Tag mit node-semver, setzt `versionCode = Anzahl v*-Tags + 1`
   und übergibt beides per `-PreleaseVersionName`/`-PreleaseVersionCode` an Gradle
   (CI bleibt authoritative; die Literale sind der Fallback für lokale Builds und F-Droid).
+- Vor dem Build prüft `release.yml`, dass der Tag-Commit ein Vorfahre von `origin/main` ist.
+  Der Job verwendet die Environment `release`; Required Reviewers können dort in GitHub eingerichtet
+  werden. Keystore und Properties werden mit `umask 077` sowie Modi `0700`/`0600` geschrieben.
 - `versionCode` ist automatisch monoton, weil ein Ruleset das Löschen/Umbenennen von `v*`-Tags sperrt.
 - Obtainium: stable-App auf „latest release"; für Vorab-Tests `vX.Y-unstable.N`-Tag pushen
   und die App in Obtainium auf „pre-release" stellen.
@@ -108,8 +129,10 @@ gepinnte Toolchain => bit-identischer App-Inhalt (verifiziert, siehe unten).
 
 **Was gepinnt ist (alles im Repo):**
 - Gradle 9.9.4 über `gradle/wrapper/gradle-wrapper.properties`
-- AGP 9.5.3 in `build.gradle.kts` (Kotlin-Version folgt daraus)
+- AGP 9.5.3 und gepatchte transitive Build-/Lint-Classpath-Versionen (inklusive Kotlin Gradle
+  Plugin 2.4.21) in `build.gradle.kts` und `app/build.gradle.kts`
 - Dependencies mit exakten Versionen in `app/build.gradle.kts`
+- GitHub Actions auf vollständigen Commit-SHAs; `semver` 7.8.6 mit festem Integritätswert
 - `compileSdk 37` + `compileSdkMinor 2`, `buildToolsVersion 37.0.0`
 - `.gitattributes` erzwingt LF-Zeilenenden auf allen OS (kein CRLF-Drift)
 - AGP pinnt ZIP-Zeitstempel (1981-01-01) und sortiert die Einträge
@@ -176,8 +199,8 @@ adb shell run-as dev.susertux.fernweh cat shared_prefs/reise_countdown.xml   # D
 
 ## Technik
 
-- **Stack**: Kotlin, Android Gradle Plugin 9.5.3 (Kotlin built-in, kein separates
-  Kotlin-Gradle-Plugin), Gradle Wrapper 9.9.4
+- **Stack**: Kotlin, Android Gradle Plugin 9.5.3 (Kotlin built-in, kein separates Plugin in
+  `plugins`), Gradle Wrapper 9.9.4; Kotlin Gradle Plugin 2.4.21 als Build-Classpath-Constraint
 - **SDK-Level**: `minSdk 26`, `targetSdk 37`, `compileSdk 37` mit `compileSdkMinor 2`
 - **applicationId / namespace**: `dev.susertux.fernweh` (applicationId umgestellt von
   `com.example.reisecountdown` in v1.5 — neue App-Identität; namespace/package seit Dez 2026
