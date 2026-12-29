@@ -32,7 +32,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # volle Historie + alle Tags fuer die versionCode-Ermittlung
+          fetch-depth: 0  # volle Historie + Tags fuer Secret-Scan und versionCode
+
+      - name: Secret-Scanner installieren
+        run: scripts/install_secret_scanners.sh
+
+      - name: Working Tree und History auf Secrets pruefen
+        run: scripts/scan_secrets.sh
 
       - uses: actions/setup-java@v4
         with:

@@ -44,6 +44,13 @@ eigenes F-Droid-Repo `https://fdroid.haustein.cc/repo` (Repo `susertux/fernweh-f
   `./gradlew :app:testDebugUnitTest` (WSL/Linux) — Countdown-Logik,
   TripStorage-JSON. Änderungen am Widget-Verhalten zusätzlich manuell auf einem
   **echten Gerät** per adb prüfen (siehe „Test am echten Gerät" unten).
+- **Secret-Scans vor jedem Push und Release:** `scripts/scan_secrets.sh` ausführen. Es prüft den
+  Working Tree (versionierte und nicht ignorierte neue Dateien) sowie die HEAD-History mit gitleaks
+  und Trufflehog. Ignorierte Signing-Dateien werden nicht in den Working-Tree-Snapshot kopiert.
+  Private Reports liegen unter `.git/secret-scan-reports/` (Verzeichnis `0700`, Dateien `0600`);
+  ausgegeben werden nur Exit-Codes und Trefferzahlen. CI installiert gepinnte Scanner über
+  `scripts/install_secret_scanners.sh` und prüft vor Build/Signing. `.gitleaks.toml` erweitert die
+  Standardregeln; ausgenommen ist nur der vollständige öffentliche APK-Zertifikats-Fingerprint.
 - **Release-Schema (vereinfacht, seit Dez 2026):** ein Branch `main`, Releases ausschließlich über Tags.
   - Tag `vX.Y` auf `main` pushen → CI baut signiertes Release (APK + AAB).
   - Tag `vX.Y-unstable.N` pushen → **Pre-Release** (`prerelease=true`; node-semver erkennt das Präfix).

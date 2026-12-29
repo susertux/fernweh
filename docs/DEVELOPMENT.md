@@ -22,6 +22,33 @@ getestet und werden selbst gepflegt. Details siehe Abschnitt
   (fdroidserver-Deklaration). Details siehe [AGENTS.md](../AGENTS.md) „Umgebungs-Check“
 - Gradle über den Wrapper (`gradlew.bat` / `gradlew`), keine lokale Gradle-Installation nötig
 
+## Secret-Scans vor jedem Push
+
+Unter WSL/Linux sind `gitleaks`, `trufflehog`, Python 3 und GNU `cp` erforderlich:
+
+```bash
+scripts/scan_secrets.sh
+```
+
+Das Skript prüft vier Bereiche: Working Tree und HEAD-History jeweils mit gitleaks und Trufflehog.
+Für den Working Tree werden versionierte sowie neue, nicht ignorierte Dateien in einen temporären
+Snapshot kopiert. `keystore.properties`, `keystore/`, `local.properties` und andere ignorierte
+Dateien werden dadurch nicht gescannt. Für die History wird ein temporäres Repository mit genau dem
+aktuellen HEAD erzeugt; andere Branches oder Tags werden nicht mitgescannt. Trufflehog läuft ohne
+Online-Verifikation und mit `--fail-on-scan-errors`.
+
+Reports liegen standardmäßig privat unter `.git/secret-scan-reports/` (Verzeichnis `0700`, Dateien
+`0600`). Ausgegeben werden nur Exit-Codes und Trefferzahlen, keine Fundwerte. Ein alternativer
+Report-Pfad kann als absoluter Pfad in `SCAN_REPORT_DIR` gesetzt werden.
+
+`.gitleaks.toml` erweitert die gitleaks-Standardregeln (`[extend] useDefault = true`). Die einzige
+Ausnahme ist der vollständige öffentliche SHA-256-Fingerprint des APK-Signierzertifikats; keine
+Dateien, Commits oder gesamten Regeln werden ausgenommen.
+
+CI und Release-Workflow installieren vor Build/Signing gitleaks **8.16.0** und Trufflehog
+**3.101.0** über `scripts/install_secret_scanners.sh`. Die Linux-x86_64-Archive sind versionsgepinnt
+und werden vor dem Entpacken gegen hinterlegte SHA-256-Hashes geprüft.
+
 ## Build & Installation (lokal)
 
 ```powershell

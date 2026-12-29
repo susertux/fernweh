@@ -1,0 +1,15 @@
+title = "Fernweh"
+
+[extend]
+useDefault = true
+
+# Oeffentlicher SHA-256 des APK-Signierzertifikats (siehe README), kein
+# privater Schluessel und kein Zugangstoken. Die Standardregeln bleiben aktiv.
+# Ausgenommen werden nur Findings, deren extrahiertes Secret diesen vollstaendigen
+# oeffentlichen Fingerprint enthaelt; keine Pfade oder Commits werden pauschal
+# ausgenommen.
+[allowlist]
+description = "Public APK signing certificate fingerprint"
+stopwords = [
+  '''221ccf45f1f12cce90167b6da759b8d43c31ee2e6ac6d710963d7242cce54e51''',
+]
