@@ -668,8 +668,8 @@
         <item>El Hierro</item>
         <item>El Salvador</item>
         <item>Elsass (Alsace)</item>
-        <item>England</item>
-        <item>England</item>
+        <item>England (gb-eng)</item>
+        <item>England (nf-england)</item>
         <item>Eritrea</item>
         <item>Ermland-Masuren (Warmińsko-Mazurskie)</item>
         <item>Estland</item>
@@ -709,8 +709,8 @@
         <item>Groningen</item>
         <item>Grönland</item>
         <item>Großpolen (Wielkopolskie)</item>
-        <item>Guadeloupe</item>
-        <item>Guadeloupe</item>
+        <item>Guadeloupe (gp)</item>
+        <item>Guadeloupe (nf-guadeloupe)</item>
         <item>Guam</item>
         <item>Guatemala</item>
         <item>Guernsey</item>
@@ -823,15 +823,15 @@
         <item>Manitoba</item>
         <item>Marokko</item>
         <item>Marshallinseln</item>
-        <item>Martinique</item>
-        <item>Martinique</item>
+        <item>Martinique (mq)</item>
+        <item>Martinique (nf-martinique)</item>
         <item>Maryland</item>
         <item>Masowien (Mazowieckie)</item>
         <item>Massachusetts</item>
         <item>Mauretanien</item>
         <item>Mauritius</item>
-        <item>Mayotte</item>
-        <item>Mayotte</item>
+        <item>Mayotte (yt)</item>
+        <item>Mayotte (nf-mayotte)</item>
         <item>Mecklenburg-Vorpommern</item>
         <item>Menorca</item>
         <item>Mexiko</item>
@@ -885,8 +885,8 @@
         <item>Nord-Pas-de-Calais</item>
         <item>Nordbrabant</item>
         <item>Nordholland (Noord-Holland)</item>
-        <item>Nordirland</item>
-        <item>Nordirland</item>
+        <item>Nordirland (gb-nir)</item>
+        <item>Nordirland (nf-nordirland)</item>
         <item>Nordkorea</item>
         <item>Nördliche Marianen</item>
         <item>Nordmazedonien</item>
@@ -942,8 +942,8 @@
         <item>Ruanda</item>
         <item>Rumänien</item>
         <item>Russland</item>
-        <item>Réunion</item>
-        <item>Réunion</item>
+        <item>Réunion (re)</item>
+        <item>Réunion (nf-reunion)</item>
         <item>Saarland</item>
         <item>Saba</item>
         <item>Sachsen</item>
@@ -962,8 +962,8 @@
         <item>Schaffhausen</item>
         <item>Schlesien (Śląskie)</item>
         <item>Schleswig-Holstein</item>
-        <item>Schottland</item>
-        <item>Schottland</item>
+        <item>Schottland (gb-sct)</item>
+        <item>Schottland (nf-schottland)</item>
         <item>Schweden</item>
         <item>Schweiz</item>
         <item>Schwyz</item>
@@ -985,8 +985,8 @@
         <item>Spitzbergen und Jan Mayen</item>
         <item>Sri Lanka</item>
         <item>St. Barthélemy</item>
-        <item>St. Helena</item>
-        <item>St. Helena</item>
+        <item>St. Helena (sh)</item>
+        <item>St. Helena (sh-hl)</item>
         <item>St. Kitts und Nevis</item>
         <item>St. Lucia</item>
         <item>St. Martin</item>
@@ -1062,8 +1062,8 @@
         <item>Virginia</item>
         <item>Vorarlberg</item>
         <item>Vorarlberg (Dienstflagge)</item>
-        <item>Wales</item>
-        <item>Wales</item>
+        <item>Wales (gb-wls)</item>
+        <item>Wales (nf-wales)</item>
         <item>Wallis und Futuna</item>
         <item>Wallonisch-Brabant</item>
         <item>Washington</item>

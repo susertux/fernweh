@@ -10,9 +10,9 @@ import android.content.Intent
 import android.os.Build
 
 /**
- * Aktualisiert das Widget alle 30 Sekunden über einen kettengesetzten Alarm
- * (minuten-genaue Anzeige, daher reicht das). Nach einem Neustart wird
- * die Kette über BOOT_COMPLETED neu gestartet.
+ * Aktualisiert Countdown- und Listen-Widgets alle 30 Sekunden über einen
+ * kettengesetzten Alarm. Die Kette läuft nur, solange mindestens ein Widget
+ * einer der beiden Arten existiert.
  */
 object WidgetScheduler {
     private const val INTERVAL_MILLIS = 30_000L
@@ -20,17 +20,39 @@ object WidgetScheduler {
 
     fun updateWidgetsAndSchedule(context: Context) {
         val appContext = context.applicationContext
-        val ids = AppWidgetManager.getInstance(appContext)
-            .getAppWidgetIds(ComponentName(appContext, CountdownWidgetProvider::class.java))
-        CountdownWidgetProvider.updateWidgets(appContext, ids)
-        // Alarm-Kette nur laufen lassen, wenn auch wirklich ein Widget existiert.
-        if (ids.isNotEmpty()) {
-            scheduleNext(appContext)
-        }
+        val manager = AppWidgetManager.getInstance(appContext)
+        val countdownIds = manager.getAppWidgetIds(
+            ComponentName(appContext, CountdownWidgetProvider::class.java)
+        )
+        val listIds = manager.getAppWidgetIds(
+            ComponentName(appContext, TripListWidgetProvider::class.java)
+        )
+        CountdownWidgetProvider.updateWidgets(appContext, countdownIds)
+        TripListWidgetProvider.updateAll(appContext, listIds)
+        scheduleNext(appContext)
     }
+
+    fun hasWidgets(context: Context): Boolean {
+        val appContext = context.applicationContext
+        val manager = AppWidgetManager.getInstance(appContext)
+        val countdownIds = manager.getAppWidgetIds(
+            ComponentName(appContext, CountdownWidgetProvider::class.java)
+        )
+        val listIds = manager.getAppWidgetIds(
+            ComponentName(appContext, TripListWidgetProvider::class.java)
+        )
+        return hasWidgets(countdownIds, listIds)
+    }
+
+    internal fun hasWidgets(countdownIds: IntArray, listIds: IntArray): Boolean =
+        countdownIds.isNotEmpty() || listIds.isNotEmpty()
 
     fun scheduleNext(context: Context) {
         val appContext = context.applicationContext
+        if (!hasWidgets(appContext)) {
+            cancel(appContext)
+            return
+        }
         val alarmManager = appContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pendingIntent = tickPendingIntent(appContext, PendingIntent.FLAG_UPDATE_CURRENT) ?: return
         val triggerAt = System.currentTimeMillis() + INTERVAL_MILLIS

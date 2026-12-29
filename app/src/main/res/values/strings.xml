@@ -24,6 +24,7 @@
     <string name="image_saving">Bild wird gespeichert…</string>
     <string name="image_saved">Hintergrundbild gespeichert</string>
     <string name="image_error">Bild konnte nicht geladen werden: %1$s</string>
+    <string name="image_move_failed">Bilddatei konnte nicht verschoben werden</string>
     <string name="error_no_datetime">Bitte zuerst ein Abflugdatum wählen</string>
     <string name="error_no_form">Bitte zuerst „+ Neue Reise“ öffnen oder eine Reise antippen</string>
     <string name="saved">Gespeichert – Widget aktualisiert</string>
@@ -63,9 +64,14 @@
     <string name="export_failed">Export fehlgeschlagen: %1$s</string>
     <string name="import_error">Import fehlgeschlagen: %1$s</string>
     <string name="import_ok">%1$d Reisen importiert</string>
+    <string name="import_running">Import wird gelesen…</string>
+    <string name="import_too_large">Die Datei ist größer als %1$d Bytes.</string>
+    <string name="import_confirm_title">Import bestätigen</string>
+    <string name="import_confirm_message">%1$d Reisen importieren? Die vorhandenen %2$d Reisen werden ersetzt. Bilder werden nicht mit importiert.</string>
+    <string name="import_confirm_replace">Ersetzen</string>
     <string name="trip_deleted_undo">Reise gelöscht — Rückgängig</string>
     <string name="notif_snooze">+1 Tag</string>
-    <string name="notif_text_countdown">%1$s — Abflug %2$s · noch %3$s</string>
+    <string name="notif_text_countdown">%1$s — Abflug %2$s · %3$s</string>
     <string name="widget_bg_desc">Hintergrundbild des Reiseziels</string>
 
     <string name="notif_channel_name">Reise-Erinnerungen</string>
@@ -77,7 +83,7 @@
         <item quantity="other">%d Tage</item>
     </plurals>
     <plurals name="days_since">
-        <item quantity="one">seit %d Tag</item>
-        <item quantity="other">seit %d Tagen</item>
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tagen</item>
     </plurals>
 </resources>

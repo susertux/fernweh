@@ -28,7 +28,17 @@ class WidgetConfigActivity : ComponentActivity() {
             AppWidgetManager.EXTRA_APPWIDGET_ID,
             AppWidgetManager.INVALID_APPWIDGET_ID
         ) ?: AppWidgetManager.INVALID_APPWIDGET_ID
-        if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
+        val widgetInfo = if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+            AppWidgetManager.getInstance(this).getAppWidgetInfo(appWidgetId)
+        } else {
+            null
+        }
+        val ownProvider = widgetInfo?.provider?.let { provider ->
+            provider.packageName == packageName &&
+                (provider.className == CountdownWidgetProvider::class.java.name ||
+                    provider.className == TripListWidgetProvider::class.java.name)
+        } == true
+        if (!isValidRequest(intent, callingPackage, appWidgetId, ownProvider)) {
             setResult(Activity.RESULT_CANCELED)
             finish()
             return
@@ -71,5 +81,18 @@ class WidgetConfigActivity : ComponentActivity() {
             setResult(Activity.RESULT_CANCELED)
             finish()
         }
+    }
+
+    companion object {
+        internal fun isValidRequest(
+            intent: Intent?,
+            callingPackage: String?,
+            appWidgetId: Int,
+            ownProvider: Boolean
+        ): Boolean =
+            intent?.action == AppWidgetManager.ACTION_APPWIDGET_CONFIGURE &&
+                !callingPackage.isNullOrBlank() &&
+                appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID &&
+                ownProvider
     }
 }
