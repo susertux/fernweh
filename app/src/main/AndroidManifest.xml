@@ -21,6 +21,13 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
+            android:name=".TripOpenActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop">
@@ -34,7 +41,8 @@
              exported=true nötig: Der AppWidgetHost des Launchers (Systemprozess)
              startet die Activity mit APPWIDGET_CONFIGURE — bei exported=false
              schlägt der Start mit ActivityNotFoundException fehl und das Widget
-             wird verworfen. Die Action ist auf das System beschränkt. -->
+             wird verworfen. Action, Aufrufer und Widget-ID werden in der
+             Activity validiert. -->
         <activity
             android:name=".WidgetConfigActivity"
             android:exported="true"

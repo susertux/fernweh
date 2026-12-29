@@ -54,7 +54,10 @@ class WidgetListService : RemoteViewsService() {
                 R.id.widget_item_status,
                 WidgetStatus.line(context, trip, System.currentTimeMillis())
             )
-            val fillIn = Intent().putExtra(MainActivity.EXTRA_TRIP_ID, trip.id)
+            val fillIn = Intent()
+                .setAction(Intent.ACTION_VIEW)
+                .setData(android.net.Uri.parse("fernweh://widget/trip/${trip.id}"))
+                .putExtra(MainActivity.EXTRA_TRIP_ID, trip.id)
             views.setOnClickFillInIntent(R.id.widget_list_item_root, fillIn)
             return views
         }

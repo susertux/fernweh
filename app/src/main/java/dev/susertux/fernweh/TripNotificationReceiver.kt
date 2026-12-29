@@ -10,34 +10,32 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 
-/**
- * Postet die Abflug-Erinnerung für die im Intent genannte Reise und setzt
- * danach den nächsten Alarm ([TripNotifications.reschedule]).
- */
+/** Postet fällige Abflug-Erinnerungen und setzt danach die übrigen Alarme neu. */
 class TripNotificationReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val appContext = context.applicationContext
         val tripId = intent.getLongExtra(TripNotifications.EXTRA_TRIP_ID, 0L)
+        val now = System.currentTimeMillis()
         when (intent.action) {
-            TripNotifications.ACTION_FIRE -> {
-                val trip = TripStorage.getTrips(appContext).find { it.id == tripId }
-                // Reise existiert noch und Abflug steht noch aus -> posten.
-                if (trip != null && trip.departureMillis > System.currentTimeMillis()) {
-                    postNotification(appContext, trip)
-                }
-                TripNotifications.reschedule(appContext)
-            }
+            TripNotifications.ACTION_FIRE, TripNotifications.ACTION_SNOOZE_FIRE ->
+                fireAndReschedule(appContext, tripId, now)
             TripNotifications.ACTION_SNOOZE -> {
-                // „+1 Tag“: Notification weg, Alarm auf morgen gleiche Zeit.
-                val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                manager.cancel(tripId.toInt())
+                TripNotifications.cancelNotification(appContext, tripId)
                 TripNotifications.snooze(
                     appContext, tripId,
-                    System.currentTimeMillis() + TripNotifications.DAY_MILLIS
+                    now + TripNotifications.DAY_MILLIS
                 )
             }
         }
+    }
+
+    private fun fireAndReschedule(context: Context, tripId: Long, now: Long) {
+        val trip = TripStorage.getTrips(context).find { it.id == tripId }
+        if (trip != null && TripNotifications.shouldNotify(trip, now)) {
+            postNotification(context, trip)
+        }
+        TripNotifications.reschedule(context)
     }
 
     private fun postNotification(context: Context, trip: Trip) {
@@ -51,22 +49,9 @@ class TripNotificationReceiver : BroadcastReceiver() {
 
         val now = System.currentTimeMillis()
         val r = Countdown.remaining(trip.departureMillis, now)
-        val daysText = context.resources.getQuantityString(R.plurals.days, r.days.toInt(), r.days)
-        val countdown = if (r.days >= 1L) {
-            context.getString(R.string.widget_countdown_format, daysText, r.hours, r.minutes)
-        } else {
-            context.getString(R.string.widget_countdown_hm_format, r.hours, r.minutes)
-        }
+        val countdown = CountdownFormatter.countdown(context, r)
         val departure = SimpleDateFormatHolder.format(trip.departureMillis)
-        val snoozeIntent = Intent(context, TripNotificationReceiver::class.java)
-            .setAction(TripNotifications.ACTION_SNOOZE)
-            .putExtra(TripNotifications.EXTRA_TRIP_ID, trip.id)
-        val snoozePending = PendingIntent.getBroadcast(
-            context,
-            1,
-            snoozeIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val snoozePending = TripNotifications.snoozeButtonPendingIntent(context, trip.id)
         val notification = NotificationCompat.Builder(context, TripNotifications.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notif_title))
@@ -80,7 +65,7 @@ class TripNotificationReceiver : BroadcastReceiver() {
             .setAutoCancel(true)
             .build()
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.notify(trip.id.toInt(), notification)
+        manager.notify(TripNotifications.notificationTag(trip.id), TripNotifications.NOTIFICATION_ID, notification)
     }
 
     private fun displayName(context: Context, trip: Trip): String =

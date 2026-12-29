@@ -1,13 +1,18 @@
 # Datenschutzerklärung — Fernweh
 
-**Stand: 2026-12-10**
+**Stand: 2026-12-29**
 
-Fernweh erhebt, übermittelt und speichert **keine personenbezogenen Daten**.
+Fernweh arbeitet ohne eigene Server und überträgt **keine personenbezogenen Daten im Hintergrund**.
 
 - Die App besitzt **kein INTERNET-Permission** und führt keine Netzwerkzugriffe aus
   (zusätzlich `network_security_config.xml` mit `cleartextTrafficPermitted="false"`).
-- Reiseliste (Name, Abflugzeitpunkt, Erinnerung) und Hintergrundbilder bleiben
-  **lokal auf dem Gerät** (SharedPreferences bzw. interne Dateien).
+- Reiseliste (Name, Abflugzeitpunkt, Erinnerung) und Hintergrundbilder werden standardmäßig
+  **lokal auf dem Gerät** gespeichert (SharedPreferences bzw. interne Dateien).
+- Nur wenn du ausdrücklich **„Liste exportieren“** aufrufst, wird die JSON-Liste in den
+  Download-Ordner geschrieben oder über den Teilen-Dialog an eine von dir gewählte App
+  übergeben. Dabei verlässt sie den privaten App-Speicher. Hintergrundbilder werden nicht
+  exportiert. Beim Import liest die App eine von dir ausgewählte JSON-Datei und fragt vor
+  dem Ersetzen der vorhandenen Liste nach einer Bestätigung.
 - `android:allowBackup="false"`: keine Cloud-Sicherung der App-Daten.
 - Benachrichtigungen (Abflug-Erinnerung) werden **lokal** über `AlarmManager`
   erzeugt — kein Push-Dienst, keine Server.

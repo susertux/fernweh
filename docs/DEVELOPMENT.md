@@ -214,18 +214,25 @@ adb shell run-as dev.susertux.fernweh cat shared_prefs/reise_countdown.xml   # D
   Neustart der Kette über `BOOT_COMPLETED`
 - **Daten**: Reiseliste als JSON in SharedPreferences (`trips_json` in
   `reise_countdown.xml`, Modell: `Trip(id, name, departureMillis, hasImage,
-  returnMillis, notifyDaysBefore)`); Migration des alten Einzel-Reise-Formats automatisch;
-  Bild je Reise als JPEG (max. 1280 px) im internen Speicher (`files/trip_bg_<id>.jpg`);
-  Widget-Bitmap wird auf max. 480 px skaliert (Binder-Transaktionslimit)
+  returnMillis, notifyDaysBefore, countryCode)`); Migration des alten Einzel-Reise-Formats
+  automatisch; Bild je Reise als JPEG (max. 1280 px) im internen Speicher
+  (`files/trip_bg_<id>.jpg`). Neue Bilder werden zunächst als Pending-Datei staged und erst
+  beim Speichern committed; beim Löschen liegt ein Undo-Backup vor. Widget-, Preview- und
+  Thumbnail-Bitmaps werden boundsbasiert auf 480/1024/96 px skaliert.
 - **Erinnerung**: `TripNotifications` + `TripNotificationReceiver` — je Reise
   konfigurierbar (aus / am Abflugtag / 1–3 Tage / 1 Woche vorher, Spinner im
-  Formular); exakter Alarm beim frühesten fälligen Trigger, neu aufgesetzt nach
-  Änderungen, Neustart (`BOOT_COMPLETED`) und beim Posten; `POST_NOTIFICATIONS`
-  wird ab Android 13 zur Laufzeit erfragt
+  Formular); alle zukünftigen Trigger pro Reise werden als Alarme geplant (exakt, soweit
+  die Berechtigung vorliegt) und alte Fire-/Snooze-Alarme vor dem Neuplanen entfernt.
+  Snooze-Button und Snooze-Alarm verwenden
+  getrennte Actions, PendingIntents eindeutige Data-URIs und Notifications eindeutige Tags.
+  Neu aufgesetzt nach Änderungen, Neustart (`BOOT_COMPLETED`) und beim Posten;
+  `POST_NOTIFICATIONS` wird ab Android 13 zur Laufzeit erfragt
 - **Widget-Varianten**: `onAppWidgetOptionsChanged` — minWidth < 200 dp zeigt nur
-  den Tages-Countdown (ohne Name/Datum/Bild), größere Widgets das volle Layout
-- **Tests**: JUnit (`:app:testDebugUnitTest`) für Countdown-Zerlegung
-  (`Countdown`), Reiseliste-Auswahl und JSON-(De)Serialisierung (`TripStorage`)
+  den Countdown (unter 24 h als HH:MM, sonst nur Tage; ohne Name/Datum/Bild), größere
+  Widgets das volle Layout
+- **Tests**: JUnit/Robolectric (`:app:testDebugUnitTest`) für Countdown-/Textformate,
+  Reiseliste/JSON und Demo-Migration, Alarme/Widgets, Activity-/Import-Sicherheit,
+  Bildskalierung/-transaktionen sowie Formular-Recreation und Länderressourcen
 - **Netzwerk**: kein INTERNET-Permission, keine HTTP-Calls; zusätzlich
   `network_security_config.xml` mit `cleartextTrafficPermitted="false"` (Defense-in-Depth)
 - **UI-Sprache**: Deutsch (`res/values/strings.xml`)

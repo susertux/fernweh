@@ -2,10 +2,16 @@
 package dev.susertux.fernweh
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import androidx.core.content.edit
+import androidx.core.graphics.scale
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.Calendar
 
 /** Eine Reise: ID, Name, Abflugzeitpunkt (Millisekunden), ob ein eigenes Bild gesetzt ist. */
@@ -51,11 +57,14 @@ object TripStorage {
      */
     const val DEMO_TRIP_ID = 1L
 
-    /** Legt die Demo-Reise einmalig an (Flag zuerst gesetzt — getTrips() ruft diese Funktion auf). */
+    /** Legt die Demo-Reise einmalig beim Erststart ohne Bestands- oder Legacy-Daten an. */
     fun ensureDemoTrip(context: Context) {
         val p = prefs(context)
         if (p.getBoolean(KEY_DEMO_SEEDED, false)) return
         p.edit { putBoolean(KEY_DEMO_SEEDED, true) }
+        if (p.getString(KEY_TRIPS, null) != null || p.getLong(KEY_DEPARTURE, 0L) > 0L) {
+            return
+        }
         val departure = Calendar.getInstance().apply {
             set(2099, Calendar.MAY, 1, 7, 0, 0)
             set(Calendar.MILLISECOND, 0)
@@ -77,8 +86,7 @@ object TripStorage {
                 target.outputStream().use { input.copyTo(it) }
             }
         }
-        val existing = p.getString(KEY_TRIPS, null)?.let { fromJson(it) } ?: emptyList()
-        saveTrips(context, listOf(demo) + existing.filterNot { it.id == DEMO_TRIP_ID })
+        saveTrips(context, listOf(demo))
     }
 
     private fun prefs(context: Context) =
@@ -88,15 +96,81 @@ object TripStorage {
     fun backgroundFile(context: Context, tripId: Long): File =
         File(context.filesDir, "trip_bg_$tripId.jpg")
 
+    internal fun pendingBackgroundFile(context: Context, tripId: Long): File =
+        File(context.filesDir, "trip_bg_$tripId.pending.jpg")
+
+    internal fun pendingBackgroundTempFile(context: Context, tripId: Long): File =
+        File(context.filesDir, "trip_bg_$tripId.pending.tmp")
+
+    internal fun deletedBackgroundFile(context: Context, tripId: Long): File =
+        File(context.filesDir, "trip_bg_$tripId.deleted.jpg")
+
+    /** Verschiebt eine Datei nach Möglichkeit atomar und ersetzt das Ziel. */
+    internal fun moveReplacing(source: File, target: File): Boolean {
+        if (!source.exists()) return false
+        return try {
+            Files.move(
+                source.toPath(),
+                target.toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+                StandardCopyOption.ATOMIC_MOVE
+            )
+            true
+        } catch (_: AtomicMoveNotSupportedException) {
+            try {
+                Files.move(source.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                true
+            } catch (_: Exception) {
+                false
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /** Übernimmt ein staged Bild erst beim Speichern der Reise. */
+    internal fun commitPendingBackground(context: Context, tripId: Long): Boolean {
+        val pending = pendingBackgroundFile(context, tripId)
+        if (!pending.exists()) return true
+        return moveReplacing(pending, backgroundFile(context, tripId))
+    }
+
+    /** Verschiebt das Bild einer gelöschten Reise in ein Backup für Undo. */
+    internal fun backupBackground(context: Context, tripId: Long): File? {
+        val target = backgroundFile(context, tripId)
+        val backup = deletedBackgroundFile(context, tripId)
+        if (!target.exists()) {
+            backup.delete()
+            return null
+        }
+        return if (moveReplacing(target, backup)) backup else null
+    }
+
+    /** Stellt ein Delete-Backup wieder her; ohne Backup gibt es nichts zu tun. */
+    internal fun restoreBackground(context: Context, tripId: Long, backup: File?): Boolean {
+        if (backup == null || !backup.exists()) return true
+        return moveReplacing(backup, backgroundFile(context, tripId))
+    }
+
+    /** Räumt nach einem Prozessneustart nur Temp- und verwaiste Delete-Dateien auf. */
+    internal fun cleanupTemporaryBackgrounds(context: Context) {
+        context.filesDir.listFiles()?.forEach { file ->
+            if (file.name.endsWith(".pending.tmp") || file.name.endsWith(".deleted.jpg")) {
+                file.delete()
+            }
+        }
+    }
+
     /**
-     * Hintergrund-Bitmap einer Reise: eigenes Foto (Datei) hat Vorrang, sonst
-     * die Länderflagge aus `assets/flags/<code>.png`, sonst null (Default im Layout).
+     * Hintergrund-Bitmap einer Reise auf höchstens [maxSize] Pixel pro Kante.
+     * Eigenes Foto hat Vorrang, sonst die Länderflagge, sonst null.
      */
-    fun loadBackground(context: Context, trip: Trip): android.graphics.Bitmap? {
+    fun loadBackground(context: Context, trip: Trip, maxSize: Int): Bitmap? {
+        if (maxSize <= 0) return null
         if (trip.hasImage) {
-            val f = backgroundFile(context, trip.id)
-            if (f.exists()) {
-                android.graphics.BitmapFactory.decodeFile(f.absolutePath)?.let { return it }
+            val file = backgroundFile(context, trip.id)
+            if (file.exists()) {
+                decodeScaledFile(file, maxSize)?.let { return it }
             }
         }
         if (trip.countryCode.isNotBlank()) {
@@ -106,14 +180,49 @@ object TripStorage {
                 for (ext in listOf("png", "jpg", "gif")) {
                     runCatching {
                         context.assets.open("flags/$code.$ext").use { input ->
-                            android.graphics.BitmapFactory.decodeStream(input)
+                            BitmapFactory.decodeStream(input)
                         }
-                    }.getOrNull()?.let { return it }
+                    }.getOrNull()?.let { scaleBitmap(it, maxSize) }?.let { return it }
                 }
                 null
             }.getOrNull()
         }
         return null
+    }
+
+    /** Dekodiert eine Datei erst mit Bounds/SampleSize und skaliert sie anschließend. */
+    internal fun decodeScaledFile(file: File, maxSize: Int): Bitmap? {
+        if (maxSize <= 0) return null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        val options = BitmapFactory.Options().apply {
+            inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, maxSize)
+        }
+        val bitmap = BitmapFactory.decodeFile(file.absolutePath, options) ?: return null
+        return scaleBitmap(bitmap, maxSize)
+    }
+
+    /** Zweierpotenz-SampleSize, damit bereits die Dekodierung klein bleibt. */
+    internal fun sampleSize(width: Int, height: Int, maxSize: Int): Int {
+        if (width <= 0 || height <= 0 || maxSize <= 0) return 1
+        var sample = 1
+        while (width / sample > maxSize || height / sample > maxSize) {
+            sample *= 2
+        }
+        return sample
+    }
+
+    private fun scaleBitmap(bitmap: Bitmap, maxSize: Int): Bitmap {
+        val largest = maxOf(bitmap.width, bitmap.height)
+        if (largest <= maxSize) return bitmap
+        val scale = largest.toFloat() / maxSize
+        val scaled = bitmap.scale(
+            (bitmap.width / scale).toInt().coerceAtLeast(1),
+            (bitmap.height / scale).toInt().coerceAtLeast(1)
+        )
+        if (scaled !== bitmap) bitmap.recycle()
+        return scaled
     }
 
     fun getTrips(context: Context): List<Trip> {

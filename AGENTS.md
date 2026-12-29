@@ -70,7 +70,7 @@ eigenes F-Droid-Repo `https://fdroid.haustein.cc/repo` (Repo `susertux/fernweh-f
   - `release.yml` prüft vor dem Build, dass der Tag-Commit ein Vorfahre von `origin/main` ist,
     und verwendet die Environment `release`. Required Reviewers können in dieser GitHub-Environment
     eingerichtet werden; externe Schutzänderungen benötigen eine ausdrückliche Freigabe.
-  - GitHub-seitig: `main` geschützt (PR + Status-Check `CI / build` aus `.github/workflows/ci.yml`,
+  - GitHub-seitig: `main` geschützt (PR + Status-Check `build` aus `.github/workflows/ci.yml`,
     kein Force-Push); Ruleset schützt `v*`-Tags vor Löschen/Umbenennen. Der ehemalige
     `unstable`-Branch wurde auf GitHub gelöscht — Releases laufen nur noch über Tags auf `main`.
 - **Release-Routine bei jedem Tag `v*`:** vor dem Tag zuerst `scripts/set_release_version.sh vX.Y[-unstable.N]`

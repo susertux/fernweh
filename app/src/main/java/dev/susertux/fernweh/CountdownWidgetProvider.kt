@@ -7,8 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.TypedValue
@@ -48,7 +47,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
-        WidgetScheduler.cancel(context)
+        WidgetScheduler.scheduleNext(context)
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
@@ -66,9 +65,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
                 )
                 updateWidgets(context, ids)
                 TripListWidgetProvider.updateAll(context)
-                if (ids.isNotEmpty()) {
-                    WidgetScheduler.scheduleNext(context)
-                }
+                WidgetScheduler.scheduleNext(context)
             }
             Intent.ACTION_BOOT_COMPLETED -> {
                 WidgetScheduler.scheduleNext(context)
@@ -87,7 +84,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
         // Dekodieren/Rendern nicht auf dem Main-Thread (Receiver läuft dort).
         private val ioExecutor = Executors.newSingleThreadExecutor()
 
-        // Kleine Widgets (minWidth unterhalb dieser dp) zeigen nur den Tages-Countdown.
+        // Kleine Widgets zeigen nur den Countdown, ohne Name/Datum/Bild.
         private const val COMPACT_MAX_WIDTH_DP = 200
 
         private fun isCompact(options: Bundle?): Boolean {
@@ -210,8 +207,7 @@ class CountdownWidgetProvider : AppWidgetProvider() {
             }
 
             // Eigenes Foto hat Vorrang, sonst Länderflagge (assets/flags), sonst Default.
-            val bitmap = trip?.let { TripStorage.loadBackground(context, it) }
-                ?.let { decodeScaled(it, MAX_WIDGET_IMAGE) }
+            val bitmap = trip?.let { TripStorage.loadBackground(context, it, MAX_WIDGET_IMAGE) }
             if (bitmap != null) {
                 views.setImageViewBitmap(R.id.widget_bg, bitmap)
             } else {
@@ -230,7 +226,8 @@ class CountdownWidgetProvider : AppWidgetProvider() {
             val editTrip = PendingIntent.getActivity(
                 context,
                 1,
-                Intent(context, MainActivity::class.java)
+                Intent(context, TripOpenActivity::class.java)
+                    .setData(Uri.parse("fernweh://widget/edit/${trip?.id ?: 0L}"))
                     .putExtra(MainActivity.EXTRA_TRIP_ID, trip?.id ?: 0L),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -243,33 +240,10 @@ class CountdownWidgetProvider : AppWidgetProvider() {
             context: Context,
             remaining: Countdown.Remaining,
             compact: Boolean
-        ): String {
-            val daysText = context.resources.getQuantityString(
-                R.plurals.days, remaining.days.toInt(), remaining.days
-            )
-            return if (compact) {
-                context.getString(R.string.widget_countdown_days_format, daysText)
-            } else {
-                context.getString(
-                    R.string.widget_countdown_format,
-                    daysText, remaining.hours, remaining.minutes
-                )
-            }
-        }
+        ): String = CountdownFormatter.countdown(context, remaining, compact)
 
         private fun formatDateTime(millis: Long): String =
             SimpleDateFormat("dd.MM.yyyy, HH:mm", Locale.GERMANY).format(millis)
 
-        private fun decodeScaled(src: Bitmap, maxSize: Int): Bitmap {
-            val largest = maxOf(src.width, src.height)
-            if (largest <= maxSize) return src
-            val scale = largest.toFloat() / maxSize
-            return Bitmap.createScaledBitmap(
-                src,
-                (src.width / scale).toInt().coerceAtLeast(1),
-                (src.height / scale).toInt().coerceAtLeast(1),
-                true
-            )
-        }
     }
 }

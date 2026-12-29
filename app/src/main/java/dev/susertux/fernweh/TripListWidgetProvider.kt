@@ -31,11 +31,7 @@ class TripListWidgetProvider : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
-        val manager = AppWidgetManager.getInstance(context.applicationContext)
-        val otherIds = manager.getAppWidgetIds(
-            ComponentName(context.applicationContext, CountdownWidgetProvider::class.java)
-        )
-        if (otherIds.isEmpty()) WidgetScheduler.cancel(context)
+        WidgetScheduler.scheduleNext(context)
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -64,11 +60,14 @@ class TripListWidgetProvider : AppWidgetProvider() {
                     setLegacyAdapter(views, appContext, id)
                 }
                 views.setEmptyView(R.id.widget_list, R.id.widget_list_empty)
+                // Fill-in-Intents der Listen-Zeilen benötigen ein mutables Template.
+                val templateFlags = PendingIntent.FLAG_UPDATE_CURRENT or
+                    (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
                 val openApp = PendingIntent.getActivity(
                     appContext,
                     0,
-                    Intent(appContext, MainActivity::class.java),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                    Intent(appContext, TripOpenActivity::class.java),
+                    templateFlags
                 )
                 views.setPendingIntentTemplate(R.id.widget_list, openApp)
                 manager.updateAppWidget(id, views)

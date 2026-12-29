@@ -10,22 +10,17 @@ import android.content.Context
 object WidgetStatus {
 
     fun line(context: Context, trip: Trip, now: Long): String {
-        val days = { millis: Long ->
-            val r = Countdown.remaining(millis, now)
-            context.resources.getQuantityString(R.plurals.days, r.days.toInt(), r.days)
-        }
         return when (Countdown.phase(trip.departureMillis, trip.returnMillis, now)) {
-            Countdown.Phase.UPCOMING -> {
-                val r = Countdown.remaining(trip.departureMillis, now)
-                val daysText = days(trip.departureMillis)
-                if (r.days >= 1L) {
-                    context.getString(R.string.widget_countdown_format, daysText, r.hours, r.minutes)
-                } else {
-                    context.getString(R.string.widget_countdown_hm_format, r.hours, r.minutes)
-                }
-            }
+            Countdown.Phase.UPCOMING ->
+                CountdownFormatter.countdown(
+                    context,
+                    Countdown.remaining(trip.departureMillis, now)
+                )
             Countdown.Phase.ON_SITE ->
-                context.getString(R.string.widget_on_site_format, days(trip.returnMillis))
+                CountdownFormatter.onSite(
+                    context,
+                    Countdown.remaining(trip.returnMillis, now)
+                )
             Countdown.Phase.DEPARTED -> {
                 val start = trip.returnMillis.takeIf { it > trip.departureMillis } ?: trip.departureMillis
                 val since = Countdown.remaining(now, start)

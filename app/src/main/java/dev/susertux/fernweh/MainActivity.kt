@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.susertux.fernweh
 
+import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
@@ -24,6 +25,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import java.io.ByteArrayOutputStream
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -81,20 +85,11 @@ class MainActivity : ComponentActivity() {
 
     private val pickImport =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-            if (uri == null) return@registerForActivityResult
-            try {
-                val json = contentResolver.openInputStream(uri)?.use {
-                    it.readBytes().toString(Charsets.UTF_8)
-                } ?: return@registerForActivityResult
-                val trips = TripStorage.fromJson(json)
-                TripStorage.saveTrips(this, trips)
-                afterChange(getString(R.string.import_ok, trips.size))
-            } catch (e: Exception) {
-                textStatus.text = getString(R.string.import_error, e.message ?: "")
-            }
+            if (uri != null) importTrips(uri)
         }
 
     private var lastDeletedTrip: Trip? = null
+    private var lastDeletedImageBackup: File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -102,6 +97,7 @@ class MainActivity : ComponentActivity() {
         // aber per Insets wieder einrücken.
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        TripStorage.cleanupTemporaryBackgrounds(this)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
@@ -144,6 +140,7 @@ class MainActivity : ComponentActivity() {
         val btnPickImage: Button = findViewById(R.id.btn_pick_image)
         val btnCancel: Button = findViewById(R.id.btn_cancel)
 
+        restoreFormState(savedInstanceState)
         updateDateTimeText()
         updateReturnText()
         renderTripList()
@@ -163,29 +160,124 @@ class MainActivity : ComponentActivity() {
         textStatus.setOnClickListener {
             val trip = lastDeletedTrip
             if (trip != null) {
+                val backup = lastDeletedImageBackup
                 lastDeletedTrip = null
-                TripStorage.addOrUpdateTrip(this, trip)
-                afterChange(getString(R.string.saved))
+                lastDeletedImageBackup = null
+                val restored = TripStorage.restoreBackground(this, trip.id, backup)
+                TripStorage.addOrUpdateTrip(this, if (restored) trip else trip.copy(hasImage = false))
+                afterChange(
+                    if (restored) getString(R.string.saved)
+                    else getString(R.string.image_error, getString(R.string.image_move_failed))
+                )
             }
         }
 
         requestNotificationPermissionIfNeeded()
-        handleTripExtra(intent)
+        handlePendingTrip()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        handleTripExtra(intent)
+        handlePendingTrip()
     }
 
-    /** EXTRA_TRIP_ID (z. B. aus dem Listen-Widget) öffnet direkt die Bearbeitung. */
-    private fun handleTripExtra(intent: Intent) {
-        val id = intent.getLongExtra(EXTRA_TRIP_ID, 0L)
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putLong(STATE_DEPARTURE, departureMillis)
+        outState.putLong(STATE_RETURN, returnMillis)
+        outState.putLong(STATE_EDITING_ID, editingTripId ?: 0L)
+        outState.putLong(STATE_PENDING_IMAGE_ID, pendingImageTripId ?: 0L)
+        outState.putString(STATE_COUNTRY_CODE, selectedCountryCode)
+        outState.putString(STATE_COUNTRY_TEXT, spinnerCountry.text.toString())
+        outState.putString(STATE_NAME, inputName.text.toString())
+        outState.putString(STATE_SAVE_TEXT, btnSave.text.toString())
+        outState.putInt(STATE_NOTIFY_DAYS, selectedNotifyDays())
+        outState.putBoolean(STATE_FORM_VISIBLE, formContainer.isVisible)
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun restoreFormState(state: Bundle?) {
+        if (state == null) return
+        departureMillis = state.getLong(STATE_DEPARTURE)
+        returnMillis = state.getLong(STATE_RETURN)
+        editingTripId = state.getLong(STATE_EDITING_ID).takeIf { it != 0L }
+        pendingImageTripId = state.getLong(STATE_PENDING_IMAGE_ID).takeIf { it != 0L }
+        selectedCountryCode = state.getString(STATE_COUNTRY_CODE).orEmpty()
+        inputName.setText(state.getString(STATE_NAME).orEmpty())
+        spinnerCountry.setText(
+            state.getString(STATE_COUNTRY_TEXT) ?: countryNameFor(selectedCountryCode)
+        )
+        setNotifySelection(state.getInt(STATE_NOTIFY_DAYS, Trip.NOTIFY_OFF))
+        btnSave.text = state.getString(STATE_SAVE_TEXT) ?: getString(R.string.btn_save)
+
+        val formVisible = state.getBoolean(STATE_FORM_VISIBLE)
+        formContainer.visibility = if (formVisible) View.VISIBLE else View.GONE
+        btnNewTrip.visibility = if (formVisible) View.GONE else View.VISIBLE
+        if (formVisible) loadPreview() else previewImage.visibility = View.GONE
+    }
+
+    /** Öffnet nur eine zuvor vom internen Dispatcher validierte Reise. */
+    private fun handlePendingTrip() {
+        val id = TripOpenActivity.consumePendingTripId(this)
         if (id != 0L) {
-            intent.removeExtra(EXTRA_TRIP_ID)
             TripStorage.getTrips(this).find { it.id == id }?.let { startEdit(it) }
         }
+    }
+
+    private fun importTrips(uri: Uri) {
+        textStatus.text = getString(R.string.import_running)
+        Thread {
+            try {
+                val json = readImportJson(uri)
+                val trips = TripImport.parse(json).map { trip ->
+                    trip.copy(
+                        hasImage = trip.hasImage && TripStorage.backgroundFile(this, trip.id).exists()
+                    )
+                }
+                runOnUiThread { confirmImport(trips) }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    textStatus.text = getString(R.string.import_error, e.message ?: "?")
+                }
+            }
+        }.start()
+    }
+
+    private fun readImportJson(uri: Uri): String {
+        contentResolver.openInputStream(uri)?.use { input ->
+            val output = ByteArrayOutputStream()
+            val buffer = ByteArray(8192)
+            var total = 0L
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                total += count
+                if (total > MAX_IMPORT_BYTES) {
+                    throw IllegalArgumentException(getString(R.string.import_too_large, MAX_IMPORT_BYTES))
+                }
+                output.write(buffer, 0, count)
+            }
+            return output.toByteArray().toString(Charsets.UTF_8)
+        } ?: throw IllegalArgumentException("Datei nicht lesbar")
+    }
+
+    private fun confirmImport(trips: List<Trip>) {
+        textStatus.text = ""
+        AlertDialog.Builder(this)
+            .setTitle(R.string.import_confirm_title)
+            .setMessage(
+                getString(
+                    R.string.import_confirm_message,
+                    trips.size,
+                    TripStorage.getTrips(this).size
+                )
+            )
+            .setNegativeButton(R.string.btn_cancel, null)
+            .setPositiveButton(R.string.import_confirm_replace) { _, _ ->
+                TripStorage.saveTrips(this, trips)
+                afterChange(getString(R.string.import_ok, trips.size))
+            }
+            .show()
     }
 
     /** Exportiert die Reiseliste als JSON-Datei direkt nach Download/. */
@@ -231,7 +323,21 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        /** Interner Extra-Schlüssel für TripOpenActivity und Widget-Intents. */
         const val EXTRA_TRIP_ID = "dev.susertux.fernweh.EXTRA_TRIP_ID"
+        private const val STATE_DEPARTURE = "fernweh.departureMillis"
+        private const val STATE_RETURN = "fernweh.returnMillis"
+        private const val STATE_EDITING_ID = "fernweh.editingTripId"
+        private const val STATE_PENDING_IMAGE_ID = "fernweh.pendingImageTripId"
+        private const val STATE_COUNTRY_CODE = "fernweh.selectedCountryCode"
+        private const val STATE_COUNTRY_TEXT = "fernweh.countryText"
+        private const val STATE_NAME = "fernweh.tripName"
+        private const val STATE_SAVE_TEXT = "fernweh.saveText"
+        private const val STATE_NOTIFY_DAYS = "fernweh.notifyDaysBefore"
+        private const val STATE_FORM_VISIBLE = "fernweh.formVisible"
+        private const val MAX_IMPORT_BYTES = 1_000_000L
+        private const val PREVIEW_IMAGE_MAX = 1024
+        private const val THUMBNAIL_IMAGE_MAX = 96
     }
 
     /** POST_NOTIFICATIONS braucht ab Android 13 eine Laufzeit-Freigabe. */
@@ -244,7 +350,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun discardPendingImage() {
+        editingTripId?.let { TripStorage.pendingBackgroundFile(this, it).delete() }
+    }
+
     private fun startNewTrip() {
+        discardPendingImage()
         editingTripId = System.currentTimeMillis()
         inputName.setText("")
         departureMillis = 0L
@@ -259,6 +370,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startEdit(trip: Trip) {
+        discardPendingImage()
         editingTripId = trip.id
         inputName.setText(trip.name)
         departureMillis = trip.departureMillis
@@ -295,6 +407,7 @@ class MainActivity : ComponentActivity() {
     private fun hideForm() {
         formContainer.visibility = View.GONE
         btnNewTrip.visibility = View.VISIBLE
+        discardPendingImage()
         editingTripId = null
         inputName.setText("")
         departureMillis = 0L
@@ -360,30 +473,37 @@ class MainActivity : ComponentActivity() {
     private fun saveBackgroundImage(uri: Uri, tripId: Long) {
         textStatus.text = getString(R.string.image_saving)
         Thread {
+            val temp = TripStorage.pendingBackgroundTempFile(this, tripId)
             try {
+                temp.delete()
                 val maxSize = 1280
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 contentResolver.openInputStream(uri)?.use {
                     BitmapFactory.decodeStream(it, null, bounds)
                 }
-                var sample = 1
-                while (bounds.outWidth / sample > maxSize || bounds.outHeight / sample > maxSize) {
-                    sample *= 2
-                }
+                val sample = TripStorage.sampleSize(bounds.outWidth, bounds.outHeight, maxSize)
                 val options = BitmapFactory.Options().apply { inSampleSize = sample }
                 val bitmap = contentResolver.openInputStream(uri)?.use {
                     BitmapFactory.decodeStream(it, null, options)
                 } ?: throw IllegalStateException("decode failed")
 
-                val target = TripStorage.backgroundFile(this, tripId)
-                target.outputStream().use { out ->
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out)
+                try {
+                    temp.outputStream().use { out ->
+                        bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out)
+                    }
+                } finally {
+                    bitmap.recycle()
+                }
+                val pending = TripStorage.pendingBackgroundFile(this, tripId)
+                if (!TripStorage.moveReplacing(temp, pending)) {
+                    throw IllegalStateException("move failed")
                 }
                 runOnUiThread {
                     loadPreview()
                     textStatus.text = getString(R.string.image_saved)
                 }
             } catch (e: Exception) {
+                temp.delete()
                 runOnUiThread {
                     textStatus.text = getString(R.string.image_error, e.message ?: "")
                 }
@@ -393,9 +513,17 @@ class MainActivity : ComponentActivity() {
 
     private fun loadPreview() {
         val id = editingTripId
-        val file = id?.let { TripStorage.backgroundFile(this, it) }
-        if (file != null && file.exists()) {
-            previewImage.setImageBitmap(BitmapFactory.decodeFile(file.absolutePath))
+        val file = id?.let { tripId ->
+            TripStorage.pendingBackgroundFile(this, tripId).takeIf { it.exists() }
+                ?: TripStorage.backgroundFile(this, tripId)
+        }
+        val bitmap = if (file != null && file.exists()) {
+            TripStorage.decodeScaledFile(file, PREVIEW_IMAGE_MAX)
+        } else {
+            null
+        }
+        if (bitmap != null) {
+            previewImage.setImageBitmap(bitmap)
             previewImage.visibility = View.VISIBLE
         } else {
             previewImage.visibility = View.GONE
@@ -414,6 +542,10 @@ class MainActivity : ComponentActivity() {
         }
         if (returnMillis > 0L && returnMillis <= departureMillis) {
             textStatus.text = getString(R.string.error_return_before_departure)
+            return
+        }
+        if (!TripStorage.commitPendingBackground(this, id)) {
+            textStatus.text = getString(R.string.image_error, getString(R.string.image_move_failed))
             return
         }
         val name = inputName.text.toString().trim()
@@ -456,8 +588,13 @@ class MainActivity : ComponentActivity() {
             row.findViewById<TextView>(R.id.trip_date).text = dateTimeFormat.format(trip.departureMillis)
             val thumb = row.findViewById<ImageView>(R.id.trip_thumb)
             val imageFile = TripStorage.backgroundFile(this, trip.id)
-            if (trip.hasImage && imageFile.exists()) {
-                thumb.setImageBitmap(BitmapFactory.decodeFile(imageFile.absolutePath))
+            val bitmap = if (trip.hasImage && imageFile.exists()) {
+                TripStorage.decodeScaledFile(imageFile, THUMBNAIL_IMAGE_MAX)
+            } else {
+                null
+            }
+            if (bitmap != null) {
+                thumb.setImageBitmap(bitmap)
                 thumb.visibility = View.VISIBLE
             } else {
                 thumb.visibility = View.GONE
@@ -469,9 +606,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun deleteTrip(trip: Trip) {
+        lastDeletedImageBackup?.delete()
+        val backup = TripStorage.backupBackground(this, trip.id)
         TripStorage.deleteTrip(this, trip.id)
         if (editingTripId == trip.id) hideForm()
         lastDeletedTrip = trip
+        lastDeletedImageBackup = backup
         afterChange(getString(R.string.trip_deleted))
         textStatus.text = getString(R.string.trip_deleted_undo)
     }
