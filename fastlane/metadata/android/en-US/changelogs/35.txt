@@ -1,0 +1,1 @@
+Resolved audit findings F1–F16: safer trip migration and image handling, validated JSON import, hardened activity/widget intents, and corrected alarm/snooze behavior. 63 tests plus real-device tests covering legacy migration, widget configuration, return-trip countdown, and count-up passed.

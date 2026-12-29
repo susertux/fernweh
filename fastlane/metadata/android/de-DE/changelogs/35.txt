@@ -1,0 +1,1 @@
+Audit-Befunde F1–F16 aufgearbeitet: sicherere Reisenmigration und Bildverwaltung, validierter JSON-Import, gehärtete Activity-/Widget-Intents sowie korrigierte Alarm- und Snooze-Logik. 63 Tests und reale Gerätetests einschließlich Legacy-Migration, WidgetConfig, Rückflug-Countdown und Count-Up erfolgreich.
