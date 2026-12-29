@@ -89,6 +89,10 @@ eigenes F-Droid-Repo `https://fdroid.haustein.cc/repo` (Repo `susertux/fernweh-f
   bzw. `scripts/compare_apks.sh` (WSL/Linux), erwartet: bit-identical) → Ergebnis in
   docs/DEVELOPMENT.md „Reproducible Build" dokumentieren
   (Verifiziert-Liste + Footer).
+- **F-Droid bei grünem Release:** Sind Release-CI, Checks und Reproducible-Build grün, die
+  Metadaten mit `fdroid lint` und `fdroid checkupdates` prüfen, danach im eigenen Repo
+  `susertux/fernweh-fdroid` `scripts/publish.sh` ausführen sowie `public/` committen und pushen.
+  Dafür ist **keine separate Freigabe erforderlich** (Nutzerentscheidung 2026-12-29).
 - **GitHub-Cleanup (regelmäßig, z. B. nach jedem stable Release):** alte Pre-Release-Einträge
   löschen (`gh release delete vX.Y-unstable.N --yes`, nur den neuesten behalten) und alte
   Workflow-Runs aufräumen (`gh api repos/susertux/fernweh/actions/runs` → alle bis auf die
