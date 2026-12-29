@@ -10,6 +10,9 @@
 - 63 JUnit-/Robolectric-Tests in 14 Klassen sowie Debug-, Release-, AAB- und Lint-Build grün.
   Reale Gerätetests unter anderem zu Legacy-Migration, ID-1-Schutz, Import/Export,
   WidgetConfig, Notification/Snooze, Rückflug-Countdown und Count-Up.
+- Reproducible Build verifiziert: Tag-Clone `ccd724a` (vc 35) vs. CI-Release-Asset mit
+  **597/597 ZIP-Einträgen bit-identical**; auch die gesamten APK-Dateien haben denselben
+  SHA-256 `d9543ea712d76e16764eb3f5b57d07751bad6127338064e45b7b99631857866e`.
 - Doku des Required Checks auf den tatsächlichen Namen `build` korrigiert.
 
 ## v2.0.1 — 2026-12-23 (versionCode 34)
