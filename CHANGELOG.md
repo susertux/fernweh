@@ -1,5 +1,17 @@
 # Changelog — Fernweh
 
+## v2.0.2 — 2026-12-29 (versionCode 35)
+- Audit-Befunde F1–F16 aufgearbeitet: Legacy-Reisenmigration inklusive Bild, transaktionale
+  Bildverwaltung sowie größen-, schema- und wertvalidierter JSON-Import mit Export.
+- Activities und Widget-Intents gehärtet; externe Trip-IDs werden validiert, Listen-Fill-in
+  und WidgetConfig sind gegen unzulässige Aufrufe abgesichert.
+- Countdown-/Widget-Status vereinheitlicht sowie Alarm- und Snooze-Logik mit eindeutigen
+  PendingIntents korrigiert; Legacy-Alarme werden beim Cancel entfernt.
+- 63 JUnit-/Robolectric-Tests in 14 Klassen sowie Debug-, Release-, AAB- und Lint-Build grün.
+  Reale Gerätetests unter anderem zu Legacy-Migration, ID-1-Schutz, Import/Export,
+  WidgetConfig, Notification/Snooze, Rückflug-Countdown und Count-Up.
+- Doku des Required Checks auf den tatsächlichen Namen `build` korrigiert.
+
 ## v2.0.1 — 2026-12-23 (versionCode 34)
 - Fix für F-Droid `check apk` („Found Dependency metadata", minor): AGP-Dependency-Metadaten im
   APK-Signing-Block deaktiviert (`android.dependenciesInfo.includeInApk/includeInBundle = false`).

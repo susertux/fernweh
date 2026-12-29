@@ -94,7 +94,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 Release-APK ist mit dem Keystore signiert (V2), `minifyEnabled` + `shrinkResources`
 aktiv. Ohne `keystore.properties` (z. B. auf F-Droid-Buildservern) wird unsigned gebaut.
-Neuester stabiler Release: **v2.0.1**; Vorab-Versionen als Pre-Releases (`vX.Y-unstable.N`) —
+Neuester stabiler Release: **v2.0.2**; Vorab-Versionen als Pre-Releases (`vX.Y-unstable.N`) —
 Versionshistorie siehe [CHANGELOG.md](../CHANGELOG.md).
 
 ### Release-Schema (Tags auf `main`)
