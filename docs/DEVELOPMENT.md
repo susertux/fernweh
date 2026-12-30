@@ -262,7 +262,7 @@ Fernweh/
 ├── scripts/compare_apks.ps1        # Reproducible-Build-Vergleich (Windows/pwsh)
 ├── scripts/compare_apks.sh         # … (WSL/Linux)
 ├── scripts/set_release_version.sh # Versions-Literale vor dem Tag setzen
-├── CHANGELOG.md / AGENTS.md / LICENSE (MIT) / SECURITY.md / CONTRIBUTING.md
+├── CHANGELOG.md / AGENTS.md / LICENSE (Apache-2.0) / SECURITY.md / CONTRIBUTING.md
 ```
 
 ## Roadmap / Offene Punkte

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 package dev.susertux.fernweh
 
 import android.app.AlertDialog
@@ -11,6 +11,8 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
@@ -55,6 +57,8 @@ class MainActivity : ComponentActivity() {
     private var editingTripId: Long? = null
     private var pendingImageTripId: Long? = null
     private var selectedCountryCode: String = ""
+    private var countryTextDirty = false
+    private var suppressCountryTextChange = false
 
     private lateinit var spinnerNotify: Spinner
     private val notifyDaysValues by lazy {
@@ -116,6 +120,7 @@ class MainActivity : ComponentActivity() {
         tripsEmpty = findViewById(R.id.trips_empty)
         spinnerNotify = findViewById(R.id.spinner_notify)
         spinnerCountry = findViewById(R.id.spinner_country)
+        spinnerCountry.isSaveEnabled = false
         spinnerCountry.setAdapter(
             ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, countryNames)
         )
@@ -124,10 +129,20 @@ class MainActivity : ComponentActivity() {
             val name = spinnerCountry.text.toString()
             val idx = countryNames.indexOf(name)
             selectedCountryCode = if (idx >= 0) countryCodes[idx] else ""
+            countryTextDirty = true
         }
         spinnerCountry.setOnFocusChangeListener { _, hasFocus ->
-            if (!hasFocus) spinnerCountry.setText(countryNameFor(selectedCountryCode))
+            if (!hasFocus && !countryTextDirty) {
+                setCountryText(countryNameFor(selectedCountryCode), clean = false)
+            }
         }
+        spinnerCountry.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                if (!suppressCountryTextChange) countryTextDirty = true
+            }
+        })
 
         spinnerNotify.adapter = ArrayAdapter(
             this,
@@ -189,6 +204,7 @@ class MainActivity : ComponentActivity() {
         outState.putLong(STATE_PENDING_IMAGE_ID, pendingImageTripId ?: 0L)
         outState.putString(STATE_COUNTRY_CODE, selectedCountryCode)
         outState.putString(STATE_COUNTRY_TEXT, spinnerCountry.text.toString())
+        outState.putBoolean(STATE_COUNTRY_DIRTY, countryTextDirty)
         outState.putString(STATE_NAME, inputName.text.toString())
         outState.putString(STATE_SAVE_TEXT, btnSave.text.toString())
         outState.putInt(STATE_NOTIFY_DAYS, selectedNotifyDays())
@@ -204,9 +220,11 @@ class MainActivity : ComponentActivity() {
         pendingImageTripId = state.getLong(STATE_PENDING_IMAGE_ID).takeIf { it != 0L }
         selectedCountryCode = state.getString(STATE_COUNTRY_CODE).orEmpty()
         inputName.setText(state.getString(STATE_NAME).orEmpty())
-        spinnerCountry.setText(
-            state.getString(STATE_COUNTRY_TEXT) ?: countryNameFor(selectedCountryCode)
+        setCountryText(
+            state.getString(STATE_COUNTRY_TEXT) ?: countryNameFor(selectedCountryCode),
+            clean = true
         )
+        countryTextDirty = state.getBoolean(STATE_COUNTRY_DIRTY, false)
         setNotifySelection(state.getInt(STATE_NOTIFY_DAYS, Trip.NOTIFY_OFF))
         btnSave.text = state.getString(STATE_SAVE_TEXT) ?: getString(R.string.btn_save)
 
@@ -331,6 +349,7 @@ class MainActivity : ComponentActivity() {
         private const val STATE_PENDING_IMAGE_ID = "fernweh.pendingImageTripId"
         private const val STATE_COUNTRY_CODE = "fernweh.selectedCountryCode"
         private const val STATE_COUNTRY_TEXT = "fernweh.countryText"
+        private const val STATE_COUNTRY_DIRTY = "fernweh.countryTextDirty"
         private const val STATE_NAME = "fernweh.tripName"
         private const val STATE_SAVE_TEXT = "fernweh.saveText"
         private const val STATE_NOTIFY_DAYS = "fernweh.notifyDaysBefore"
@@ -364,7 +383,7 @@ class MainActivity : ComponentActivity() {
         updateReturnText()
         setNotifySelection(Trip.NOTIFY_OFF)
         selectedCountryCode = ""
-        spinnerCountry.setText(countryNames[0])
+        setCountryText(countryNames[0], clean = true)
         btnSave.text = getString(R.string.btn_save)
         showForm()
     }
@@ -379,10 +398,17 @@ class MainActivity : ComponentActivity() {
         updateReturnText()
         setNotifySelection(trip.notifyDaysBefore)
         selectedCountryCode = trip.countryCode
-        spinnerCountry.setText(countryNameFor(trip.countryCode))
+        setCountryText(countryNameFor(trip.countryCode), clean = true)
         btnSave.text = getString(R.string.btn_update)
         textStatus.text = ""
         showForm()
+    }
+
+    private fun setCountryText(text: String, clean: Boolean) {
+        suppressCountryTextChange = true
+        spinnerCountry.setText(text)
+        suppressCountryTextChange = false
+        if (clean) countryTextDirty = false
     }
 
     private fun setNotifySelection(daysBefore: Int) {
@@ -552,10 +578,14 @@ class MainActivity : ComponentActivity() {
         // Eigenes Foto hat Vorrang (hasImage = Datei existiert); ohne Foto
         // greift beim Rendern die Länderflagge (assets/flags/<code>.png).
         val hasImage = TripStorage.backgroundFile(this, id).exists()
-        // Text gegen die Namensliste matchen (AutoComplete-Position ist gefiltert)
-        val countryName = spinnerCountry.text.toString()
-        val countryIdx = countryNames.indexOf(countryName)
-        val countryCode = if (countryIdx >= 0) countryCodes[countryIdx] else ""
+        // Ohne Textänderung bleibt der tracked Code erhalten (auch für entfernte Legacy-Codes);
+        // manuelle Eingaben und Auswahlen werden auf die aktuelle Liste gemappt.
+        val countryCode = if (!countryTextDirty) {
+            selectedCountryCode
+        } else {
+            val countryIdx = countryNames.indexOf(spinnerCountry.text.toString())
+            if (countryIdx >= 0) countryCodes[countryIdx] else ""
+        }
         TripStorage.addOrUpdateTrip(
             this,
             Trip(

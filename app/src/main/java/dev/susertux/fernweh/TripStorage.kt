@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 package dev.susertux.fernweh
 
 import android.content.Context
@@ -51,9 +51,9 @@ object TripStorage {
     /**
      * Demo-Reise, die beim ersten Start automatisch angelegt wird:
      * Mallorca 2099, Abflug 01.05.2099 07:00 Uhr (lokal), Rückflug
-     * 08.05.2099 18:00 Uhr, Erinnerung 3 Tage vorher, Hintergrundbild =
-     * Mallorca-Flagge (Public Domain, aus den App-Ressourcen
-     * `res/raw/demo_mallorca.jpg` kopiert).
+     * 08.05.2099 18:00 Uhr, Erinnerung 3 Tage vorher. Hintergrundbild =
+     * mitgeliefertes Demo-Bild (`res/raw/demo_mallorca.jpg`); Ländercode und
+     * Flaggen-Fallback = Spanien (`es`), Reiseziel Mallorca.
      */
     const val DEMO_TRIP_ID = 1L
 
@@ -78,7 +78,7 @@ object TripStorage {
             hasImage = true,
             returnMillis = returnTrip,
             notifyDaysBefore = 3,
-            countryCode = "es-ib" // Balearische Inseln (Mallorca)
+            countryCode = "es" // Spanien (Reiseziel Mallorca)
         )
         val target = backgroundFile(context, DEMO_TRIP_ID)
         if (!target.exists()) {
@@ -176,7 +176,7 @@ object TripStorage {
         if (trip.countryCode.isNotBlank()) {
             val code = trip.countryCode.lowercase()
             return runCatching {
-                // .png zuerst, dann .jpg/.gif (einige Regionsflaggen als JPEG)
+                // PNG ist der mitgelieferte Standard; jpg/gif bleiben als Fallback toleriert.
                 for (ext in listOf("png", "jpg", "gif")) {
                     runCatching {
                         context.assets.open("flags/$code.$ext").use { input ->

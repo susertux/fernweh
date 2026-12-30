@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 package dev.susertux.fernweh
 
 import org.junit.Assert.assertEquals

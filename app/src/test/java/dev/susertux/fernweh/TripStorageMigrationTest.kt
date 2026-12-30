@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package dev.susertux.fernweh
 
 import android.content.Context
@@ -100,6 +101,7 @@ class TripStorageMigrationTest {
         assertEquals(1, first.size)
         assertEquals(TripStorage.DEMO_TRIP_ID, first.single().id)
         assertEquals("Mallorca 2099", first.single().name)
+        assertEquals("es", first.single().countryCode)
         assertEquals(first, second)
         assertTrue(TripStorage.backgroundFile(context, TripStorage.DEMO_TRIP_ID).exists())
     }

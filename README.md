@@ -6,10 +6,10 @@
 
 Android-App (Kotlin) mit Home-Screen-Widget, das den Countdown bis zur nächsten Reise anzeigt
 („Noch X Tage · HH:MM") — inklusive Abflugzeit und Hintergrundbild des Reiseziels.
-100 % lokal: kein INTERNET-Permission, kein Tracking. [MIT-Lizenz](LICENSE).
+100 % lokal: kein INTERNET-Permission, kein Tracking. [Apache-2.0-Lizenz](LICENSE).
 
 <p align="center">
-  <a href="LICENSE"><img src="assets/badge-license.svg" alt="Lizenz: MIT" height="80"></a>&nbsp;&nbsp;
+  <a href="LICENSE"><img src="assets/badge-license.svg" alt="Lizenz: Apache-2.0" height="80"></a>&nbsp;&nbsp;
   <a href="https://github.com/susertux/fernweh/releases/latest"><img src="assets/badge-release.svg" alt="Release: v2.0.2" height="80"></a>&nbsp;&nbsp;
   <a href="https://github.com/susertux/fernweh/releases/latest"><img src="assets/badge-artifacts.svg" alt="Artefakte: APK und AAB" height="80"></a>
 </p>
@@ -98,8 +98,10 @@ mit Flaggen-Hintergrund. Gerät, OS, Launcher und Update-Quellen sind in
 </p>
 
 **Demo-Reise:** Direkt nach der Installation ist „Mallorca 2099" angelegt
-(Abflug 01.05.2099, 07:00 Uhr; Rückflug 08.05.2099, 18:00 Uhr; Erinnerung 3 Tage vorher; Hintergrund = Mallorca-Flagge).
-Einfach löschen oder bearbeiten — sie wird nur einmalig angelegt.
+(Abflug 01.05.2099, 07:00 Uhr; Rückflug 08.05.2099, 18:00 Uhr; Erinnerung 3 Tage vorher).
+Hintergrund ist das mitgelieferte Demo-Bild; Ländercode und Flaggen-Fallback sind
+Spanien (`es`), Reiseziel Mallorca. Einfach löschen oder bearbeiten — sie wird nur
+einmalig angelegt.
 
 ## Nutzung
 
@@ -117,6 +119,12 @@ Einfach löschen oder bearbeiten — sie wird nur einmalig angelegt.
   „nachhängen".
 - Exakte Alarme benötigen `SCHEDULE_EXACT_ALARM` (beim Sideloading automatisch
   gewährt); ohne Permission fällt der Scheduler auf einen ungenaueren Alarm zurück.
+- **Entfernte Regionalcodes in Bestandsdaten:** Es gibt kein automatisches Remapping und keinen
+  stillen Codeverlust. Beim Bearbeiten erscheint zunächst „Kein Land“; ohne manuelle Änderung des
+  Länder-Texts bleibt der alte Code beim Speichern erhalten. Eine manuelle Eingabe oder Auswahl von
+  „Kein Land“ oder einem neuen Land ersetzt den Code, auch nach einer Recreation. Ein Fokuswechsel
+  überschreibt einen manuell geänderten Länder-Text nicht. Ohne eigenes Bild fällt die Flagge auf
+  `widget_bg_default` zurück. Die übrigen Reisedaten bleiben unverändert.
 
 ## Datenschutz
 
@@ -139,25 +147,20 @@ eigene Verantwortung für Wartbarkeit und Qualität.
 
 ## Lizenz
 
-**[MIT License](LICENSE)** (SPDX: `MIT`) — OSI-approoved FOSS-Lizenz: freie Nutzung,
-Veränderung und Weitergabe, auch kommerziell, ohne Gewährleistung.
+**[Apache License 2.0](LICENSE)** (SPDX: `Apache-2.0`) — freie Nutzung,
+Veränderung und Weitergabe, auch kommerziell, unter den Bedingungen der Lizenz.
 
 ### Bildquellen (Länderflaggen)
 
-Die Flaggen in `app/src/main/assets/flags/` stammen von
-[flagcdn.com](https://flagcdn.com/) (Format `w320/<code>.png`), die Bilder
-basieren auf [Wikimedia Commons](https://commons.wikimedia.org/) und sind
-**Public Domain** — freie Nutzung auch kommerziell, ohne Attribution.
-Abgedeckt sind alle 249 ISO-3166-1-Länder plus die flagcdn-Sonderfälle
-Kosovo (`xk`) und die vier UK-Länder (`gb-eng`, `gb-nir`, `gb-sct`, `gb-wls`).
-Dazu die „Other flags" (Organisationen/Regionen) aus
-[lipis/flag-icons](https://flagicons.lipis.dev/) (MIT-Lizenz, SVGs via jsDelivr,
-lokal nach PNG 320×240 konvertiert): EU (`eu`), UN (`un`), NATO, Arabische Liga,
-ASEAN, Afrikanische Union, EAC, CEFTA sowie **alle ~266 Regionen von
-[nationalflaggen.de](https://www.nationalflaggen.de/flaggen/regionen)** (Spanien
-mit ISO-Codes `es-*`, alle übrigen als `nf-<slug>`: Bundesländer, US-Bundesstaaten,
-Provinzen u. a.; Bilder als JPEG von nationalflaggen.de).
-flagcdn.com bittet um einen Backlink auf [flagpedia.net](https://flagpedia.net/).
+Die 273 Flaggen in `app/src/main/assets/flags/` stammen aus
+[lipis/flag-icons](https://github.com/lipis/flag-icons) 7.10.0, Commit
+`800b69b1fdc022f14592d15ee4335d1db3b0f723` (`flags/4x3/<code>.svg`).
+Das Ausgangsmaterial steht unter MIT; der Volltext liegt unter
+[`app/src/main/assets/licenses/lipis-MIT.txt`](app/src/main/assets/licenses/lipis-MIT.txt).
+Die SVGs wurden lokal mit `resvg 0.46.0 --width 320 --height 240` als
+RGBA-PNG mit 320×240 Pixeln konvertiert. Weitere Hinweise stehen in
+[`app/src/main/assets/flags/LICENSE.txt`](app/src/main/assets/flags/LICENSE.txt).
+Die Flaggen bleiben Drittmaterial unter MIT; der eigene App-Code steht unter Apache-2.0.
 
 ## Mitmachen & Entwickler-Doku
 
