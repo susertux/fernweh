@@ -80,8 +80,10 @@ Signing-Zertifikat der Release-APKs (verify mit `apksigner verify --print-certs`
 
 ## Screenshots
 
-Alle Shots von einem echten Gerät (Redmi Note 10, Android 17, v2.0) in
-`assets/store/screenshots/phone/`; Demo-Reise „Mallorca 2099" mit Flaggen-Hintergrund.
+Alle Shots von einem echten Gerät (POCO X3 Pro, crDroid 13.2 / Android 17,
+Fernweh v2.0.2) in `assets/store/screenshots/phone/`; Demo-Reise „Mallorca 2099"
+mit Flaggen-Hintergrund. Gerät, OS, Launcher und Update-Quellen sind in
+[docs/DEVICE.md](docs/DEVICE.md) dokumentiert.
 
 <p align="center">
   <img src="assets/store/screenshots/phone/01-list.png" width="176" alt="Reiseliste">&nbsp;
@@ -167,5 +169,5 @@ flagcdn.com bittet um einen Backlink auf [flagpedia.net](https://flagpedia.net/)
 
 ---
 
-*Dokumentation zuletzt aktualisiert: 2026-12-23*
+*Dokumentation zuletzt aktualisiert: 2026-12-30*
 *Versionshistorie und Release-Details: [CHANGELOG.md](CHANGELOG.md)*

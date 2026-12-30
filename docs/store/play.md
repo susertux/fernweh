@@ -41,9 +41,10 @@ Stand der Vorbereitung: 2026-12-10 — Assets/Listing komplett, Console-Account 
 ## Store-Assets (fertig in `assets/store/`)
 - `icon-512.png` — 512×512 PNG (aus App-Icon gerendert)
 - `feature-graphic-1024x500.png` — 1024×500 PNG
-- Screenshots (Emulator, Android 17, 5 pro Gerät — Liste mit Demo-Reise, Formular, ausgefülltes
-  Formular, DatePicker, Neustart-Persistenz):
-  - `screenshots/phone/01..07-*.png` — 1080×2400 (Redmi Note 10, echtes Gerät, v2.0; 06–08 = Widgets)
+- Screenshots (echtes Gerät, Android 17 — Liste mit Demo-Reise, Formular, ausgefülltes
+  Formular, DatePicker, Widgets und Widget-Konfiguration):
+  - `screenshots/phone/01..07-*.png` — 1080×2400 (POCO X3 Pro, crDroid 13.2, v2.0.2;
+    Gerät/OS/Launcher: [`docs/DEVICE.md`](../DEVICE.md))
   - Tablet-Shots (2560×1600, ehemals `screenshots/tablet/`) wurden 2026-12 entfernt — bei Bedarf neu aufnehmen
   - EN-Varianten: gleiche Shots genügen (UI ist deutsch; Listing-Texte siehe unten)
 - **Fastlane-Listing** `fastlane/metadata/android/{de-DE,en-US}/`: title (29/28 Zeichen, Limit 30),
