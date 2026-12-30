@@ -52,7 +52,7 @@ GitHub Releases + Obtainium + eigenes F-Droid-Repo.
 
 Erfüllt gemäß Quick-Start-Guide (<https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/>):
 
-- **Öffentliches Quell-Repo + FOSS-Lizenz**: github.com/susertux/fernweh, MIT (`LICENSE`)
+- **Öffentliches Quell-Repo + FOSS-Lizenz**: github.com/susertux/fernweh, Apache-2.0 (`LICENSE`)
 - **Nur FOSS-Abhängigkeiten/Build-Tools**: androidx (Apache-2.0), junit, org.json (test);
   Gradle/AGP/Kotlin (Apache-2.0) — kein Firebase/GMS
 - **Autor ist Einreicher** (susertux)
@@ -86,7 +86,7 @@ Erfüllt gemäß Quick-Start-Guide (<https://f-droid.org/docs/Submitting_to_F-Dr
   („Reproducibility Status“ auf der App-Seite). Gepinnt: buildTools 37.0.0 + compileSdk 37.2
   (prebuild), AGP zeroed ZIP-Timestamps, `.gitattributes` eol=lf, kein NDK (reines Kotlin).
 - **Keine Anti-Features**: kein INTERNET-Permission, `cleartextTrafficPermitted="false"`,
-  keine Tracker/Werbung, MIT-Lizenz, `allowBackup="false"`, Datenschutzerklärung unter
+  keine Tracker/Werbung, Apache-2.0-Lizenz, `allowBackup="false"`, Datenschutzerklärung unter
   <https://github.com/susertux/fernweh/blob/main/docs/privacy.md>
 - **SDK**: `compileSdk 37.2` + build-tools 37.0.0 — per `prebuild` in den Metadaten
   nachinstalliert

@@ -1,7 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
 package dev.susertux.fernweh
 
 import android.content.Context
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -28,6 +30,11 @@ class CountryResourcesTest {
         assertEquals(codes.size, names.size)
         assertEquals(codes.size, codes.toSet().size)
         assertEquals(names.size, names.toSet().size)
+
+        val bqSeIndex = codes.indexOf("bq-se")
+        assertTrue("Fehlender Code: bq-se", bqSeIndex >= 0)
+        assertEquals("bq-se" to "Sint Eustatius", codes[bqSeIndex] to names[bqSeIndex])
+        assertFalse("bq-se darf nicht mehr Saba anzeigen", names[bqSeIndex] == "Saba")
     }
 
     @Test
@@ -36,23 +43,15 @@ class CountryResourcesTest {
         val names = context.resources.getStringArray(R.array.country_names)
         val expected = mapOf(
             "England (gb-eng)" to "gb-eng",
-            "England (nf-england)" to "nf-england",
             "Guadeloupe (gp)" to "gp",
-            "Guadeloupe (nf-guadeloupe)" to "nf-guadeloupe",
             "Martinique (mq)" to "mq",
-            "Martinique (nf-martinique)" to "nf-martinique",
             "Mayotte (yt)" to "yt",
-            "Mayotte (nf-mayotte)" to "nf-mayotte",
             "Nordirland (gb-nir)" to "gb-nir",
-            "Nordirland (nf-nordirland)" to "nf-nordirland",
             "Réunion (re)" to "re",
-            "Réunion (nf-reunion)" to "nf-reunion",
             "Schottland (gb-sct)" to "gb-sct",
-            "Schottland (nf-schottland)" to "nf-schottland",
             "St. Helena (sh)" to "sh",
             "St. Helena (sh-hl)" to "sh-hl",
-            "Wales (gb-wls)" to "gb-wls",
-            "Wales (nf-wales)" to "nf-wales"
+            "Wales (gb-wls)" to "gb-wls"
         )
 
         expected.forEach { (name, code) ->

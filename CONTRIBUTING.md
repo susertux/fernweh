@@ -4,7 +4,7 @@ Issues und Pull Requests sind willkommen.
 
 Bitte beachte:
 
-- **Lizenz**: Beiträge stehen unter [MIT](LICENSE) (SPDX-Header `MIT` in jeder Quelldatei).
+- **Lizenz**: Beiträge stehen unter [Apache-2.0](LICENSE) (SPDX-Header `Apache-2.0` in eigenen Kotlin-Quelldateien); Drittcode behält seine jeweilige Lizenz.
 - **Regeln für Agents/Sessions**: [AGENTS.md](AGENTS.md) — Build-/Test-Kommandos,
   Konventionen, Release-Routine.
 - **UI-Texte** liegen zentral und deutsch in `app/src/main/res/values/strings.xml`.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package dev.susertux.fernweh
 
 import org.junit.Assert.assertEquals
@@ -9,7 +10,7 @@ class TripImportTest {
 
     @Test
     fun `Gueltiger Import liest alle Felder`() {
-        val json = """[{"id":7,"name":"Reise","departure_millis":1800000000000,"has_image":true,"return_millis":1800001000000,"notify_days_before":3,"country_code":"es-ib"}]"""
+        val json = """[{"id":7,"name":"Reise","departure_millis":1800000000000,"has_image":true,"return_millis":1800001000000,"notify_days_before":3,"country_code":"es"}]"""
 
         val trips = TripImport.parse(json)
 
@@ -22,7 +23,7 @@ class TripImportTest {
                     hasImage = true,
                     returnMillis = 1_800_001_000_000L,
                     notifyDaysBefore = 3,
-                    countryCode = "es-ib"
+                    countryCode = "es"
                 )
             ),
             trips
